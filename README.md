@@ -1,45 +1,102 @@
-----------------------------------------------------------------------
-PROJECT TITLE:
-Agentes ZIG & ZAG
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="images/zig.png" width="180">
+    </td>
+    <td align="center" width="450">
+      <h1>Agentes ZIG & ZAG</h1>
+      <p>Jogo cooperativo desenvolvido em Java e Greenfoot</p>
+    </td>
+    <td align="center">
+      <img src="images/zag.png" width="180">
+    </td>
+  </tr>
+</table>
 
-PURPOSE OF PROJECT:
-Desenvolver um jogo cooperativo (co-op) em Java utilizando a plataforma
-Greenfoot, aplicando os principais conceitos de Programação Orientada
-por Objetos (POO).
 
-No jogo, dois jogadores controlam os agentes Zig e Zag, que devem
-trabalhar em conjunto para explorar diferentes locais, recolher pistas
-e informações, ultrapassar obstáculos e evitar ou enfrentar inimigos,
-com o objetivo de impedir possíveis ataques no país de Zanarkin.
+# Agentes ZIG & ZAG
 
-VERSION or DATE:
-Versão 0.1 - Setembro de 2026
+Jogo cooperativo desenvolvido em **Java** utilizando a plataforma **Greenfoot**, no âmbito da unidade curricular de **Programação Orientada por Objetos (POO)**.
 
-HOW TO START THIS PROJECT:
-1. Abrir o ficheiro "project.greenfoot" utilizando o Greenfoot.
-2. Compilar o projeto.
-3. Executar o jogo através do botão "Run".
+## Sobre o Projeto
 
-AUTHORS:
-Luís Diogo [@luisdiogo15](https://github.com/luisdiogo15)
-Tomas Pita [@tpita10](https://github.com/tpita10)
-Martim Abreu 
+**Agentes ZIG & ZAG** é um jogo cooperativo local (*co-op*) no qual dois jogadores assumem o papel dos agentes secretos **Zig** e **Zag**.
 
-USER INSTRUCTIONS:
-O jogo é multijogador local e permite que dois jogadores controlem
-Zig e Zag através do teclado.
+Os jogadores deverão trabalhar em conjunto para explorar diferentes locais, recolher pistas e informações, ultrapassar obstáculos e lidar com inimigos.
 
-Os jogadores devem cooperar para explorar os níveis, ultrapassar
-obstáculos, evitar inimigos e recolher as informações necessárias
-para completar os objetivos.
+O objetivo principal é recolher informação suficiente para identificar e impedir possíveis ataques no país de **Zanarkin**.
 
-Controlos:
-Zig:
-- [adicionar controlos quando estiverem definidos]
+## Funcionalidades
 
-Zag:
-- [adicionar controlos quando estiverem definidos]
+O projeto prevê a implementação das seguintes funcionalidades:
 
-O objetivo de cada nível é chegar ao final cumprindo os objetivos
-necessários e evitando perder todas as vidas.
-----------------------------------------------------------------------
+- Multijogador local para dois jogadores
+- Controlo independente de Zig e Zag
+- Movimento lateral e salto
+- Animações das personagens
+- Inimigos com padrões de movimento
+- Plataformas estáticas e móveis
+- Sistema de colisões
+- Sistema de vidas e pontuação
+- Recolha de pistas e informações
+- Diferentes níveis
+- Ecrã inicial e de fim de jogo
+- Elementos de furtividade e cooperação
+
+> **Estado:** O projeto encontra-se em desenvolvimento e as funcionalidades serão implementadas progressivamente.
+
+## Controlos
+
+### Zig
+
+| Ação | Tecla |
+| --- | --- |
+| Mover para a esquerda | A definir |
+| Mover para a direita | A definir |
+| Saltar | A definir |
+| Interagir | A definir |
+
+### Zag
+
+| Ação | Tecla |
+| --- | --- |
+| Mover para a esquerda | A definir |
+| Mover para a direita | A definir |
+| Saltar | A definir |
+| Interagir | A definir |
+
+## Como Executar
+
+1. Abrir o projeto utilizando o **Greenfoot**.
+2. Abrir o ficheiro `project.greenfoot`.
+3. Compilar o projeto.
+4. Carregar em **Run** para iniciar o jogo.
+
+## Conceitos de Programação Orientada por Objetos
+
+Durante o desenvolvimento serão aplicados conceitos de POO, incluindo:
+
+- Encapsulamento
+- Herança
+- Polimorfismo
+- *Method Overriding*
+- *Method Overloading*
+- Construtores
+- Separação de responsabilidades entre classes
+
+## Tecnologias
+
+- Java
+- Greenfoot
+- Git
+- GitHub
+
+## Autores
+
+- **Luís Diogo** — [@luisdiogo15](https://github.com/luisdiogo15)
+- **Tomás Pita** — [@tpita10](https://github.com/tpita10)
+- **Martim Abreu**
+
+## Versão
+
+**0.1 — Setembro de 2026**
