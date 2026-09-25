@@ -1,5 +1,7 @@
 #Greenfoot project file
 class.MyWorld.image=spider.png
+class.ZAG.image=zag.png
+class.ZIG.image=zig.png
 editor.fx.0.height=0
 editor.fx.0.width=0
 editor.fx.0.x=0
