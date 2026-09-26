@@ -12,8 +12,17 @@ public class ZIG extends Agente
      * Act - do whatever the ZIG wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
+    
+    public ZIG()
+    {
+        GreenfootImage img = getImage();
+        img.scale(80, 120);
+        setImage(img);
+    }
+
     public void act()
     {
-        // Add your action code here.
+        // Código de movimento do ZIG
     }
 }
+
