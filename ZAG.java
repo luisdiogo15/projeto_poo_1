@@ -5,7 +5,7 @@ public class ZAG extends Agente
     public ZAG()
     {
         GreenfootImage imagem = getImage();
-        imagem.scale(120, 180);
+        imagem.scale(70, 100);
         setImage(imagem);
     }
 

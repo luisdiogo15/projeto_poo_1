@@ -5,7 +5,7 @@ public class ZIG extends Agente
     public ZIG()
     {
         GreenfootImage imagem = getImage();
-        imagem.scale(120, 180);
+        imagem.scale(70, 100);
         setImage(imagem);
     }
 
