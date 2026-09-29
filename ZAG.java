@@ -1,26 +1,35 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+import greenfoot.*;
 
-/**
- * Write a description of class ZAG here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
- */
 public class ZAG extends Agente
 {
-    /**
-     * Act - do whatever the ZAG wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
     public ZAG()
     {
-        GreenfootImage img = getImage();
-        img.scale(80, 120);
-        setImage(img);
+        GreenfootImage imagem = getImage();
+        imagem.scale(120, 180);
+        setImage(imagem);
     }
 
     public void act()
     {
-        // Código de movimento do ZIG
+        checkKeyPress();
+        aplicarGravidade();
+    }
+
+    public void checkKeyPress()
+    {
+        if (Greenfoot.isKeyDown("left"))
+        {
+            andarEsquerda();
+        }
+
+        if (Greenfoot.isKeyDown("right"))
+        {
+            andarDireita();
+        }
+
+        if (Greenfoot.isKeyDown("up"))
+        {
+            saltar();
+        }
     }
 }

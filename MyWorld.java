@@ -14,10 +14,10 @@ public class MyWorld extends World
      */
     public MyWorld()
 {
-    super(800, 600, 1);
+    super(1200, 800, 1);
     
     GreenfootImage fundo = new GreenfootImage("fundo.png");
-    fundo.scale(800, 600);
+    fundo.scale(1200, 800);
     setBackground(fundo);
 
     ZIG zig = new ZIG();
