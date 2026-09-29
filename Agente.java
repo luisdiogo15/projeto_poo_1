@@ -1,8 +1,11 @@
 import greenfoot.*;
 
+/**
+ * Classe base para os dois jogadores (Zig e Zag), gerindo física e movimento.
+ */
 public class Agente extends Entidade
 {
-    private int velocidade = 4;
+    private int velocidade = 5;
     private int velocidadeVertical = 0;
     private int gravidade = 1;
     private int forcaSalto = -15;
@@ -11,18 +14,12 @@ public class Agente extends Entidade
 
     protected void andarEsquerda()
     {
-        int x = getX();
-        int y = getY();
-
-        setLocation(x - velocidade, y);
+        setLocation(getX() - velocidade, getY());
     }
 
     protected void andarDireita()
     {
-        int x = getX();
-        int y = getY();
-
-        setLocation(x + velocidade, y);
+        setLocation(getX() + velocidade, getY());
     }
 
     protected void saltar()
@@ -30,21 +27,23 @@ public class Agente extends Entidade
         if (estaNoChao())
         {
             velocidadeVertical = forcaSalto;
+            setLocation(getX(), getY() + velocidadeVertical);
         }
     }
 
     protected void aplicarGravidade()
     {
-        velocidadeVertical = velocidadeVertical + gravidade;
-
-        int x = getX();
-        int y = getY();
-
-        setLocation(x, y + velocidadeVertical);
-
         int metadeAltura = getImage().getHeight() / 2;
         int chao = getWorld().getHeight() - metadeAltura;
 
+        // Se estiver no ar ou a subir
+        if (getY() < chao || velocidadeVertical < 0)
+        {
+            velocidadeVertical = velocidadeVertical + gravidade;
+            setLocation(getX(), getY() + velocidadeVertical);
+        }
+
+        // Se tocar no chão
         if (getY() >= chao)
         {
             setLocation(getX(), chao);
@@ -67,6 +66,6 @@ public class Agente extends Entidade
         int metadeAltura = getImage().getHeight() / 2;
         int chao = getWorld().getHeight() - metadeAltura;
 
-        return getY() >= chao - 1;
+        return getY() >= chao && velocidadeVertical >= 0;
     }
 }

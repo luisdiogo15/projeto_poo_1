@@ -1,29 +1,26 @@
-import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+import greenfoot.*;
 
-/**
- * Write a description of class MyWorld here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
- */
 public class MyWorld extends World
 {
-    /**
-     * Constructor for objects of class MyWorld.
-     * 
-     */
     public MyWorld()
-{
-    super(1200, 800, 1);
-    
-    GreenfootImage fundo = new GreenfootImage("fundo.png");
-    fundo.scale(1200, 800);
-    setBackground(fundo);
+    {    
+        super(1200, 800, 1);
+        prepararMundo();
+    }
 
-    ZIG zig = new ZIG();
-    ZAG zag = new ZAG();
+    private void prepararMundo()
+    {
+        // Fundo do Mundo
+        GreenfootImage fundo = new GreenfootImage("fundo.png");
+        fundo.scale(1200, 800);
+        setBackground(fundo);
 
-    addObject(zig, 250, 300);
-    addObject(zag, 550, 300);
-}
+        // Agentes
+        ZIG zig = new ZIG();
+        ZAG zag = new ZAG();
+
+        // Adicionar ao Mundo
+        addObject(zig, 250, 600);
+        addObject(zag, 450, 600);
+    }
 }
