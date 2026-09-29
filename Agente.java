@@ -1,8 +1,5 @@
 import greenfoot.*;
 
-/**
- * Classe base para os dois jogadores (Zig e Zag), gerindo física e movimento.
- */
 public class Agente extends Entidade
 {
     private int velocidade = 5;
@@ -36,14 +33,12 @@ public class Agente extends Entidade
         int metadeAltura = getImage().getHeight() / 2;
         int chao = getWorld().getHeight() - metadeAltura;
 
-        // Se estiver no ar ou a subir
         if (getY() < chao || velocidadeVertical < 0)
         {
             velocidadeVertical = velocidadeVertical + gravidade;
             setLocation(getX(), getY() + velocidadeVertical);
         }
 
-        // Se tocar no chão
         if (getY() >= chao)
         {
             setLocation(getX(), chao);
@@ -59,6 +54,10 @@ public class Agente extends Entidade
     public void perderVida()
     {
         vidas--;
+        if (vidas <= 0)
+        {
+            Greenfoot.setWorld(new GameOverWorld());
+        }
     }
 
     private boolean estaNoChao()

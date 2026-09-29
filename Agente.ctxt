@@ -1,6 +1,5 @@
 #BlueJ class context
 comment0.target=Agente
-comment0.text=\r\n\ Classe\ base\ para\ os\ dois\ jogadores\ (Zig\ e\ Zag),\ gerindo\ f\u00EDsica\ e\ movimento.\r\n
 comment1.params=
 comment1.target=void\ andarEsquerda()
 comment2.params=
