@@ -5,7 +5,7 @@ public class Agente extends Entidade
     private int velocidade = 5;
     private int velocidadeVertical = 0;
     private int gravidade = 1;
-    private int forcaSalto = -15;
+    private int forcaSalto = -14;
 
     private int vidas = 3;
 
@@ -28,21 +28,33 @@ public class Agente extends Entidade
         }
     }
 
-    protected void aplicarGravidade()
+protected void aplicarGravidade()
     {
-        int metadeAltura = getImage().getHeight() / 2;
-        int chao = getWorld().getHeight() - metadeAltura;
+        velocidadeVertical = velocidadeVertical + gravidade;
+        
+        // Posição Y antiga antes de mover
+        int yAntigo = getY();
+        
+        // Move o agente na vertical
+        setLocation(getX(), getY() + velocidadeVertical);
 
-        if (getY() < chao || velocidadeVertical < 0)
+        // Só verifica colisão se estiver a CAIR
+        if (velocidadeVertical > 0)
         {
-            velocidadeVertical = velocidadeVertical + gravidade;
-            setLocation(getX(), getY() + velocidadeVertical);
-        }
-
-        if (getY() >= chao)
-        {
-            setLocation(getX(), chao);
-            velocidadeVertical = 0;
+            Actor plataforma = getOneIntersectingObject(Plataforma.class);
+            if (plataforma != null)
+            {
+                int metadeAlturaAgente = getImage().getHeight() / 2;
+                int topoPlataforma = plataforma.getY() - (plataforma.getImage().getHeight() / 2);
+                
+                // Condição mágica: Só aterra se no frame anterior os pés do boneco
+                // estavam acima ou ao nível do topo da plataforma!
+                if (yAntigo + metadeAlturaAgente <= topoPlataforma + 10)
+                {
+                    setLocation(getX(), topoPlataforma - metadeAlturaAgente);
+                    velocidadeVertical = 0;
+                }
+            }
         }
     }
 
@@ -62,9 +74,9 @@ public class Agente extends Entidade
 
     private boolean estaNoChao()
     {
-        int metadeAltura = getImage().getHeight() / 2;
-        int chao = getWorld().getHeight() - metadeAltura;
-
-        return getY() >= chao && velocidadeVertical >= 0;
+        int metadeAlturaAgente = getImage().getHeight() / 2;
+        Actor plataformaAbaixo = getOneObjectAtOffset(0, metadeAlturaAgente + 2, Plataforma.class);
+        
+        return plataformaAbaixo != null;
     }
 }

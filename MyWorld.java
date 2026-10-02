@@ -2,6 +2,10 @@ import greenfoot.*;
 
 public class MyWorld extends World
 {
+    private int pontuacao = 0;
+    private ZIG zig;
+    private ZAG zag;
+
     public MyWorld()
     {    
         super(1200, 800, 1);
@@ -15,12 +19,56 @@ public class MyWorld extends World
         fundo.scale(1200, 800);
         setBackground(fundo);
 
-        // Agentes
-        ZIG zig = new ZIG();
-        ZAG zag = new ZAG();
+        // --- PLATAFORMAS AJUSTADAS AO CENÁRIO VISUAL ---
+        
+        // 1. Chão Principal (base de pedra)
+        addObject(new Plataforma(1200, 20), 600, 625);
 
-        // Adicionar ao Mundo
-        addObject(zig, 250, 600);
-        addObject(zag, 450, 600);
+        // 2. Varanda Superior Esquerda (spawn da porta)
+        addObject(new Plataforma(340, 20), 110, 280);
+
+        // 3. Estrutura Central Esquerda (em cima da caixa de madeira e cobertura)
+        addObject(new Plataforma(250, 20), 370, 365);
+
+        // 4. Muro da Direita (acima do portão de ferro)
+        addObject(new Plataforma(150, 20), 480, 580);
+
+        // 5. Varanda Intermédia da Direita (onde o ZAG está e em cima do muro)
+        addObject(new Plataforma(350, 20), 965, 415);
+
+        // 6. Telhado Superior da Direita (encurtado para a largura do prédio)
+        addObject(new Plataforma(260, 20), 1050, 185);
+
+        // --- SPAWNPOINTS (Junto à porta da esquerda) ---
+        zig = new ZIG();
+        zag = new ZAG();
+
+        addObject(zig, 80, 220);
+        addObject(zag, 130, 220);
+    }
+
+    public void act()
+    {
+        atualizarHUD();
+    }
+
+    private void atualizarHUD()
+    {
+        if (zig != null && zag != null)
+        {
+            showText("Vidas ZIG: " + zig.getVidas(), 150, 30);
+            showText("Vidas ZAG: " + zag.getVidas(), 1050, 30);
+            showText("Pontuação: " + pontuacao, 600, 30);
+        }
+    }
+
+    public void aumentarPontuacao(int pontos)
+    {
+        pontuacao += pontos;
+    }
+
+    public int getPontuacao()
+    {
+        return pontuacao;
     }
 }
