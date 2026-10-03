@@ -22,8 +22,6 @@ public class MenuWorld extends World
         showText("INSTRUÇÕES DE CONTROLO:", 680, 220);
         showText("ZIG: [A] Esquerda | [D] Direita | [W] Saltar", 680, 270);
         showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 680, 310);
-        showText("OBJETIVO: Cheguem ambos à porta de saída para concluir a missão!", 680, 360);
-
         // Pressiona ENTER bem posicionado no céu/centro para ficar limpo e visível
         showText("Pressiona [ENTER] para Iniciar o Nível 1", 680, 450);
     }

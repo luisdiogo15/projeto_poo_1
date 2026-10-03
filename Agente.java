@@ -5,7 +5,7 @@ public class Agente extends Entidade
     private int velocidade = 5;
     private int velocidadeVertical = 0;
     private int gravidade = 1;
-    private int forcaSalto = -14;
+    private int forcaSalto = -12;
 
     private int vidas = 3;
 
@@ -28,7 +28,7 @@ public class Agente extends Entidade
         }
     }
 
-protected void aplicarGravidade()
+    protected void aplicarGravidade()
     {
         velocidadeVertical = velocidadeVertical + gravidade;
         
@@ -47,13 +47,30 @@ protected void aplicarGravidade()
                 int metadeAlturaAgente = getImage().getHeight() / 2;
                 int topoPlataforma = plataforma.getY() - (plataforma.getImage().getHeight() / 2);
                 
-                // Condição mágica: Só aterra se no frame anterior os pés do boneco
-                // estavam acima ou ao nível do topo da plataforma!
+                // Condição para aterrar apenas vindo de cima
                 if (yAntigo + metadeAlturaAgente <= topoPlataforma + 10)
                 {
                     setLocation(getX(), topoPlataforma - metadeAlturaAgente);
                     velocidadeVertical = 0;
                 }
+            }
+        }
+    }
+
+    protected void verificarEscada(String teclaCima, String teclaBaixo)
+    {
+        // Verifica se está a tocar na classe Escada
+        if (isTouching(Escada.class))
+        {
+            if (Greenfoot.isKeyDown(teclaCima))
+            {
+                velocidadeVertical = 0; // Anula a gravidade a subir
+                setLocation(getX(), getY() - 4); // Sobe na vertical
+            }
+            else if (Greenfoot.isKeyDown(teclaBaixo))
+            {
+                velocidadeVertical = 0;
+                setLocation(getX(), getY() + 4); // Desce na vertical
             }
         }
     }

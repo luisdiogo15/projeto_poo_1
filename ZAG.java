@@ -31,5 +31,8 @@ public class ZAG extends Agente
         {
             saltar();
         }
+
+        // --- Adicionado para o ZAG conseguir subir e descer na escada ---
+        verificarEscada("up", "down");
     }
 }

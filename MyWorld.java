@@ -37,13 +37,19 @@ public class MyWorld extends World
         addObject(new Plataforma(350, 20), 965, 415);
 
         // 6. Telhado Superior da Direita (encurtado para a largura do prédio)
-        addObject(new Plataforma(260, 20), 1050, 185);
+        addObject(new Plataforma(200, 20), 1000, 170);
+        
+        // 7. Muro Pequeno do Meio (entre o portão e a estrutura da direita)
+        addObject(new Plataforma(120, 20), 770, 490);
+        
+        // Escada de ferro do prédio da direita
+        addObject(new Escada(30, 250), 1070, 300);
 
         // --- SPAWNPOINTS (Junto à porta da esquerda) ---
         zig = new ZIG();
         zag = new ZAG();
 
-        addObject(zig, 80, 220);
+        addObject(zig, 965, 360);
         addObject(zag, 130, 220);
     }
 

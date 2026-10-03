@@ -31,5 +31,8 @@ public class ZIG extends Agente
         {
             saltar();
         }
+
+        // --- Adicionado para o ZIG subir ("w") e descer ("s") na escada ---
+        verificarEscada("w", "s");
     }
 }
