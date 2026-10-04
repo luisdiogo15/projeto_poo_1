@@ -28,13 +28,13 @@ public class Agente extends Entidade
         }
     }
 
-    protected void aplicarGravidade()
+protected void aplicarGravidade()
     {
         velocidadeVertical = velocidadeVertical + gravidade;
-        
+
         // Posição Y antiga antes de mover
         int yAntigo = getY();
-        
+
         // Move o agente na vertical
         setLocation(getX(), getY() + velocidadeVertical);
 
@@ -46,7 +46,7 @@ public class Agente extends Entidade
             {
                 int metadeAlturaAgente = getImage().getHeight() / 2;
                 int topoPlataforma = plataforma.getY() - (plataforma.getImage().getHeight() / 2);
-                
+
                 // Condição para aterrar apenas vindo de cima
                 if (yAntigo + metadeAlturaAgente <= topoPlataforma + 10)
                 {
@@ -57,7 +57,7 @@ public class Agente extends Entidade
         }
     }
 
-    protected void verificarEscada(String teclaCima, String teclaBaixo)
+protected void verificarEscada(String teclaCima, String teclaBaixo)
     {
         // Verifica se está a tocar na classe Escada
         if (isTouching(Escada.class))
@@ -74,7 +74,6 @@ public class Agente extends Entidade
             }
         }
     }
-
     public int getVidas()
     {
         return vidas;

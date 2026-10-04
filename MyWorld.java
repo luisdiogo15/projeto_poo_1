@@ -22,17 +22,14 @@ public class MyWorld extends World
         // --- PLATAFORMAS AJUSTADAS AO CENÁRIO VISUAL ---
         
         // 1. Chão Principal (base de pedra)
-        addObject(new Plataforma(1200, 20), 600, 625);
+        addObject(new Plataforma(1200, 20), 600, 630);
 
         // 2. Varanda Superior Esquerda (spawn da porta)
         addObject(new Plataforma(340, 20), 110, 280);
 
         // 3. Estrutura Central Esquerda (em cima da caixa de madeira e cobertura)
         addObject(new Plataforma(250, 20), 370, 365);
-
-        // 4. Muro da Direita (acima do portão de ferro)
-        addObject(new Plataforma(150, 20), 480, 580);
-
+        
         // 5. Varanda Intermédia da Direita (onde o ZAG está e em cima do muro)
         addObject(new Plataforma(350, 20), 965, 415);
 
