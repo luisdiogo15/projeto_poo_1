@@ -5,6 +5,8 @@ public class MyWorld extends World
     private int pontuacao = 0;
     private ZIG zig;
     private ZAG zag;
+    private Botao botaoDireito;
+    private Botao botaoEsquerdo;
 
     public MyWorld()
     {    
@@ -42,6 +44,17 @@ public class MyWorld extends World
         // Escada de ferro do prédio da direita
         // O topo da escada fica alinhado com o topo do telhado, em Y = 160.
         addObject(new Escada(30, 270), 1070, 295);
+        // Liga o chão à plataforma superior esquerda.
+        addObject(new Escada(30, 250), 195, 395);
+
+        botaoDireito = new Botao();
+        botaoEsquerdo = new Botao();
+
+        // Primeiro botão: na plataforma de ZIG.
+        addObject(botaoDireito, 900, 400);
+
+        // Segundo botão: na plataforma superior esquerda.
+        addObject(botaoEsquerdo, 230, 265);
 
         // --- SPAWNPOINTS (Junto à porta da esquerda) ---
         zig = new ZIG();
@@ -56,11 +69,33 @@ public class MyWorld extends World
         addObject(new Seguranca(635, 1165), 900, 570);
     }
 
+    public boolean existeDistracao()
+    {
+        // Basta um dos botões estar pressionado.
+        return botaoDireito.estaPressionado() || botaoEsquerdo.estaPressionado();
+    }
+    
+    
+    
+    
     public void act()
     {
         atualizarHUD();
+
+        if (existeDistracao())
+        {
+            showText("Distração ativa", 600, 65);
+        }
+        else
+        {
+            // Apaga a mensagem quando os dois botões estão livres.
+            showText("", 600, 65);
+        }
     }
 
+    
+    
+    
     private void atualizarHUD()
     {
         if (zig != null && zag != null)
