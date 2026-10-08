@@ -10,29 +10,35 @@ public class ZIG extends Agente
     }
 
     public void act()
+{
+    checkKeyPress();
+    boolean naEscada = verificarEscada("w", "s");
+
+    if (!naEscada)
     {
-        checkKeyPress();
-        aplicarGravidade();
-    }
-
-    public void checkKeyPress()
-    {
-        if (Greenfoot.isKeyDown("a"))
-        {
-            andarEsquerda();
-        }
-
-        if (Greenfoot.isKeyDown("d"))
-        {
-            andarDireita();
-        }
-
         if (Greenfoot.isKeyDown("w"))
         {
             saltar();
         }
 
-        // --- Adicionado para o ZIG subir ("w") e descer ("s") na escada ---
-        verificarEscada("w", "s");
+        aplicarGravidade();
     }
+
+    verificarDano();
+}
+
+
+    public void checkKeyPress()
+{
+    // O movimento horizontal também permite sair da escada.
+    if (Greenfoot.isKeyDown("a"))
+    {
+        andarEsquerda();
+    }
+
+    if (Greenfoot.isKeyDown("d"))
+    {
+        andarDireita();
+    }
+}
 }

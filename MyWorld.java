@@ -8,7 +8,7 @@ public class MyWorld extends World
 
     public MyWorld()
     {    
-        super(1200, 800, 1);
+        super(1200, 800, 1); // Largura, altura e tamanho de cada célula.
         prepararMundo();
     }
 
@@ -40,7 +40,8 @@ public class MyWorld extends World
         addObject(new Plataforma(120, 20), 770, 490);
         
         // Escada de ferro do prédio da direita
-        addObject(new Escada(30, 250), 1070, 300);
+        // O topo da escada fica alinhado com o topo do telhado, em Y = 160.
+        addObject(new Escada(30, 270), 1070, 295);
 
         // --- SPAWNPOINTS (Junto à porta da esquerda) ---
         zig = new ZIG();
@@ -48,6 +49,11 @@ public class MyWorld extends World
 
         addObject(zig, 965, 360);
         addObject(zag, 130, 220);
+        // Primeiro segurança(esquerda): patrulha a zona esquerda do chão.; o drone voa sobre a varanda direita.
+        addObject(new Seguranca(35, 565), 300, 570);
+        addObject(new Drone(830, 1020), 850, 100);
+        // Segundo segurança(direita): patrulha do meio até à zona direita.
+        addObject(new Seguranca(635, 1165), 900, 570);
     }
 
     public void act()
