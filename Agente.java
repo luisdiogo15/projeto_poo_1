@@ -8,6 +8,8 @@ public class Agente extends Entidade
     private int forcaSalto = -12;
 
     private int vidas = 3;
+    // Número de ciclos durante os quais não pode receber outro dano.
+    private int tempoInvulneravel = 0;
 
     protected void andarEsquerda()
     {
@@ -23,8 +25,8 @@ public class Agente extends Entidade
     {
         if (estaNoChao())
         {
+            // A gravidade fará o movimento vertical neste ciclo.
             velocidadeVertical = forcaSalto;
-            setLocation(getX(), getY() + velocidadeVertical);
         }
     }
 
@@ -57,36 +59,72 @@ protected void aplicarGravidade()
         }
     }
 
-protected void verificarEscada(String teclaCima, String teclaBaixo)
+protected boolean verificarEscada(String teclaCima, String teclaBaixo)
+{
+    Actor escada = getOneIntersectingObject(Escada.class);
+
+    // Permite começar a descer quando os pés estão no topo da escada.
+    if (escada == null && Greenfoot.isKeyDown(teclaBaixo))
     {
-        // Verifica se está a tocar na classe Escada
-        if (isTouching(Escada.class))
-        {
-            if (Greenfoot.isKeyDown(teclaCima))
-            {
-                velocidadeVertical = 0; // Anula a gravidade a subir
-                setLocation(getX(), getY() - 4); // Sobe na vertical
-            }
-            else if (Greenfoot.isKeyDown(teclaBaixo))
-            {
-                velocidadeVertical = 0;
-                setLocation(getX(), getY() + 4); // Desce na vertical
-            }
-        }
+        int metadeAltura = getImage().getHeight() / 2;
+        escada = getOneObjectAtOffset(0, metadeAltura + 4, Escada.class);
     }
+
+    if (escada == null)
+    {
+        return false;
+    }
+
+    velocidadeVertical = 0;
+
+    if (Greenfoot.isKeyDown(teclaCima))
+    {
+        setLocation(getX(), getY() - 4);
+    }
+    else if (Greenfoot.isKeyDown(teclaBaixo))
+    {
+        setLocation(getX(), getY() + 4);
+    }
+
+    // Na escada, não aplicamos salto nem gravidade.
+    return true;
+}
+
+protected void verificarDano()
+{
+    if (tempoInvulneravel > 0)
+    {
+        tempoInvulneravel--;
+    }
+
+    // Deteta tanto o Drone como o Seguranca.
+    if (isTouching(Inimigo.class))
+    {
+        perderVida();
+    }
+}
+
     public int getVidas()
     {
         return vidas;
     }
 
     public void perderVida()
+{
+    // Evita perder várias vidas seguidas na mesma colisão.
+    if (tempoInvulneravel > 0 || vidas <= 0)
     {
-        vidas--;
-        if (vidas <= 0)
-        {
-            Greenfoot.setWorld(new GameOverWorld());
-        }
+        return;
     }
+
+    vidas--;
+    tempoInvulneravel = 60;
+
+    if (vidas <= 0)
+    {
+        Greenfoot.setWorld(new GameOverWorld());
+    }
+}
 
     private boolean estaNoChao()
     {
