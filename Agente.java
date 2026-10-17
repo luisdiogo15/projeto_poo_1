@@ -8,8 +8,9 @@ public class Agente extends Entidade
     private int forcaSalto = -12;
 
     private int vidas = 3;
-    // Número de ciclos durante os quais não pode receber outro dano.
-    private int tempoInvulneravel = 0;
+// Tempo em milissegundos: 2500 corresponde a 2,5 segundos.
+    private int duracaoInvulnerabilidade = 2500;
+    private long fimInvulnerabilidade = 0;
 
     protected void andarEsquerda()
     {
@@ -31,33 +32,46 @@ public class Agente extends Entidade
     }
 
 protected void aplicarGravidade()
+{
+    int metadeAltura = getImage().getHeight() / 2;
+    int pesAntes = getY() + metadeAltura;
+
+    velocidadeVertical += gravidade;
+
+    int novoY = getY() + velocidadeVertical;
+    int pesDepois = novoY + metadeAltura;
+
+    if (velocidadeVertical > 0)
     {
-        velocidadeVertical = velocidadeVertical + gravidade;
-
-        // Posição Y antiga antes de mover
-        int yAntigo = getY();
-
-        // Move o agente na vertical
-        setLocation(getX(), getY() + velocidadeVertical);
-
-        // Só verifica colisão se estiver a CAIR
-        if (velocidadeVertical > 0)
+        // Verifica todas as plataformas.
+        for (Plataforma plataforma : getWorld().getObjects(Plataforma.class))
         {
-            Actor plataforma = getOneIntersectingObject(Plataforma.class);
-            if (plataforma != null)
-            {
-                int metadeAlturaAgente = getImage().getHeight() / 2;
-                int topoPlataforma = plataforma.getY() - (plataforma.getImage().getHeight() / 2);
+            int topo = plataforma.getY()
+                     - plataforma.getImage().getHeight() / 2;
 
-                // Condição para aterrar apenas vindo de cima
-                if (yAntigo + metadeAlturaAgente <= topoPlataforma + 10)
-                {
-                    setLocation(getX(), topoPlataforma - metadeAlturaAgente);
-                    velocidadeVertical = 0;
-                }
+            int esquerda = plataforma.getX()
+                         - plataforma.getImage().getWidth() / 2;
+
+            int direita = plataforma.getX()
+                        + plataforma.getImage().getWidth() / 2;
+
+            boolean sobrePlataforma = getX() >= esquerda
+                                   && getX() <= direita;
+
+            boolean atravessouTopo = pesAntes <= topo
+                                 && pesDepois >= topo;
+
+            if (sobrePlataforma && atravessouTopo)
+            {
+                // Aterra na primeira superfície atravessada ao cair.
+                novoY = Math.min(novoY, topo - metadeAltura);
+                velocidadeVertical = 0;
             }
         }
     }
+
+    setLocation(getX(), novoY);
+}
 
 protected boolean verificarEscada(String teclaCima, String teclaBaixo)
 {
@@ -92,12 +106,25 @@ protected boolean verificarEscada(String teclaCima, String teclaBaixo)
 
 protected void verificarDano()
 {
-    if (tempoInvulneravel > 0)
+    long tempoRestante = fimInvulnerabilidade - System.currentTimeMillis();
+
+    if (tempoRestante > 0)
     {
-        tempoInvulneravel--;
+        // Alterna a transparência a cada 150 milissegundos.
+        if ((tempoRestante / 150) % 2 == 0)
+        {
+            getImage().setTransparency(60);
+        }
+        else
+        {
+            getImage().setTransparency(255);
+        }
+
+        return; // Enquanto pisca, não recebe outro dano.
     }
 
-    // Deteta tanto o Drone como o Seguranca.
+    getImage().setTransparency(255);
+
     if (isTouching(Inimigo.class))
     {
         perderVida();
@@ -111,14 +138,19 @@ protected void verificarDano()
 
     public void perderVida()
 {
-    // Evita perder várias vidas seguidas na mesma colisão.
-    if (tempoInvulneravel > 0 || vidas <= 0)
+    long agora = System.currentTimeMillis();
+
+    // Ignora novos danos enquanto estiver protegido.
+    if (agora < fimInvulnerabilidade || vidas <= 0)
     {
         return;
     }
 
     vidas--;
-    tempoInvulneravel = 60;
+
+    // Inicia a proteção e o efeito visual imediatamente.
+    fimInvulnerabilidade = agora + duracaoInvulnerabilidade;
+    getImage().setTransparency(60);
 
     if (vidas <= 0)
     {
