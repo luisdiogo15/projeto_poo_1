@@ -7,9 +7,10 @@ public class MyWorld extends World
     private ZAG zag;
     private Botao botaoDireito;
     private Botao botaoEsquerdo;
+    private boolean pistaRecolhida = false;
 
     public MyWorld()
-    {    
+    {
         super(1200, 800, 1); // Largura, altura e tamanho de cada célula.
         prepararMundo();
     }
@@ -21,30 +22,34 @@ public class MyWorld extends World
         fundo.scale(1200, 800);
         setBackground(fundo);
 
-        // --- PLATAFORMAS AJUSTADAS AO CENÁRIO VISUAL ---
-        
-        // 1. Chão Principal (base de pedra)
+        // Chão principal
         addObject(new Plataforma(1200, 20), 600, 630);
 
-        // 2. Varanda Superior Esquerda (spawn da porta)
+        // Varanda superior esquerda
         addObject(new Plataforma(340, 20), 110, 280);
 
-        // 3. Estrutura Central Esquerda (em cima da caixa de madeira e cobertura)
+        // Estrutura central esquerda
         addObject(new Plataforma(250, 20), 370, 365);
-        
-        // 5. Varanda Intermédia da Direita (onde o ZAG está e em cima do muro)
+
+        // Varanda intermédia da direita
         addObject(new Plataforma(350, 20), 965, 415);
 
-        // 6. Telhado Superior da Direita (encurtado para a largura do prédio)
+        // Telhado superior da direita
         addObject(new Plataforma(200, 20), 1000, 170);
         
-        // 7. Muro Pequeno do Meio (entre o portão e a estrutura da direita)
+        // Primeira pista: no telhado, perto do drone.
+        addObject(new Pista(), 980, 140);
+
+        // Segunda pista: no meio do chão, entre os seguranças.
+        addObject(new Pista(), 600, 600);
+
+        // Muro pequeno do meio
         addObject(new Plataforma(120, 20), 770, 490);
-        
-        // Escada de ferro do prédio da direita
-        // O topo da escada fica alinhado com o topo do telhado, em Y = 160.
+
+        // Escada da direita: topo alinhado com o telhado.
         addObject(new Escada(30, 270), 1070, 295);
-        // Liga o chão à plataforma superior esquerda.
+
+        // Escada da esquerda
         addObject(new Escada(30, 250), 195, 395);
 
         botaoDireito = new Botao();
@@ -56,28 +61,39 @@ public class MyWorld extends World
         // Segundo botão: na plataforma superior esquerda.
         addObject(botaoEsquerdo, 230, 265);
 
-        // --- SPAWNPOINTS (Junto à porta da esquerda) ---
         zig = new ZIG();
         zag = new ZAG();
 
-        addObject(zig, 965, 360);
+        addObject(zig, 965, 355);
         addObject(zag, 130, 220);
-        // Primeiro segurança(esquerda): patrulha a zona esquerda do chão.; o drone voa sobre a varanda direita.
+
+        // Primeiro segurança: metade esquerda.
         addObject(new Seguranca(35, 565), 300, 570);
+
         addObject(new Drone(830, 1020), 850, 100);
-        // Segundo segurança(direita): patrulha do meio até à zona direita.
+
+        // Segundo segurança: metade direita.
         addObject(new Seguranca(635, 1165), 900, 570);
+    }
+
+    public void recolherPista()
+    {
+        // Regista que a equipa já recolheu a pista.
+        pistaRecolhida = true;
+    }
+
+    public boolean temPista()
+    {
+        return pistaRecolhida;
     }
 
     public boolean existeDistracao()
     {
         // Basta um dos botões estar pressionado.
-        return botaoDireito.estaPressionado() || botaoEsquerdo.estaPressionado();
+        return botaoDireito.estaPressionado()
+            || botaoEsquerdo.estaPressionado();
     }
-    
-    
-    
-    
+
     public void act()
     {
         atualizarHUD();
@@ -88,14 +104,10 @@ public class MyWorld extends World
         }
         else
         {
-            // Apaga a mensagem quando os dois botões estão livres.
             showText("", 600, 65);
         }
     }
 
-    
-    
-    
     private void atualizarHUD()
     {
         if (zig != null && zag != null)
@@ -103,6 +115,16 @@ public class MyWorld extends World
             showText("Vidas ZIG: " + zig.getVidas(), 150, 30);
             showText("Vidas ZAG: " + zag.getVidas(), 1050, 30);
             showText("Pontuação: " + pontuacao, 600, 30);
+        }
+
+        // Mostra o estado da pista.
+        if (pistaRecolhida)
+        {
+            showText("Pista recolhida!", 600, 100);
+        }
+        else
+        {
+            showText("Pista: por recolher", 600, 100);
         }
     }
 
