@@ -18,7 +18,48 @@ public class Inimigo extends Entidade
     {
         patrulhar();
     }
+    
+    
+    protected void definirVelocidade(int novaVelocidade)
+    {
+        velocidade = novaVelocidade;
+    }
 
+    protected void irPara(int destinoX)
+    {
+        int proximoX = getX();
+
+        // Aproxima-se do destino sem o ultrapassar.
+        if (getX() < destinoX)
+        {
+            proximoX = Math.min(getX() + velocidade, destinoX);
+        }
+        else if (getX() > destinoX)
+        {
+            proximoX = Math.max(getX() - velocidade, destinoX);
+        }
+
+        setLocation(proximoX, getY());
+    }
+
+    protected void regressarAPatrulha()
+    {
+        // Regressa à sua zona antes de retomar a patrulha.
+        if (getX() > limiteDireito)
+        {
+            irPara(limiteDireito);
+        }
+        else if (getX() < limiteEsquerdo)
+        {
+            irPara(limiteEsquerdo);
+        }
+        else
+        {
+            patrulhar();
+        }
+    }
+    
+    
     protected void patrulhar()
     {
         int proximoX = getX() + velocidade * direcao;

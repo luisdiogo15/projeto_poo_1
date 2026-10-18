@@ -2,13 +2,29 @@ import greenfoot.*;
 
 public class Seguranca extends Inimigo
 {
-    public Seguranca(int limiteEsquerdo, int limiteDireito)
+    private int pontoDistracao;
+
+    public Seguranca(int limiteEsquerdo, int limiteDireito, int pontoDistracao)
     {
-        // Configura a patrulha através do construtor de Inimigo.
         super(limiteEsquerdo, limiteDireito, 2);
+        this.pontoDistracao = pontoDistracao;
 
         GreenfootImage imagem = new GreenfootImage("seguranca.png");
         imagem.scale(70, 100);
         setImage(imagem);
+    }
+
+    public void act()
+    {
+        MyWorld mundo = (MyWorld) getWorld();
+
+        if (mundo.existeDistracao())
+        {
+            irPara(pontoDistracao);
+        }
+        else
+        {
+            regressarAPatrulha();
+        }
     }
 }
