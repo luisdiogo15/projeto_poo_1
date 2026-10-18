@@ -10,34 +10,34 @@ public class ZAG extends Agente
     }
 
     public void act()
-{
-    checkKeyPress();
-    boolean naEscada = verificarEscada("up", "down");
-
-    if (!naEscada)
     {
-        if (Greenfoot.isKeyDown("up"))
+        checkKeyPress();
+        boolean naEscada = verificarEscada("up", "down");
+
+        if (!naEscada)
         {
-            saltar();
+            if (Greenfoot.isKeyDown("up"))
+            {
+                saltar();
+            }
+
+            aplicarGravidade();
         }
 
-        aplicarGravidade();
+        verificarDano();
     }
-
-    verificarDano();
-}
 
     public void checkKeyPress()
-{
-    // O movimento horizontal também permite sair da escada.
-    if (Greenfoot.isKeyDown("left"))
     {
-        andarEsquerda();
-    }
+        // O movimento horizontal também permite sair da escada.
+        if (Greenfoot.isKeyDown("left"))
+        {
+            andarEsquerda();
+        }
 
-    if (Greenfoot.isKeyDown("right"))
-    {
-        andarDireita();
+        if (Greenfoot.isKeyDown("right"))
+        {
+            andarDireita();
+        }
     }
-}
 }

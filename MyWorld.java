@@ -7,11 +7,15 @@ public class MyWorld extends World
     private ZAG zag;
     private Botao botaoDireito;
     private Botao botaoEsquerdo;
+    private Botao botaoGuardas;
+    private Botao botaoDrone;
+    private GreenfootSound somPorta;
     private boolean pistaRecolhida = false;
 
     public MyWorld()
     {
         super(1200, 800, 1); // Largura, altura e tamanho de cada célula.
+        setActOrder(Agente.class, Botao.class, PlataformaMovel.class);
         prepararMundo();
     }
 
@@ -45,37 +49,90 @@ public class MyWorld extends World
 
         // Muro pequeno do meio
         addObject(new Plataforma(120, 20), 770, 490);
+        
+        // Começa junto à varanda direita.
+        addObject(new PlataformaMovel(), 720, 427);
 
         // Escada da direita: topo alinhado com o telhado.
         addObject(new Escada(30, 270), 1070, 295);
 
         // Escada da esquerda
         addObject(new Escada(30, 250), 195, 395);
+        
+
 
         botaoDireito = new Botao();
         botaoEsquerdo = new Botao();
+        botaoGuardas = new Botao();
+        botaoDrone = new Botao();
+
 
         // Primeiro botão: na plataforma de ZIG.
         addObject(botaoDireito, 900, 400);
 
         // Segundo botão: na plataforma superior esquerda.
         addObject(botaoEsquerdo, 230, 265);
-
+        
+        // Plataforma central esquerda.
+        addObject(botaoGuardas, 460, 350);
+        
+        
+        // Muro pequeno da direita.
+        addObject(botaoDrone, 750, 475);
+        
+        
         zig = new ZIG();
         zag = new ZAG();
 
-        addObject(zig, 965, 355);
-        addObject(zag, 130, 220);
+        addObject(zig, 100, 220);
+        addObject(zag, 180, 220);
 
-        // Primeiro segurança: metade esquerda.
-        addObject(new Seguranca(35, 565), 300, 570);
+        // Ficam um de cada lado da mesma porta durante a distração.
+        addObject(new Seguranca(35, 565, 1000), 300, 570);
+        addObject(new Seguranca(635, 1165, 1080), 900, 570);
 
         addObject(new Drone(830, 1020), 850, 100);
 
-        // Segundo segurança: metade direita.
-        addObject(new Seguranca(635, 1165), 900, 570);
     }
 
+    // somPorta = new GreenfootSound("porta.wav");
+        private void atualizarSomPorta()
+    {
+        // Permite jogar enquanto ainda não existe o ficheiro de áudio.
+        if (somPorta == null)
+        {
+            return;
+        }
+
+        if (existeDistracao())
+        {
+            if (!somPorta.isPlaying())
+            {
+                somPorta.playLoop();
+            }
+        }
+        else
+        {
+            pararSomPorta();
+        }
+    }
+
+    public void pararSomPorta()
+    {
+        if (somPorta != null)
+        {
+            somPorta.stop();
+        }
+    }
+
+    public void stopped()
+    {
+        // Para o áudio quando pausamos o jogo.
+        pararSomPorta();
+    }
+    
+    
+    
     public void recolherPista()
     {
         // Regista que a equipa já recolheu a pista.
@@ -87,16 +144,28 @@ public class MyWorld extends World
         return pistaRecolhida;
     }
 
-    public boolean existeDistracao()
+        public boolean existeDistracao()
     {
-        // Basta um dos botões estar pressionado.
-        return botaoDireito.estaPressionado()
-            || botaoEsquerdo.estaPressionado();
+        // Só o novo botão esquerdo distrai os seguranças.
+        return botaoGuardas.estaPressionado();
+    }
+
+    public boolean deveAbrandarDrone()
+    {   
+        return botaoDrone.estaPressionado();
+    }
+
+    public boolean chamarPlataforma()
+    {
+        // Os dois botões antigos ficam destinados à plataforma móvel.
+        return botaoEsquerdo.estaPressionado()
+        || botaoDireito.estaPressionado();
     }
 
     public void act()
     {
         atualizarHUD();
+        atualizarSomPorta();
 
         if (existeDistracao())
         {
@@ -104,7 +173,7 @@ public class MyWorld extends World
         }
         else
         {
-            showText("", 600, 65);
+        showText("", 600, 65);
         }
     }
 
