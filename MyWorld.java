@@ -10,7 +10,8 @@ public class MyWorld extends World
     private Botao botaoGuardas;
     private Botao botaoDrone;
     private GreenfootSound somPorta;
-    private boolean pistaRecolhida = false;
+    private int pistasRecolhidas = 0;
+    private int totalPistas = 2;
 
     public MyWorld()
     {
@@ -51,14 +52,13 @@ public class MyWorld extends World
         addObject(new Plataforma(120, 20), 770, 490);
         
         // Começa junto à varanda direita.
-        addObject(new PlataformaMovel(), 720, 427);
+        addObject(new PlataformaMovel(), 720, 292);
 
         // Escada da direita: topo alinhado com o telhado.
-        addObject(new Escada(30, 270), 1070, 295);
+        addObject(new Escada(30, 130), 1070, 225);
 
         // Escada da esquerda
-        addObject(new Escada(30, 250), 195, 395);
-        
+        addObject(new Escada(30, 240), 195, 390);
 
 
         botaoDireito = new Botao();
@@ -74,11 +74,10 @@ public class MyWorld extends World
         addObject(botaoEsquerdo, 230, 265);
         
         // Plataforma central esquerda.
-        addObject(botaoGuardas, 460, 350);
-        
+        addObject(botaoGuardas, 750, 475);
         
         // Muro pequeno da direita.
-        addObject(botaoDrone, 750, 475);
+        addObject(botaoDrone, 460, 350);
         
         
         zig = new ZIG();
@@ -131,22 +130,25 @@ public class MyWorld extends World
         pararSomPorta();
     }
     
-    
-    
     public void recolherPista()
     {
-        // Regista que a equipa já recolheu a pista.
-        pistaRecolhida = true;
+        if (pistasRecolhidas < totalPistas)
+        {
+            pistasRecolhidas++;
+            aumentarPontuacao(100);
+        }
+    } 
+
+    public boolean temTodasAsPistas()
+    {
+        return pistasRecolhidas >= totalPistas;
     }
 
-    public boolean temPista()
+    
+    
+    public boolean existeDistracao()
     {
-        return pistaRecolhida;
-    }
-
-        public boolean existeDistracao()
-    {
-        // Só o novo botão esquerdo distrai os seguranças.
+         // Só o esquerdo distrai os seguranças.
         return botaoGuardas.estaPressionado();
     }
 
@@ -157,7 +159,7 @@ public class MyWorld extends World
 
     public boolean chamarPlataforma()
     {
-        // Os dois botões antigos ficam destinados à plataforma móvel.
+        // Os dois botões inferiores ficam destinados à plataforma móvel.
         return botaoEsquerdo.estaPressionado()
         || botaoDireito.estaPressionado();
     }
@@ -173,10 +175,34 @@ public class MyWorld extends World
         }
         else
         {
-        showText("", 600, 65);
+            showText("", 600, 65);
         }
+
+        verificarVitoria();
+    }
+    
+    
+    
+    
+    
+    private boolean estaNaSaida(Agente agente)
+    {
+        // Zona da porta superior esquerda.
+        return Math.abs(agente.getX() - 110) <= 60
+            && Math.abs(agente.getY() - 220) <= 5;
     }
 
+    private void verificarVitoria()
+    {
+        if (temTodasAsPistas() && estaNaSaida(zig) && estaNaSaida(zag))
+        {
+            pararSomPorta();
+            Greenfoot.setWorld(new WinWorld());
+        }
+    }
+    
+    
+    
     private void atualizarHUD()
     {
         if (zig != null && zag != null)
@@ -186,15 +212,7 @@ public class MyWorld extends World
             showText("Pontuação: " + pontuacao, 600, 30);
         }
 
-        // Mostra o estado da pista.
-        if (pistaRecolhida)
-        {
-            showText("Pista recolhida!", 600, 100);
-        }
-        else
-        {
-            showText("Pista: por recolher", 600, 100);
-        }
+        showText("Pistas: " + pistasRecolhidas + "/" + totalPistas, 600, 100);
     }
 
     public void aumentarPontuacao(int pontos)

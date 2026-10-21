@@ -167,10 +167,9 @@ public class Agente extends Entidade
         return plataformaAbaixo != null;
     }
     
-    public void acompanharPlataforma(
-    Plataforma plataforma, int deslocamentoX, int deslocamentoY)
+        public void acompanharPlataforma(Plataforma plataforma, int deslocamento)
     {
-        // Ao saltar, o agente deixa de acompanhar a plataforma.
+    // Ao saltar, deixa de acompanhar a plataforma.
         if (velocidadeVertical < 0)
         {
             return;
@@ -180,7 +179,7 @@ public class Agente extends Entidade
         int pes = getY() + metadeAltura;
 
         int topo = plataforma.getY()
-                     - plataforma.getImage().getHeight() / 2;
+                 - plataforma.getImage().getHeight() / 2;
 
         int esquerda = plataforma.getX()
                      - plataforma.getImage().getWidth() / 2;
@@ -189,26 +188,14 @@ public class Agente extends Entidade
                     + plataforma.getImage().getWidth() / 2;
 
         boolean emCima = getX() >= esquerda
-                  && getX() <= direita
-                  && Math.abs(pes - topo) <= 1;
+                      && getX() <= direita
+                      && Math.abs(pes - topo) <= 1;
 
         if (emCima)
         {
-            setLocation(
-                getX() + deslocamentoX,
-                topo + deslocamentoY - metadeAltura);
-
+            setLocation(getX() + deslocamento, topo - metadeAltura);
             velocidadeVertical = 0;
         }
-        else if (deslocamentoY < 0
-              && getX() >= esquerda + deslocamentoX
-              && getX() <= direita + deslocamentoX
-              && pes >= topo + deslocamentoY
-              && pes < topo)
-        {
-            // Permite aterrar quando a plataforma sobe até aos pés.
-            setLocation(getX(), topo + deslocamentoY - metadeAltura);
-            velocidadeVertical = 0;
-        }
-    }
+        
+    }    
 }

@@ -2,8 +2,8 @@
 comment0.target=Agente
 comment1.params=
 comment1.target=void\ andarEsquerda()
-comment10.params=plataforma\ deslocamentoX\ deslocamentoY
-comment10.target=void\ acompanharPlataforma(Plataforma,\ int,\ int)
+comment10.params=plataforma\ deslocamento
+comment10.target=void\ acompanharPlataforma(Plataforma,\ int)
 comment2.params=
 comment2.target=void\ andarDireita()
 comment3.params=
