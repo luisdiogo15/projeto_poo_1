@@ -240,7 +240,7 @@ public class MyWorld extends World
                                || botaoDireito.estaPressionado());
     }
 
-    public void act()
+public void act()
     {
         atualizarHUD();
         atualizarSomPorta();
@@ -249,6 +249,11 @@ public class MyWorld extends World
         {
             showText("Nível 2: recolham as duas pens e desçam à porta central.",
                      600, 65);
+        }
+        else if (nivelAtual == 1 && temTodasAsPistas())
+        {
+            // Mensagem que aparece no Nível 1 quando apanham as duas pistas
+            showText("Pistas recolhidas! Foge pela porta superior esquerda!", 600, 65);
         }
         else if (existeDistracao())
         {
@@ -261,10 +266,7 @@ public class MyWorld extends World
 
         verificarVitoria();
     }
-    
-    
-    
-    
+       
     
     private boolean estaNaSaida(Agente agente)
     {
