@@ -1,6 +1,12 @@
 #BlueJ class context
 comment0.target=Entidade
-comment0.text=\n\ Classe\ base\ para\ todas\ as\ entidades\ ativas\ do\ jogo.\n
-comment1.params=
-comment1.target=void\ act()
-numComments=2
+comment0.text=\n\ Disponibiliza\ opera\u00E7\u00F5es\ comuns\ aos\ agentes,\ inimigos\ e\ objetos\ interativos.\n\ Revis\u00E3o\ com\ apoio\ de\ Codex\ (IA);\ conversa\ a\ incluir\ no\ anexo\ do\ relat\u00F3rio.\n
+comment1.params=objeto
+comment1.target=boolean\ equals(java.lang.Object)
+comment2.params=
+comment2.target=int\ hashCode()
+comment3.params=
+comment3.target=java.lang.String\ toString()
+comment4.params=x\ y
+comment4.target=boolean\ tocaNoPonto(int,\ int)
+numComments=5

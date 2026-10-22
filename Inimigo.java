@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Reúne a patrulha e a deslocação para um ponto de distração.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class Inimigo extends Entidade
 {
     private int limiteEsquerdo;
@@ -15,12 +19,14 @@ public class Inimigo extends Entidade
         direcao = 1;
     }
 
+    @Override
     public void act()
     {
         patrulhar();
     }
     
     
+    // Escolhe entre seguir a distração e regressar à patrulha.
     public void atualizarComportamento(int novaVelocidade,
                                       boolean distraido, int destinoX)
     {

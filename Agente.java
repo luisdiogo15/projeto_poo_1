@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Reúne o movimento, as escadas, a gravidade e as vidas dos jogadores.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class Agente extends Entidade
 {
     private int velocidade;
@@ -19,10 +23,11 @@ public class Agente extends Entidade
         gravidade = 1;
         forcaSalto = -12;
         vidas = vidasIniciais;
-        duracaoInvulnerabilidade = 1000; // Proteção durante 1,5 segundos.
+        duracaoInvulnerabilidade = 1000; // Proteção durante 1 segundo.
         fimInvulnerabilidade = 0;
     }
 
+    // Recebe as quatro teclas do jogador e coordena o seu movimento.
     public void controlar(String esquerda, String direita,
                           String cima, String baixo)
     {
@@ -171,28 +176,18 @@ public class Agente extends Entidade
         }
     }
 
-    public boolean tocaNoPonto(int x, int y)
-    {
-        int pontoX = x - getX() + getImage().getWidth() / 2;
-        int pontoY = y - getY() + getImage().getHeight() / 2;
-
-        if (pontoX < 0 || pontoX >= getImage().getWidth()
-            || pontoY < 0 || pontoY >= getImage().getHeight())
-        {
-            return false;
-        }
-
-        // Ignora margens transparentes e mantém a recolha durante o piscar.
-        GreenfootImage contacto = new GreenfootImage(getImage());
-        contacto.setTransparency(255);
-        return contacto.getColorAt(pontoX, pontoY).getAlpha() >= 80;
-    }
-
     public int getVidas()
     {
         return vidas;
     }
 
+    @Override
+    public String toString()
+    {
+        return super.toString() + " com " + vidas + " vidas";
+    }
+
+    // Retira uma vida se a proteção já terminou e trata a derrota.
     public void perderVida()
     {
         long agora = System.currentTimeMillis();
@@ -214,7 +209,7 @@ public class Agente extends Entidade
             MyWorld mundo = (MyWorld) getWorld();
             mundo.pararSomPorta();
             Greenfoot.setWorld(new GameOverWorld(
-                mundo.getNivelAtual(), mundo.getPontuacaoInicial()
+                mundo.getNivelAtual(), mundo.getPontuacaoInicial(), mundo.getPensIniciais()
             ));
         }
     }
@@ -227,6 +222,7 @@ public class Agente extends Entidade
         return plataformaAbaixo != null;
     }
 
+    // Transporta o agente apenas quando está apoiado nesta plataforma.
     public void acompanharPlataforma(Plataforma plataforma, int deslocamento)
     {
         // Ao saltar, deixa de acompanhar a plataforma.

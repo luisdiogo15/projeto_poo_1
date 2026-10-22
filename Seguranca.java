@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Especializa Inimigo com um destino próprio para a distração.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class Seguranca extends Inimigo
 {
     private int pontoDistracao;
@@ -14,6 +18,7 @@ public class Seguranca extends Inimigo
         setImage(imagem);
     }
 
+    @Override
     public void act()
     {
         MyWorld mundo = (MyWorld) getWorld();

@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Representa uma pen que pode ser recolhida pelos agentes.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class Pen extends Entidade
 {
     public Pen()
@@ -13,6 +17,7 @@ public class Pen extends Entidade
         setImage(imagem);
     }
     
+    @Override
     public void act()
     {
         for (Agente agente : getWorld().getObjects(Agente.class))
