@@ -18,13 +18,6 @@ public class Seguranca extends Inimigo
     {
         MyWorld mundo = (MyWorld) getWorld();
 
-        if (mundo.existeDistracao())
-        {
-            irPara(pontoDistracao);
-        }
-        else
-        {
-            regressarAPatrulha();
-        }
+        atualizarComportamento(2, mundo.existeDistracao(), pontoDistracao);
     }
 }

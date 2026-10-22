@@ -2,10 +2,11 @@ import greenfoot.*;
 
 public class Botao extends Entidade
 {
-    private boolean pressionado = false;
+    private boolean pressionado;
 
     public Botao()
     {
+        pressionado = false;
         atualizarImagem();
     }
 

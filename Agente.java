@@ -2,27 +2,67 @@ import greenfoot.*;
 
 public class Agente extends Entidade
 {
-    private int velocidade = 5;
-    private int velocidadeVertical = 0;
-    private int gravidade = 1;
-    private int forcaSalto = -12;
+    private int velocidade;
+    private int velocidadeVertical;
+    private int gravidade;
+    private int forcaSalto;
 
-    private int vidas = 3;
-    // Tempo em milissegundos: 2500 corresponde a 2,5 segundos.
-    private int duracaoInvulnerabilidade = 2500;
-    private long fimInvulnerabilidade = 0;
+    private int vidas;
+    private int duracaoInvulnerabilidade;
+    private long fimInvulnerabilidade;
 
-    protected void andarEsquerda()
+    // Todos os valores iniciais dos atributos são definidos aqui.
+    public Agente(int vidasIniciais)
+    {
+        velocidade = 5;
+        velocidadeVertical = 0;
+        gravidade = 1;
+        forcaSalto = -12;
+        vidas = vidasIniciais;
+        duracaoInvulnerabilidade = 2500; // Proteção durante 2,5 segundos.
+        fimInvulnerabilidade = 0;
+    }
+
+    public void controlar(String esquerda, String direita,
+                          String cima, String baixo)
+    {
+        // O movimento horizontal permite sair da escada.
+        if (Greenfoot.isKeyDown(esquerda))
+        {
+            andarEsquerda();
+        }
+
+        if (Greenfoot.isKeyDown(direita))
+        {
+            andarDireita();
+        }
+
+        boolean naEscada = verificarEscada(cima, baixo);
+
+        if (!naEscada)
+        {
+            if (Greenfoot.isKeyDown(cima))
+            {
+                saltar();
+            }
+
+            aplicarGravidade();
+        }
+
+        verificarDano();
+    }
+
+    private void andarEsquerda()
     {
         setLocation(getX() - velocidade, getY());
     }
 
-    protected void andarDireita()
+    private void andarDireita()
     {
         setLocation(getX() + velocidade, getY());
     }
 
-    protected void saltar()
+    private void saltar()
     {
         if (estaNoChao())
         {
@@ -31,7 +71,7 @@ public class Agente extends Entidade
         }
     }
 
-    protected void aplicarGravidade()
+    private void aplicarGravidade()
     {
         int metadeAltura = getImage().getHeight() / 2;
         int pesAntes = getY() + metadeAltura;
@@ -73,7 +113,7 @@ public class Agente extends Entidade
         setLocation(getX(), novoY);
     }
 
-    protected boolean verificarEscada(String teclaCima, String teclaBaixo)
+    private boolean verificarEscada(String teclaCima, String teclaBaixo)
     {
         Actor escada = getOneIntersectingObject(Escada.class);
 
@@ -104,7 +144,7 @@ public class Agente extends Entidade
         return true;
     }
 
-    protected void verificarDano()
+    private void verificarDano()
     {
         long tempoRestante = fimInvulnerabilidade - System.currentTimeMillis();
 
@@ -132,9 +172,9 @@ public class Agente extends Entidade
     }
 
     public int getVidas()
-        {
-            return vidas;
-        }
+    {
+        return vidas;
+    }
 
     public void perderVida()
     {
@@ -163,11 +203,11 @@ public class Agente extends Entidade
     {
         int metadeAlturaAgente = getImage().getHeight() / 2;
         Actor plataformaAbaixo = getOneObjectAtOffset(0, metadeAlturaAgente + 2, Plataforma.class);
-        
+
         return plataformaAbaixo != null;
     }
-    
-        public void acompanharPlataforma(Plataforma plataforma, int deslocamento)
+
+    public void acompanharPlataforma(Plataforma plataforma, int deslocamento)
     {
         // Ao saltar, deixa de acompanhar a plataforma.
         if (velocidadeVertical < 0)
@@ -196,6 +236,6 @@ public class Agente extends Entidade
             setLocation(getX() + deslocamento, topo - metadeAltura);
             velocidadeVertical = 0;
         }
-        
-    }    
+
+    }
 }

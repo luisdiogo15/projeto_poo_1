@@ -4,6 +4,8 @@ public class ZIG extends Agente
 {
     public ZIG()
     {
+        super(3); // Envia as vidas iniciais ao construtor de Agente.
+
         GreenfootImage imagem = getImage();
         imagem.scale(70, 100);
         setImage(imagem);
@@ -11,34 +13,6 @@ public class ZIG extends Agente
 
     public void act()
     {
-        checkKeyPress();
-        boolean naEscada = verificarEscada("w", "s");
-
-        if (!naEscada)
-        {
-            if (Greenfoot.isKeyDown("w"))
-            {
-                saltar();
-            }
-
-            aplicarGravidade();
-        }
-
-        verificarDano();
-    }
-
-
-    public void checkKeyPress()
-    {
-        // O movimento horizontal também permite sair da escada.
-        if (Greenfoot.isKeyDown("a"))
-        {
-            andarEsquerda();
-        }
-
-        if (Greenfoot.isKeyDown("d"))
-        {
-            andarDireita();
-        }
+        controlar("a", "d", "w", "s");
     }
 }

@@ -2,13 +2,17 @@ import greenfoot.*;
 
 public class PlataformaMovel extends Plataforma
 {
-    private int limiteEsquerdo = 565;
-    private int limiteDireito = 720;
-    private int velocidade = 3;
+    private int limiteEsquerdo;
+    private int limiteDireito;
+    private int velocidade;
 
     public PlataformaMovel()
     {
         super("plataformavoadora.png", 140, 70);
+
+        limiteEsquerdo = 565;
+        limiteDireito = 720;
+        velocidade = 3;
 
         // Retira a margem vazia por cima da imagem.
         GreenfootImage imagem = new GreenfootImage(140, 45);

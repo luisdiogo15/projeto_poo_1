@@ -2,7 +2,7 @@ import greenfoot.*;
 
 public class MyWorld extends World
 {
-    private int pontuacao = 0;
+    private int pontuacao;
     private ZIG zig;
     private ZAG zag;
     private Botao botaoDireito;
@@ -10,12 +10,25 @@ public class MyWorld extends World
     private Botao botaoGuardas;
     private Botao botaoDrone;
     private GreenfootSound somPorta;
-    private int pistasRecolhidas = 0;
-    private int totalPistas = 2;
+    private int pistasRecolhidas;
+    private int totalPistas;
 
     public MyWorld()
     {
         super(1200, 800, 1); // Largura, altura e tamanho de cada célula.
+        // Valores iniciais e objetos usados pelo mundo.
+        pontuacao = 0;
+        pistasRecolhidas = 0;
+        totalPistas = 2;
+        somPorta = null; // O ficheiro de áudio será acrescentado depois.
+
+        zig = new ZIG();
+        zag = new ZAG();
+        botaoDireito = new Botao();
+        botaoEsquerdo = new Botao();
+        botaoGuardas = new Botao();
+        botaoDrone = new Botao();
+
         setActOrder(Agente.class, Botao.class, PlataformaMovel.class);
         prepararMundo();
     }
@@ -61,10 +74,7 @@ public class MyWorld extends World
         addObject(new Escada(30, 240), 195, 390);
 
 
-        botaoDireito = new Botao();
-        botaoEsquerdo = new Botao();
-        botaoGuardas = new Botao();
-        botaoDrone = new Botao();
+
 
 
         // Primeiro botão: na plataforma de ZIG.
@@ -80,8 +90,7 @@ public class MyWorld extends World
         addObject(botaoDrone, 460, 350);
         
         
-        zig = new ZIG();
-        zag = new ZAG();
+
 
         addObject(zig, 100, 220);
         addObject(zag, 180, 220);
@@ -94,8 +103,7 @@ public class MyWorld extends World
 
     }
 
-    // somPorta = new GreenfootSound("porta.wav");
-        private void atualizarSomPorta()
+    private void atualizarSomPorta()
     {
         // Permite jogar enquanto ainda não existe o ficheiro de áudio.
         if (somPorta == null)

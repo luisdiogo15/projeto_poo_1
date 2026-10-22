@@ -21,8 +21,9 @@ public class MenuWorld extends World
         // Instruções alinhadas na zona central/direita
         showText("INSTRUÇÕES DE CONTROLO:", 680, 220);
         showText("ZIG: [A] Esquerda | [D] Direita | [W] Saltar", 680, 270);
-        showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 680, 310);
+        showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 450, 310);
         // Pressiona ENTER bem posicionado no céu/centro para ficar limpo e visível
+        showText("Coleta as pistas e foge pela porta sem seres apanhado pelos guardas!", 680, 310);
         showText("Pressiona [ENTER] para Iniciar o Nível 1", 680, 450);
     }
 

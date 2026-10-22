@@ -14,17 +14,14 @@ public class Drone extends Inimigo
     public void act()
     {
         MyWorld mundo = (MyWorld) getWorld();
+        int velocidadeAtual = 6;
 
-        // Abranda enquanto o novo botão direito estiver pressionado.
         if (mundo.deveAbrandarDrone())
         {
-            definirVelocidade(3);
-        }
-        else
-        {
-            definirVelocidade(6);
+            velocidadeAtual = 3;
         }
 
-        patrulhar();
+        // O drone patrulha sem usar um destino de distração.
+        atualizarComportamento(velocidadeAtual, false, 0);
     }
 }
