@@ -20,7 +20,7 @@ public class MyWorld extends World
         pontuacao = 0;
         pistasRecolhidas = 0;
         totalPistas = 2;
-        somPorta = null; // O ficheiro de áudio será acrescentado depois.
+        somPorta = new GreenfootSound("baterporta.mp3");
 
         zig = new ZIG();
         zag = new ZAG();
