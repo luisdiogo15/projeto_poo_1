@@ -89,7 +89,111 @@ public class MyWorld extends World
         return pistasRecolhidas >= totalPistas;
     }
 
+<<<<<<< HEAD
     // Conta uma pen e atribui os pontos habituais, até ao limite do nível.
+=======
+    
+    
+    public boolean existeDistracao()
+    {
+        return nivelAtual == 1 && botaoGuardas.estaPressionado();
+    }
+
+    public boolean deveAbrandarDrone()
+    {   
+        return nivelAtual == 1 && botaoDrone.estaPressionado();
+    }
+
+    public boolean chamarPlataforma()
+    {
+        // Os dois botões inferiores ficam destinados à plataforma móvel.
+        return nivelAtual == 1 && (botaoEsquerdo.estaPressionado()
+                               || botaoDireito.estaPressionado());
+    }
+
+public void act()
+    {
+        atualizarHUD();
+        atualizarSomPorta();
+
+        if (nivelAtual == 2)
+        {
+            showText("Nível 2: recolham as duas pens e desçam à porta central.",
+                     600, 65);
+        }
+        else if (nivelAtual == 1 && temTodasAsPistas())
+        {
+            // Mensagem que aparece no Nível 1 quando apanham as duas pistas
+            showText("Pistas recolhidas! Foge pela porta superior esquerda!", 600, 65);
+        }
+        else if (existeDistracao())
+        {
+            showText("Distração ativa", 600, 65);
+        }
+        else
+        {
+            showText("", 600, 65);
+        }
+
+        verificarVitoria();
+    }
+       
+    
+    private boolean estaNaSaida(Agente agente)
+    {
+        if (nivelAtual == 1)
+        {
+            return Math.abs(agente.getX() - 110) <= 60
+                && Math.abs(agente.getY() - 220) <= 5;
+        }
+
+        // Porta central no piso inferior do nível 2.
+        return Math.abs(agente.getX() - 600) <= 60
+            && Math.abs(agente.getY() - 673) <= 5;
+    }
+
+    private void verificarVitoria()
+    {
+        boolean objetivoCumprido;
+
+        if (nivelAtual == 1)
+        {
+            objetivoCumprido = temTodasAsPistas();
+        }
+        else
+        {
+            objetivoCumprido = temTodasAsPens();
+        }
+
+        if (objetivoCumprido && estaNaSaida(zig) && estaNaSaida(zag))
+        {
+            pararSomPorta();
+            Greenfoot.setWorld(new WinWorld(nivelAtual, pontuacao, pensRecolhidas));
+        }
+    }
+    
+    
+    
+    private void atualizarHUD()
+    {
+        if (zig != null && zag != null)
+        {
+            showText("Vidas ZIG: " + zig.getVidas(), 150, 30);
+            showText("Vidas ZAG: " + zag.getVidas(), 1050, 30);
+            showText("Pontuação: " + pontuacao, 600, 30);
+        }
+
+        if (nivelAtual == 1)
+        {
+            showText("Pistas: " + pistasRecolhidas + "/" + totalPistas, 600, 100);
+        }
+        else
+        {
+            showText("Pens: " + pensRecolhidas + "/" + totalPens, 600, 100);
+        }
+    }
+
+>>>>>>> 10edc41470e46a35993a23f1bfc0d9ec0d655235
     public void recolherPen()
     {
         if (pensRecolhidas < totalPens)
