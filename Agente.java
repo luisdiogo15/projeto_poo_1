@@ -19,7 +19,7 @@ public class Agente extends Entidade
         gravidade = 1;
         forcaSalto = -12;
         vidas = vidasIniciais;
-        duracaoInvulnerabilidade = 2500; // Proteção durante 2,5 segundos.
+        duracaoInvulnerabilidade = 1000; // Proteção durante 1,5 segundos.
         fimInvulnerabilidade = 0;
     }
 
