@@ -12,12 +12,30 @@ public class MyWorld extends World
     private GreenfootSound somPorta;
     private int pistasRecolhidas;
     private int totalPistas;
+    private int nivelAtual;
+    private int pontuacaoInicial;
+    private int pensRecolhidas;
+    private int totalPens;
 
     public MyWorld()
     {
-        super(1200, 800, 1); // Largura, altura e tamanho de cada célula.
+        this(1, 0); // O menu continua a iniciar o nível 1.
+    }
+
+    public MyWorld(int nivel, int pontosIniciais)
+    {
+        super(1200, 800, 1);
+        if (nivel != 1 && nivel != 2)
+        {
+            throw new IllegalArgumentException("Estão disponíveis os níveis 1 e 2.");
+        }
+
+        nivelAtual = nivel;
+        pontuacaoInicial = pontosIniciais;
+        pensRecolhidas = 0;
+        totalPens = 2;
         // Valores iniciais e objetos usados pelo mundo.
-        pontuacao = 0;
+        pontuacao = pontosIniciais;
         pistasRecolhidas = 0;
         totalPistas = 2;
         somPorta = new GreenfootSound("baterporta.mp3");
@@ -34,6 +52,57 @@ public class MyWorld extends World
     }
 
     private void prepararMundo()
+    {
+        if (nivelAtual == 1)
+        {
+            prepararNivel1();
+        }
+        else
+        {
+            prepararNivel2();
+        }
+    }
+
+    private void prepararNivel2()
+    {
+        GreenfootImage fundo = new GreenfootImage("fundo_nivel2.png");
+        fundo.scale(getWidth(), getHeight());
+        setBackground(fundo);
+
+        // Cada chamada recebe: largura, centro X e altura do topo.
+        adicionarPlataforma(310, 600, 149); // Partida central.
+        adicionarPlataforma(222, 111, 177);
+        adicionarPlataforma(222, 1089, 177);
+        adicionarPlataforma(198, 337, 281);
+        adicionarPlataforma(198, 863, 281);
+        adicionarPlataforma(384, 192, 455); // Piso da pen esquerda.
+        adicionarPlataforma(137, 479, 455);
+        adicionarPlataforma(137, 722, 455);
+        adicionarPlataforma(384, 1008, 455); // Piso da pen direita.
+        adicionarPlataforma(1200, 600, 723); // Piso da saída.
+
+        // Permitem recuperar uma pen se o jogador descer antes de a apanhar.
+        addObject(new Escada(20, 154), 40, 532);
+        addObject(new Escada(20, 154), 1160, 532);
+
+        addObject(zig, 560, 99);
+        addObject(zag, 640, 99);
+
+        // Os guardas mantêm-se nos respetivos pisos e zonas de patrulha.
+        addObject(new Seguranca(45, 350, 200), 240, 405);
+        addObject(new Seguranca(850, 1155, 1000), 960, 405);
+
+        addObject(new Pen(), 130, 438);
+        addObject(new Pen(), 1070, 438);
+    }
+
+    private void adicionarPlataforma(int largura, int centroX, int topo)
+    {
+        // A plataforma tem 16 píxeis de altura; o seu centro fica 8 abaixo do topo.
+        addObject(new Plataforma(largura, 16), centroX, topo + 8);
+    }
+
+    private void prepararNivel1()
     {
         // Fundo do Mundo
         GreenfootImage fundo = new GreenfootImage("fundo.png");
@@ -156,20 +225,19 @@ public class MyWorld extends World
     
     public boolean existeDistracao()
     {
-         // Só o esquerdo distrai os seguranças.
-        return botaoGuardas.estaPressionado();
+        return nivelAtual == 1 && botaoGuardas.estaPressionado();
     }
 
     public boolean deveAbrandarDrone()
     {   
-        return botaoDrone.estaPressionado();
+        return nivelAtual == 1 && botaoDrone.estaPressionado();
     }
 
     public boolean chamarPlataforma()
     {
         // Os dois botões inferiores ficam destinados à plataforma móvel.
-        return botaoEsquerdo.estaPressionado()
-        || botaoDireito.estaPressionado();
+        return nivelAtual == 1 && (botaoEsquerdo.estaPressionado()
+                               || botaoDireito.estaPressionado());
     }
 
     public void act()
@@ -177,7 +245,12 @@ public class MyWorld extends World
         atualizarHUD();
         atualizarSomPorta();
 
-        if (existeDistracao())
+        if (nivelAtual == 2)
+        {
+            showText("Nível 2: recolham as duas pens e desçam à porta central.",
+                     600, 65);
+        }
+        else if (existeDistracao())
         {
             showText("Distração ativa", 600, 65);
         }
@@ -195,17 +268,34 @@ public class MyWorld extends World
     
     private boolean estaNaSaida(Agente agente)
     {
-        // Zona da porta superior esquerda.
-        return Math.abs(agente.getX() - 110) <= 60
-            && Math.abs(agente.getY() - 220) <= 5;
+        if (nivelAtual == 1)
+        {
+            return Math.abs(agente.getX() - 110) <= 60
+                && Math.abs(agente.getY() - 220) <= 5;
+        }
+
+        // Porta central no piso inferior do nível 2.
+        return Math.abs(agente.getX() - 600) <= 60
+            && Math.abs(agente.getY() - 673) <= 5;
     }
 
     private void verificarVitoria()
     {
-        if (temTodasAsPistas() && estaNaSaida(zig) && estaNaSaida(zag))
+        boolean objetivoCumprido;
+
+        if (nivelAtual == 1)
+        {
+            objetivoCumprido = temTodasAsPistas();
+        }
+        else
+        {
+            objetivoCumprido = temTodasAsPens();
+        }
+
+        if (objetivoCumprido && estaNaSaida(zig) && estaNaSaida(zag))
         {
             pararSomPorta();
-            Greenfoot.setWorld(new WinWorld());
+            Greenfoot.setWorld(new WinWorld(nivelAtual, pontuacao, pensRecolhidas));
         }
     }
     
@@ -220,7 +310,43 @@ public class MyWorld extends World
             showText("Pontuação: " + pontuacao, 600, 30);
         }
 
-        showText("Pistas: " + pistasRecolhidas + "/" + totalPistas, 600, 100);
+        if (nivelAtual == 1)
+        {
+            showText("Pistas: " + pistasRecolhidas + "/" + totalPistas, 600, 100);
+        }
+        else
+        {
+            showText("Pens: " + pensRecolhidas + "/" + totalPens, 600, 100);
+        }
+    }
+
+    public void recolherPen()
+    {
+        if (nivelAtual == 2 && pensRecolhidas < totalPens)
+        {
+            pensRecolhidas++;
+            aumentarPontuacao(100);
+        }
+    }
+
+    public boolean temTodasAsPens()
+    {
+        return pensRecolhidas >= totalPens;
+    }
+
+    public int getPensRecolhidas()
+    {
+        return pensRecolhidas;
+    }
+
+    public int getNivelAtual()
+    {
+        return nivelAtual;
+    }
+
+    public int getPontuacaoInicial()
+    {
+        return pontuacaoInicial;
     }
 
     public void aumentarPontuacao(int pontos)

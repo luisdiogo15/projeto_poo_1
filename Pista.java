@@ -16,7 +16,7 @@ public class Pista extends Entidade
     {
         for (Agente agente : getWorld().getObjects(Agente.class))
         {
-            if (tocouNaPista(agente))
+            if (agente.tocaNoPonto(getX(), getY()))
             {
                 MyWorld mundo = (MyWorld) getWorld();
 
@@ -27,30 +27,4 @@ public class Pista extends Entidade
             }
         }
     }
-
-    private boolean tocouNaPista(Agente agente)
-    {
-        GreenfootImage imagemAgente = agente.getImage();
-
-        // Posição do centro da pista dentro da imagem do agente.
-        int pontoX = getX() - agente.getX()
-                   + imagemAgente.getWidth() / 2;
-
-        int pontoY = getY() - agente.getY()
-                   + imagemAgente.getHeight() / 2;
-
-        if (pontoX < 0 || pontoX >= imagemAgente.getWidth()
-            || pontoY < 0 || pontoY >= imagemAgente.getHeight())
-        {
-            return false;
-        }
-
-        // Verifica o contacto sem alterar o efeito de piscar.
-        GreenfootImage contacto = new GreenfootImage(imagemAgente);
-        contacto.setTransparency(255);
-
-        // Só aceita contacto numa parte visível do agente.
-        return contacto.getColorAt(pontoX, pontoY).getAlpha() >= 80;
-    }
 }
-
