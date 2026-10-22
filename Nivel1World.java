@@ -97,7 +97,12 @@ public class Nivel1World extends MyWorld
         super.act(); // Atualiza as vidas e a pontuação.
         atualizarSomPorta();
 
-        if (existeDistracao())
+        if (temTodasAsPistas())
+        {
+            // A mensagem deste objetivo pertence apenas ao nível 1.
+            showText("Pistas recolhidas! Foge pela porta superior esquerda!", 600, 65);
+        }
+        else if (existeDistracao())
         {
             showText("Distração ativa", 600, 65);
         }
