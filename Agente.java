@@ -171,6 +171,23 @@ public class Agente extends Entidade
         }
     }
 
+    public boolean tocaNoPonto(int x, int y)
+    {
+        int pontoX = x - getX() + getImage().getWidth() / 2;
+        int pontoY = y - getY() + getImage().getHeight() / 2;
+
+        if (pontoX < 0 || pontoX >= getImage().getWidth()
+            || pontoY < 0 || pontoY >= getImage().getHeight())
+        {
+            return false;
+        }
+
+        // Ignora margens transparentes e mantém a recolha durante o piscar.
+        GreenfootImage contacto = new GreenfootImage(getImage());
+        contacto.setTransparency(255);
+        return contacto.getColorAt(pontoX, pontoY).getAlpha() >= 80;
+    }
+
     public int getVidas()
     {
         return vidas;
@@ -194,8 +211,11 @@ public class Agente extends Entidade
 
         if (vidas <= 0)
         {
-            ((MyWorld) getWorld()).pararSomPorta();
-            Greenfoot.setWorld(new GameOverWorld());
+            MyWorld mundo = (MyWorld) getWorld();
+            mundo.pararSomPorta();
+            Greenfoot.setWorld(new GameOverWorld(
+                mundo.getNivelAtual(), mundo.getPontuacaoInicial()
+            ));
         }
     }
 

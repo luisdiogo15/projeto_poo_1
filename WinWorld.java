@@ -2,37 +2,70 @@ import greenfoot.*;
 
 public class WinWorld extends World
 {
+    private int nivelConcluido;
+    private int pontuacao;
+    private int pensRecolhidas;
+
     public WinWorld()
-    {    
+    {
+        this(1, 0, 0);
+    }
+
+    public WinWorld(int nivel, int pontos, int pens)
+    {
         super(1200, 800, 1);
+        nivelConcluido = nivel;
+        pontuacao = pontos;
+        pensRecolhidas = pens;
         prepararEcra();
     }
 
     private void prepararEcra()
     {
-        GreenfootImage fundo = new GreenfootImage("background1conc.png");
+        GreenfootImage fundo;
+
+        if (nivelConcluido == 1)
+        {
+            fundo = new GreenfootImage("background1conc.png");
+        }
+        else
+        {
+            fundo = new GreenfootImage("fundo_nivel2.png");
+        }
+
         fundo.scale(getWidth(), getHeight());
+        fundo.setColor(new Color(0, 0, 0, 200));
+        fundo.fillRect(140, 25, 920, 245);
+        fundo.fillRect(140, 695, 920, 80);
         setBackground(fundo);
-        
-        
-        showText("NÍVEL 1 CONCLUÍDO!", 600, 65);
-        showText("Excelente trabalho, Agentes ZIG e ZAG!", 600, 110);
 
-        // Resumo das duas pistas recolhidas neste nível.
-        showText("Pista 1: O país está prestes a ser destruído.", 600, 175);
-        showText("Pista 2: Coleta as pens!", 600, 215);
+        showText("NÍVEL " + nivelConcluido + " CONCLUÍDO!", 600, 65);
+        showText("Pontuação: " + pontuacao, 600, 110);
 
-        showText("Pressiona [ENTER] para avançar para o Nível 2", 600, 740);
+        if (nivelConcluido == 1)
+        {
+            showText("Pista 1: O país está prestes a ser destruído.", 600, 175);
+            showText("Pista 2: Coleta as pens!", 600, 215);
+            showText("Pressiona ENTER para avançar para o Nível 2", 600, 735);
+        }
+        else
+        {
+            showText("Pens recuperadas: " + pensRecolhidas + "/2", 600, 175);
+            showText("Os códigos de acesso estão prontos para o nível 3.", 600, 215);
+            showText("O nível 3 será acrescentado na próxima etapa.", 600, 720);
+            showText("Pressiona M para voltar ao menu", 600, 752);
+        }
     }
-        
 
     public void act()
     {
-        if (Greenfoot.isKeyDown("enter"))
+        if (nivelConcluido == 1 && Greenfoot.isKeyDown("enter"))
         {
-            // Quando criarem a classe do Nível 2, mudem para:
-            // Greenfoot.setWorld(new Nivel2World());
-            Greenfoot.setWorld(new MyWorld());
+            Greenfoot.setWorld(new MyWorld(2, pontuacao));
+        }
+        else if (nivelConcluido == 2 && Greenfoot.isKeyDown("m"))
+        {
+            Greenfoot.setWorld(new MenuWorld());
         }
     }
 }
