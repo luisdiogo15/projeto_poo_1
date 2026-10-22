@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Representa uma pista que conta para o objetivo do primeiro nível.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class Pista extends Entidade
 {
     public Pista()
@@ -12,6 +16,7 @@ public class Pista extends Entidade
         setImage(imagem);
     }
 
+    @Override
     public void act()
     {
         for (Agente agente : getWorld().getObjects(Agente.class))

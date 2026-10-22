@@ -1,15 +1,27 @@
 import greenfoot.*;
 
+/**
+ * Deteta um agente em cima do botão e apresenta o seu estado.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class Botao extends Entidade
 {
     private boolean pressionado;
+    private GreenfootImage imagemAtiva;
+    private GreenfootImage imagemInativa;
 
     public Botao()
     {
         pressionado = false;
+        // Carrega as duas imagens apenas uma vez por botão.
+        imagemAtiva = new GreenfootImage("botaoverde.png");
+        imagemInativa = new GreenfootImage("botaovermelho.png");
+        imagemAtiva.scale(60, 20);
+        imagemInativa.scale(60, 20);
         atualizarImagem();
     }
 
+    @Override
     public void act()
     {
         boolean novoEstado = temAgenteEmCima();
@@ -49,20 +61,14 @@ public class Botao extends Entidade
 
     private void atualizarImagem()
     {
-        GreenfootImage imagem;
-
         if (pressionado)
         {
-            imagem = new GreenfootImage("botaoverde.png");
+            setImage(imagemAtiva);
         }
         else
         {
-            imagem = new GreenfootImage("botaovermelho.png");
+            setImage(imagemInativa);
         }
-
-
-        imagem.scale(60, 20);
-        setImage(imagem);
     }
 
     public boolean estaPressionado()

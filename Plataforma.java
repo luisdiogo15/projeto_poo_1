@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Cria uma superfície de apoio com cor ou com uma imagem.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class Plataforma extends Actor
 {
     // Construtor 1: Cria uma plataforma invisível/transparente (ou com cor de teste)
@@ -15,7 +19,7 @@ public class Plataforma extends Actor
         setImage(imagem);
     }
 
-    // OVERLOADING: Construtor 2 com assinatura diferente (recebe o nome de uma imagem)
+    // Sobrecarga de construtores: esta versão recebe também o nome da imagem.
     public Plataforma(String nomeImagem, int largura, int altura)
     {
         GreenfootImage imagem = new GreenfootImage(nomeImagem);

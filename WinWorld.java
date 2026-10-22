@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Mostra o resultado do nível e permite avançar ou regressar ao menu.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class WinWorld extends World
 {
     private int nivelConcluido;
@@ -28,9 +32,13 @@ public class WinWorld extends World
         {
             fundo = new GreenfootImage("background1conc.png");
         }
+        else if (nivelConcluido == 2)
+        {
+            fundo = new GreenfootImage("nivel2_concluido.png");
+        }
         else
         {
-            fundo = new GreenfootImage("fundo_nivel2.png");
+            fundo = new GreenfootImage("background_nivel3.png");
         }
 
         fundo.scale(getWidth(), getHeight());
@@ -39,7 +47,14 @@ public class WinWorld extends World
         fundo.fillRect(140, 695, 920, 80);
         setBackground(fundo);
 
-        showText("NÍVEL " + nivelConcluido + " CONCLUÍDO!", 600, 65);
+        if (nivelConcluido < 3)
+        {
+            showText("NÍVEL " + nivelConcluido + " CONCLUÍDO!", 600, 65);
+        }
+        else
+        {
+            showText("MISSÃO CONCLUÍDA!", 600, 65);
+        }
         showText("Pontuação: " + pontuacao, 600, 110);
 
         if (nivelConcluido == 1)
@@ -48,24 +63,36 @@ public class WinWorld extends World
             showText("Pista 2: Coleta as pens!", 600, 215);
             showText("Pressiona ENTER para avançar para o Nível 2", 600, 735);
         }
-        else
+        else if (nivelConcluido == 2)
         {
             showText("Pens recuperadas: " + pensRecolhidas + "/2", 600, 175);
             showText("Os códigos de acesso estão prontos para o nível 3.", 600, 215);
-            showText("O nível 3 será acrescentado na próxima etapa.", 600, 720);
-            showText("Pressiona M para voltar ao menu", 600, 752);
+            showText("Pressiona ENTER para avançar para o Nível 3", 600, 735);
+        }
+        else
+        {
+            showText("O ataque foi desativado pelos dois agentes!", 600, 175);
+            showText("Pressiona ENTER para voltar ao menu", 600, 735);
         }
     }
 
+    @Override
     public void act()
     {
-        if (nivelConcluido == 1 && Greenfoot.isKeyDown("enter"))
+        if (Greenfoot.isKeyDown("enter"))
         {
-            Greenfoot.setWorld(new MyWorld(2, pontuacao));
-        }
-        else if (nivelConcluido == 2 && Greenfoot.isKeyDown("m"))
-        {
-            Greenfoot.setWorld(new MenuWorld());
+            if (nivelConcluido == 1)
+            {
+                Greenfoot.setWorld(new Nivel2World(pontuacao));
+            }
+            else if (nivelConcluido == 2)
+            {
+                Greenfoot.setWorld(new Nivel3World(pontuacao, pensRecolhidas));
+            }
+            else
+            {
+                Greenfoot.setWorld(new MenuWorld());
+            }
         }
     }
 }

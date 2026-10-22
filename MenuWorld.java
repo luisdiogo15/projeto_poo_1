@@ -1,5 +1,9 @@
 import greenfoot.*;
 
+/**
+ * Apresenta as instruções e permite iniciar o primeiro nível.
+ * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
+ */
 public class MenuWorld extends World
 {
     public MenuWorld()
@@ -27,11 +31,12 @@ public class MenuWorld extends World
         showText("Pressiona [ENTER] para Iniciar o Nível 1", 680, 340);
     }
 
+    @Override
     public void act()
     {
         if (Greenfoot.isKeyDown("enter"))
         {
-            Greenfoot.setWorld(new MyWorld());
+            Greenfoot.setWorld(new Nivel1World());
         }
     }
 }
