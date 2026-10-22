@@ -169,7 +169,7 @@ public class Agente extends Entidade
     
         public void acompanharPlataforma(Plataforma plataforma, int deslocamento)
     {
-    // Ao saltar, deixa de acompanhar a plataforma.
+        // Ao saltar, deixa de acompanhar a plataforma.
         if (velocidadeVertical < 0)
         {
             return;
