@@ -25,8 +25,8 @@ public class GameOverWorld extends World
         setBackground(fundo);
 
         showText("GAME OVER", 600, 350);
-        showText("A missão falhou! Os espiões foram capturados.", 600, 420);
-        showText("Pressiona R para reiniciar o Nível " + nivel, 600, 520);
+        showText("Os espiões foram capturados.", 600, 420);
+        showText("Pressiona [R] para reiniciar o Nível " + nivel, 600, 520);
     }
 
     public void act()
