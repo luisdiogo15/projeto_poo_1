@@ -5,13 +5,14 @@ public class Inimigo extends Entidade
     private int limiteEsquerdo;
     private int limiteDireito;
     private int velocidade;
-    private int direcao = 1;
+    private int direcao;
 
     public Inimigo(int limiteEsquerdo, int limiteDireito, int velocidade)
     {
         this.limiteEsquerdo = limiteEsquerdo;
         this.limiteDireito = limiteDireito;
         this.velocidade = velocidade;
+        direcao = 1;
     }
 
     public void act()
@@ -20,12 +21,27 @@ public class Inimigo extends Entidade
     }
     
     
-    protected void definirVelocidade(int novaVelocidade)
+    public void atualizarComportamento(int novaVelocidade,
+                                      boolean distraido, int destinoX)
+    {
+        definirVelocidade(novaVelocidade);
+
+        if (distraido)
+        {
+            irPara(destinoX);
+        }
+        else
+        {
+            regressarAPatrulha();
+        }
+    }
+
+    private void definirVelocidade(int novaVelocidade)
     {
         velocidade = novaVelocidade;
     }
 
-    protected void irPara(int destinoX)
+    private void irPara(int destinoX)
     {
         int proximoX = getX();
 
@@ -42,7 +58,7 @@ public class Inimigo extends Entidade
         setLocation(proximoX, getY());
     }
 
-    protected void regressarAPatrulha()
+    private void regressarAPatrulha()
     {
         // Regressa à sua zona antes de retomar a patrulha.
         if (getX() > limiteDireito)
@@ -60,7 +76,7 @@ public class Inimigo extends Entidade
     }
     
     
-    protected void patrulhar()
+    private void patrulhar()
     {
         int proximoX = getX() + velocidade * direcao;
 
