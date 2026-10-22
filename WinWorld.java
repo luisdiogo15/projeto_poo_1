@@ -20,7 +20,7 @@ public class WinWorld extends World
 
         // Resumo das duas pistas recolhidas neste nível.
         showText("Pista 1: O país está prestes a ser destruído.", 600, 175);
-        showText("Pista 2: Não percas tempo, desativa o ataque nos computadores!", 600, 215);
+        showText("Pista 2: Coleta as pens!", 600, 215);
 
         showText("Pressiona [ENTER] para avançar para o Nível 2", 600, 740);
     }

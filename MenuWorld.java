@@ -19,12 +19,12 @@ public class MenuWorld extends World
         showText("ZIG & ZAG: OPERAÇÃO ESPIÃO", 680, 120);
 
         // Instruções alinhadas na zona central/direita
-        showText("INSTRUÇÕES DE CONTROLO:", 680, 220);
-        showText("ZIG: [A] Esquerda | [D] Direita | [W] Saltar", 680, 270);
-        showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 450, 310);
+        showText("INSTRUÇÕES DE CONTROLO:", 680, 170);
+        showText("ZIG: [A] Esquerda | [D] Direita | [W] Saltar", 680, 205);
+        showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 680, 235);
         // Pressiona ENTER bem posicionado no céu/centro para ficar limpo e visível
-        showText("Coleta as pistas e foge pela porta sem seres apanhado pelos guardas!", 680, 310);
-        showText("Pressiona [ENTER] para Iniciar o Nível 1", 680, 450);
+        showText("DICA: Coleta as pistas e foge pela porta sem seres apanhado pelos guardas!", 680, 280);
+        showText("Pressiona [ENTER] para Iniciar o Nível 1", 680, 340);
     }
 
     public void act()
