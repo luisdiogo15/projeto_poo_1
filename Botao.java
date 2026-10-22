@@ -60,7 +60,7 @@ public class Botao extends Entidade
             imagem = new GreenfootImage("botaovermelho.png");
         }
 
-        
+
         imagem.scale(60, 20);
         setImage(imagem);
     }
