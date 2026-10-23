@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Mostra a derrota e permite reiniciar o nível com os dados de entrada.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class GameOverWorld extends World
 {
     private int nivel;
