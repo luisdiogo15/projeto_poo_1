@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Disponibiliza operações comuns aos agentes, inimigos e objetos interativos.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Entidade extends Actor
 {
     private GreenfootImage imagemParada;

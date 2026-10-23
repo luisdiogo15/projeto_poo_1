@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Mostra o resultado do nível e permite avançar ou regressar ao menu.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class WinWorld extends World
 {
     private int nivelConcluido;

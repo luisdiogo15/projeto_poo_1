@@ -2,27 +2,27 @@ import greenfoot.*;
 
 public class Nivel1World extends MyWorld
 {
-    private Botao botaoDireito;
-    private Botao botaoEsquerdo;
-    private Botao botaoGuardas;
-    private Botao botaoDrone;
-    private GreenfootSound somPorta;
+    private Botao botaoDireito; // Botão para chamar a plataforma móvel pelo lado direito
+    private Botao botaoEsquerdo; // Botão para chamar a plataforma móvel pelo lado esquerdo
+    private Botao botaoGuardas; // Botão que ativa a distração dos guardas
+    private Botao botaoDrone; // Botão que abranda o movimento do drone
+    private GreenfootSound somPorta; // Som associado à porta/distração no nível
 
     public Nivel1World()
     {
-        this(0);
+        this(0); // encaminha ao contrutor com parâmetros assumindo 0 pontos iniciais
     }
 
-    public Nivel1World(int pontosIniciais)
+    public Nivel1World(int pontosIniciais) // construtor principal do nivel 1 que recebe os pontos
     {
-        super(1, pontosIniciais, 0);
+        super(1, pontosIniciais, 0); // chama o construtor da classe mãe , no caso, nivel 1 , pontos iniciais e 0 pens
 
-        botaoDireito = new Botao();
-        botaoEsquerdo = new Botao();
-        botaoGuardas = new Botao();
-        botaoDrone = new Botao();
-        somPorta = new GreenfootSound("baterporta.mp3");
-        prepararMundo();
+        botaoDireito = new Botao(); // Inicializa o botão direito
+        botaoEsquerdo = new Botao(); // Inicializa o botão esquerdo
+        botaoGuardas = new Botao(); // Inicializa o botão dos guardas
+        botaoDrone = new Botao(); // Inicializa o botão do drone
+        somPorta = new GreenfootSound("baterporta.mp3"); // Carrega o ficheiro de som da porta
+        prepararMundo(); // Chama o método para configurar o mapa do nível
     }
 
     private void prepararMundo()
@@ -90,49 +90,47 @@ public class Nivel1World extends MyWorld
     @Override
     public void act()
     {
-        super.act(); // Atualiza as vidas e a pontuação.
-        atualizarSomPorta();
+        super.act(); // Atualiza as vidas e a pontuação , hud no geral
+        atualizarSomPorta(); // atualisa o estado do som da porta/distração
 
         if (temTodasAsPistas())
         {
-            // A mensagem deste objetivo pertence apenas ao nível 1.
+            // se tiver todas as pistas aparece a mensagem de sucesso apenas para o nivel 1
             showText("Pistas recolhidas! Foge pela porta superior esquerda!", 600, 65);
         }
         else if (existeDistracao())
         {
-            showText("Distração ativa", 600, 65);
+            showText("Distração ativa", 600, 65); // mostra mensagem de estar distração ativa
         }
         else
         {
-            showText("", 600, 65);
+            showText("", 600, 65); // limpa o texto secundário do topo se nenhuma condição se aplicar
         }
 
-        showText("Pistas: " + getPistasRecolhidas() + "/" + getTotalPistas(),
-                 600, 100);
+        showText("Pistas: " + getPistasRecolhidas() + "/" + getTotalPistas(),600, 100); // mostra o contador de pistas recolhidas
 
         if (temTodasAsPistas() && agentesNaSaida(110, 220))
         {
-            concluirNivel();
+            concluirNivel(); // se tiver todas as pista e tiver no lugar suposto para a saida avanca para o ecra de vitoria
         }
     }
 
     @Override
     public boolean existeDistracao()
     {
-        return botaoGuardas.estaPressionado();
+        return botaoGuardas.estaPressionado(); // retorna verdadeiro se o botao dos guardas tiver a ser pressionado
     }
 
     @Override
     public boolean deveAbrandarDrone()
     {
-        return botaoDrone.estaPressionado();
+        return botaoDrone.estaPressionado(); // retorna verdadeiro se o botao do drone estiver a ser pressionado
     }
 
     @Override
     public boolean chamarPlataforma()
     {
-        return botaoEsquerdo.estaPressionado()
-            || botaoDireito.estaPressionado();
+        return botaoEsquerdo.estaPressionado()|| botaoDireito.estaPressionado(); // Retorna verdadeiro se algum dos botões da plataforma móvel for ativado
     }
 
     private void atualizarSomPorta()
@@ -140,19 +138,19 @@ public class Nivel1World extends MyWorld
         // Confirma que existe um objeto de som antes de o utilizar.
         if (somPorta == null)
         {
-            return;
+            return; // sai do metodo se o som for nulo
         }
 
         if (existeDistracao())
         {
             if (!somPorta.isPlaying())
             {
-                somPorta.playLoop();
+                somPorta.playLoop(); // toca o som em loop contínuo enquanto houver distração
             }
         }
         else
         {
-            pararSomPorta();
+            pararSomPorta(); // para o som se a distração terminar
         }
     }
 
@@ -161,7 +159,7 @@ public class Nivel1World extends MyWorld
     {
         if (somPorta != null)
         {
-            somPorta.stop();
+            somPorta.stop(); // para a reprodução do som da porta de forma segura
         }
     }
 }

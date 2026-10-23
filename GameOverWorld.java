@@ -3,7 +3,7 @@ import greenfoot.*;
 
 public class GameOverWorld extends World
 {
-    private int nivel;
+    private int nivel; 
     private int pontuacaoInicial;
     private int pensIniciais;
     private GreenfootSound somDerrota;
@@ -27,7 +27,7 @@ public class GameOverWorld extends World
         pontuacaoInicial = pontosIniciais;
         somDerrota = new GreenfootSound("derrota_som.mp3");
         somReproduzido = false;
-        MusicaFundo.getInstancia().parar(); // Dá lugar ao som de derrota.
+        MusicaFundo.getInstancia().parar(); 
         prepararEcra();
     }
 
@@ -45,28 +45,28 @@ public class GameOverWorld extends World
     @Override
     public void act()
     {
-        // Toca apenas uma vez quando o ecrã de derrota começa a atuar.
+        // Toca o som da derrota quando o ecrã de derrota aparece
         if (!somReproduzido)
         {
-            somDerrota.play();
-            somReproduzido = true;
+            somDerrota.play(); // reproduz o som
+            somReproduzido = true;  // altera o estado para não tocar em loop
         }
 
         if (Greenfoot.isKeyDown("r"))
         {
             somDerrota.stop();
-            // Recomeça o nível com os pontos que existiam à entrada.
+            // Recomeça o nível com os pontos que estavam antes.
             if (nivel == 1)
             {
-                Greenfoot.setWorld(new Nivel1World(pontuacaoInicial));
+                Greenfoot.setWorld(new Nivel1World(pontuacaoInicial)); // reinicia o nivel 1
             }
             else if (nivel == 2)
             {
-                Greenfoot.setWorld(new Nivel2World(pontuacaoInicial));
+                Greenfoot.setWorld(new Nivel2World(pontuacaoInicial)); // reinicia o nivel 2
             }
             else
             {
-                Greenfoot.setWorld(new Nivel3World(pontuacaoInicial, pensIniciais));
+                Greenfoot.setWorld(new Nivel3World(pontuacaoInicial, pensIniciais)); // reinicia o nivel 3
             }
         }
     }
@@ -74,6 +74,6 @@ public class GameOverWorld extends World
     @Override
     public void stopped()
     {
-        somDerrota.stop(); // Para também se carregarem em Pause.
+        somDerrota.stop(); // Para parar o som da derrota se meter o jogo em pausa
     }
 }
