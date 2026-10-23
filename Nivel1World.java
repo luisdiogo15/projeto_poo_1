@@ -1,9 +1,5 @@
 import greenfoot.*;
 
-/**
- * Define o mapa, as pistas e os mecanismos do primeiro nível.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
 public class Nivel1World extends MyWorld
 {
     private Botao botaoDireito;
