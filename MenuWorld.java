@@ -34,9 +34,16 @@ public class MenuWorld extends World
     @Override
     public void act()
     {
+        MusicaFundo.getInstancia().tocar();
         if (Greenfoot.isKeyDown("enter"))
         {
             Greenfoot.setWorld(new Nivel1World());
         }
+    }
+
+    @Override
+    public void stopped()
+    {
+        MusicaFundo.getInstancia().pausar();
     }
 }

@@ -9,6 +9,8 @@ public class WinWorld extends World
     private int nivelConcluido;
     private int pontuacao;
     private int pensRecolhidas;
+    private GreenfootSound somVitoria;
+    private boolean somReproduzido;
 
     public WinWorld()
     {
@@ -21,6 +23,12 @@ public class WinWorld extends World
         nivelConcluido = nivel;
         pontuacao = pontos;
         pensRecolhidas = pens;
+        somVitoria = new GreenfootSound("vitoria_final.mp3");
+        somReproduzido = false;
+        if (nivelConcluido == 3)
+        {
+            MusicaFundo.getInstancia().parar(); // Dá lugar à vitória final.
+        }
         prepararEcra();
     }
 
@@ -38,7 +46,7 @@ public class WinWorld extends World
         }
         else
         {
-            fundo = new GreenfootImage("background_nivel3.png");
+            fundo = new GreenfootImage("background_nivel3_final.png");
         }
 
         fundo.scale(getWidth(), getHeight());
@@ -79,8 +87,21 @@ public class WinWorld extends World
     @Override
     public void act()
     {
+        if (nivelConcluido < 3)
+        {
+            MusicaFundo.getInstancia().tocar();
+        }
+
+        // Só a conclusão do nível 3 toca o som de vitória final.
+        if (nivelConcluido == 3 && !somReproduzido)
+        {
+            somVitoria.play();
+            somReproduzido = true;
+        }
+
         if (Greenfoot.isKeyDown("enter"))
         {
+            somVitoria.stop();
             if (nivelConcluido == 1)
             {
                 Greenfoot.setWorld(new Nivel2World(pontuacao));
@@ -94,5 +115,15 @@ public class WinWorld extends World
                 Greenfoot.setWorld(new MenuWorld());
             }
         }
+    }
+
+    @Override
+    public void stopped()
+    {
+        if (nivelConcluido < 3)
+        {
+            MusicaFundo.getInstancia().pausar();
+        }
+        somVitoria.stop(); // Para também se carregarem em Pause.
     }
 }

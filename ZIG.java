@@ -13,6 +13,7 @@ public class ZIG extends Agente
         GreenfootImage imagem = getImage();
         imagem.scale(70, 100);
         setImage(imagem);
+        prepararMovimento("zig_andar.png", 326, 74, 753, 1004);
     }
 
     @Override

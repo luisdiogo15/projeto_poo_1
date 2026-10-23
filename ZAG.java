@@ -13,6 +13,7 @@ public class ZAG extends Agente
         GreenfootImage imagem = getImage();
         imagem.scale(70, 100);
         setImage(imagem);
+        prepararMovimento("zag_andar.png", 356, 72, 717, 962);
     }
 
     @Override

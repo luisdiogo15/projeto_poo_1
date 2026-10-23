@@ -16,6 +16,7 @@ public class Seguranca extends Inimigo
         GreenfootImage imagem = new GreenfootImage("seguranca.png");
         imagem.scale(70, 100);
         setImage(imagem);
+        prepararMovimento("seguranca_lado.png", 333, 29, 755, 1075);
     }
 
     @Override

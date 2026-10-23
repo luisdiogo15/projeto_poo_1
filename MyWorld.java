@@ -19,13 +19,19 @@ public class MyWorld extends World
 
     public MyWorld(int nivel, int pontosIniciais, int pensDeEntrada)
     {
+        this(nivel, pontosIniciais, pensDeEntrada, 2);
+    }
+
+    // Cada nível pode indicar quantas pistas exige.
+    public MyWorld(int nivel, int pontosIniciais, int pensDeEntrada, int numeroPistas)
+    {
         super(1200, 800, 1);
 
         nivelAtual = nivel;
         pontuacao = pontosIniciais;
         pontuacaoInicial = pontosIniciais;
         pistasRecolhidas = 0;
-        totalPistas = 2;
+        totalPistas = numeroPistas;
         pensRecolhidas = pensDeEntrada;
         pensIniciais = pensDeEntrada;
         totalPens = 2;
@@ -38,6 +44,7 @@ public class MyWorld extends World
     @Override
     public void act()
     {
+        MusicaFundo.getInstancia().tocar();
         atualizarHUD();
     }
 
@@ -139,6 +146,7 @@ public class MyWorld extends World
     @Override
     public void stopped()
     {
+        MusicaFundo.getInstancia().pausar();
         pararSomPorta();
     }
 
