@@ -6,6 +6,61 @@ import greenfoot.*;
  */
 public class Entidade extends Actor
 {
+    private GreenfootImage imagemParada;
+    private GreenfootImage imagemDireita;
+    private GreenfootImage imagemEsquerda;
+
+    public Entidade()
+    {
+        imagemParada = null;
+        imagemDireita = null;
+        imagemEsquerda = null;
+    }
+
+    // Chamado no construtor de quem tem uma imagem própria para andar.
+    public void prepararMovimento(String nomeImagem, int x, int y,
+                                 int largura, int altura)
+    {
+        imagemParada = getImage();
+        GreenfootImage original = new GreenfootImage(nomeImagem);
+        GreenfootImage corpo = new GreenfootImage(largura, altura);
+        corpo.drawImage(original, -x, -y);
+
+        // Mantém a área de colisão de 70x100 e os pés à mesma altura.
+        int larguraCorpo = Math.min(70, largura * 94 / altura);
+        corpo.scale(larguraCorpo, 94);
+        imagemDireita = new GreenfootImage(70, 100);
+        imagemDireita.drawImage(corpo, (70 - larguraCorpo) / 2, 3);
+        imagemEsquerda = new GreenfootImage(imagemDireita);
+        imagemEsquerda.mirrorHorizontally();
+    }
+
+    public void atualizarImagemMovimento(int deslocamentoX)
+    {
+        if (imagemDireita == null)
+        {
+            return; // Objetos sem imagem de movimento conservam a sua imagem.
+        }
+
+        int transparencia = getImage().getTransparency();
+
+        if (deslocamentoX > 0)
+        {
+            setImage(imagemDireita);
+        }
+        else if (deslocamentoX < 0)
+        {
+            setImage(imagemEsquerda);
+        }
+        else
+        {
+            setImage(imagemParada);
+        }
+
+        // Trocar de imagem não cancela o piscar depois de perder uma vida.
+        getImage().setTransparency(transparencia);
+    }
+
     // Dois atores só são iguais se forem o mesmo objeto, mesmo que estejam juntos.
     @Override
     public boolean equals(Object objeto)

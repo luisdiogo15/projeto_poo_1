@@ -9,15 +9,23 @@ public class RoboTerrestre extends Inimigo
     private boolean ativo;
     private GreenfootImage imagemAtiva;
     private GreenfootImage imagemInativa;
+    private GreenfootImage imagemAtivaEsquerda;
+    private GreenfootImage imagemInativaEsquerda;
+    private boolean aOlharParaDireita;
 
     public RoboTerrestre(int limiteEsquerdo, int limiteDireito)
     {
         super(limiteEsquerdo, limiteDireito, 3);
         ativo = true;
+        aOlharParaDireita = true;
 
         // Cada imagem tem margens diferentes, mas ambas ficam com o mesmo tamanho.
         imagemAtiva = prepararImagem("robo_terrestre.png", 308, 106, 957, 830);
         imagemInativa = prepararImagem("drone_desativado.png", 289, 112, 972, 835);
+        imagemAtivaEsquerda = new GreenfootImage(imagemAtiva);
+        imagemAtivaEsquerda.mirrorHorizontally();
+        imagemInativaEsquerda = new GreenfootImage(imagemInativa);
+        imagemInativaEsquerda.mirrorHorizontally();
         setImage(imagemAtiva);
     }
 
@@ -36,7 +44,19 @@ public class RoboTerrestre extends Inimigo
     {
         if (ativo)
         {
+            int xAntes = getX();
             atualizarComportamento(3, false, 0);
+
+            if (getX() > xAntes)
+            {
+                aOlharParaDireita = true;
+            }
+            else if (getX() < xAntes)
+            {
+                aOlharParaDireita = false;
+            }
+
+            atualizarImagem();
         }
     }
 
@@ -45,15 +65,27 @@ public class RoboTerrestre extends Inimigo
         if (ativo != novoEstado)
         {
             ativo = novoEstado;
+            atualizarImagem();
+        }
+    }
 
-            if (ativo)
-            {
-                setImage(imagemAtiva);
-            }
-            else
-            {
-                setImage(imagemInativa);
-            }
+    private void atualizarImagem()
+    {
+        if (ativo && aOlharParaDireita)
+        {
+            setImage(imagemAtiva);
+        }
+        else if (ativo)
+        {
+            setImage(imagemAtivaEsquerda);
+        }
+        else if (aOlharParaDireita)
+        {
+            setImage(imagemInativa);
+        }
+        else
+        {
+            setImage(imagemInativaEsquerda);
         }
     }
 

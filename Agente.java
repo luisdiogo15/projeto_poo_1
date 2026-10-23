@@ -31,6 +31,7 @@ public class Agente extends Entidade
     public void controlar(String esquerda, String direita,
                           String cima, String baixo)
     {
+        int xAntes = getX();
         // O movimento horizontal permite sair da escada.
         if (Greenfoot.isKeyDown(esquerda))
         {
@@ -54,6 +55,7 @@ public class Agente extends Entidade
             aplicarGravidade();
         }
 
+        atualizarImagemMovimento(getX() - xAntes);
         verificarDano();
     }
 

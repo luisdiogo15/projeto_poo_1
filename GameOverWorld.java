@@ -30,6 +30,7 @@ public class GameOverWorld extends World
         pontuacaoInicial = pontosIniciais;
         somDerrota = new GreenfootSound("derrota_som.mp3");
         somReproduzido = false;
+        MusicaFundo.getInstancia().parar(); // Dá lugar ao som de derrota.
         prepararEcra();
     }
 

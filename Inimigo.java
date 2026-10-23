@@ -67,7 +67,7 @@ public class Inimigo extends Entidade
             proximoX = Math.max(getX() - velocidade, destinoX);
         }
 
-        setLocation(proximoX, getY());
+        deslocarPara(proximoX);
     }
 
     private void regressarAPatrulha()
@@ -104,6 +104,13 @@ public class Inimigo extends Entidade
             direcao = 1;
         }
 
-        setLocation(proximoX, getY());
+        deslocarPara(proximoX);
+    }
+
+    private void deslocarPara(int novoX)
+    {
+        int deslocamento = novoX - getX();
+        setLocation(novoX, getY());
+        atualizarImagemMovimento(deslocamento);
     }
 }

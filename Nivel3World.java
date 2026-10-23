@@ -68,7 +68,8 @@ public class Nivel3World extends MyWorld
 
         colocarAgentes(100, 167, 180, 167);
 
-        addObject(botaoSuperior, 240, 212);
+        // Desativa o laser esquerdo a partir da plataforma intermédia direita.
+        addObject(botaoSuperior, 900, 494);
         addObject(botaoComputador, 400, 709);
         // Qualquer um destes botões mantém os quatro robôs desligados.
         addObject(botaoRobo, 900, 251);     // Plataforma superior direita.
@@ -190,3 +191,4 @@ public class Nivel3World extends MyWorld
         inicioDesativacao = -1; // A pausa não conta como tempo de utilização.
     }
 }
+

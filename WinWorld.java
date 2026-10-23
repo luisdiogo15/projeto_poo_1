@@ -25,6 +25,10 @@ public class WinWorld extends World
         pensRecolhidas = pens;
         somVitoria = new GreenfootSound("vitoria_final.mp3");
         somReproduzido = false;
+        if (nivelConcluido == 3)
+        {
+            MusicaFundo.getInstancia().parar(); // Dá lugar à vitória final.
+        }
         prepararEcra();
     }
 
@@ -83,6 +87,11 @@ public class WinWorld extends World
     @Override
     public void act()
     {
+        if (nivelConcluido < 3)
+        {
+            MusicaFundo.getInstancia().tocar();
+        }
+
         // Só a conclusão do nível 3 toca o som de vitória final.
         if (nivelConcluido == 3 && !somReproduzido)
         {
@@ -111,6 +120,10 @@ public class WinWorld extends World
     @Override
     public void stopped()
     {
+        if (nivelConcluido < 3)
+        {
+            MusicaFundo.getInstancia().pausar();
+        }
         somVitoria.stop(); // Para também se carregarem em Pause.
     }
 }

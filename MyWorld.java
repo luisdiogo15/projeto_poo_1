@@ -44,6 +44,7 @@ public class MyWorld extends World
     @Override
     public void act()
     {
+        MusicaFundo.getInstancia().tocar();
         atualizarHUD();
     }
 
@@ -145,6 +146,7 @@ public class MyWorld extends World
     @Override
     public void stopped()
     {
+        MusicaFundo.getInstancia().pausar();
         pararSomPorta();
     }
 
