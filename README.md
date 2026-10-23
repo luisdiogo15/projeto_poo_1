@@ -260,7 +260,6 @@ MusicaFundo — classe auxiliar independente
 
 - **Luís Diogo** — [@luisdiogo15](https://github.com/luisdiogo15)
 - **Tomás Pita** — [@tpita10](https://github.com/tpita10)
-- **Martim Abreu**
 
 Projeto desenvolvido no âmbito da unidade curricular de **Programação Orientada por Objetos**. Os comentários das classes identificam o apoio de IA utilizado na revisão e adaptação do código.
 
