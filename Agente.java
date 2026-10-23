@@ -170,9 +170,14 @@ public class Agente extends Entidade
 
         getImage().setTransparency(255);
 
-        if (isTouching(Inimigo.class))
+        for (Inimigo inimigo : getIntersectingObjects(Inimigo.class))
         {
-            perderVida();
+            // Um robô desligado continua no cenário, mas não tira vidas.
+            if (inimigo.podeCausarDano())
+            {
+                perderVida();
+                return;
+            }
         }
     }
 
@@ -225,7 +230,15 @@ public class Agente extends Entidade
     // Transporta o agente apenas quando está apoiado nesta plataforma.
     public void acompanharPlataforma(Plataforma plataforma, int deslocamento)
     {
-        // Ao saltar, deixa de acompanhar a plataforma.
+        // Mantém o transporte horizontal usado no nível 1.
+        acompanharPlataforma(plataforma, deslocamento, 0);
+    }
+
+    // Sobrecarga: esta versão permite transportar também na vertical.
+    public void acompanharPlataforma(Plataforma plataforma,
+                                    int deslocamentoX, int deslocamentoY)
+    {
+        // Um agente que está a saltar deixa de acompanhar a plataforma.
         if (velocidadeVertical < 0)
         {
             return;
@@ -233,25 +246,47 @@ public class Agente extends Entidade
 
         int metadeAltura = getImage().getHeight() / 2;
         int pes = getY() + metadeAltura;
-
-        int topo = plataforma.getY()
-                 - plataforma.getImage().getHeight() / 2;
-
-        int esquerda = plataforma.getX()
-                     - plataforma.getImage().getWidth() / 2;
-
-        int direita = plataforma.getX()
-                    + plataforma.getImage().getWidth() / 2;
+        int topo = plataforma.getY() - plataforma.getImage().getHeight() / 2;
+        int esquerda = plataforma.getX() - plataforma.getImage().getWidth() / 2;
+        int direita = plataforma.getX() + plataforma.getImage().getWidth() / 2;
 
         boolean emCima = getX() >= esquerda
                       && getX() <= direita
                       && Math.abs(pes - topo) <= 1;
 
-        if (emCima)
+        if (!emCima)
         {
-            setLocation(getX() + deslocamento, topo - metadeAltura);
-            velocidadeVertical = 0;
+            return;
         }
 
+        int novoX = getX() + deslocamentoX;
+        int novosPes = topo + deslocamentoY;
+
+        if (deslocamentoY > 0)
+        {
+            // Ao descer, permite pousar num piso sem o atravessar.
+            for (Plataforma outra : getWorld().getObjects(Plataforma.class))
+            {
+                if (outra == plataforma)
+                {
+                    continue;
+                }
+
+                int topoOutra = outra.getY() - outra.getImage().getHeight() / 2;
+                int esquerdaOutra = outra.getX() - outra.getImage().getWidth() / 2;
+                int direitaOutra = outra.getX() + outra.getImage().getWidth() / 2;
+
+                boolean sobreOutra = novoX >= esquerdaOutra
+                                  && novoX <= direitaOutra;
+
+                if (sobreOutra && pes <= topoOutra && novosPes >= topoOutra)
+                {
+                    novosPes = Math.min(novosPes, topoOutra);
+                }
+            }
+        }
+
+        setLocation(novoX, novosPes - metadeAltura);
+        velocidadeVertical = 0;
     }
 }

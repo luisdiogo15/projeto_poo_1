@@ -24,6 +24,12 @@ public class Inimigo extends Entidade
     {
         patrulhar();
     }
+
+    // As subclasses podem indicar quando deixam de causar dano.
+    public boolean podeCausarDano()
+    {
+        return true;
+    }
     
     
     // Escolhe entre seguir a distração e regressar à patrulha.

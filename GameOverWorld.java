@@ -9,6 +9,8 @@ public class GameOverWorld extends World
     private int nivel;
     private int pontuacaoInicial;
     private int pensIniciais;
+    private GreenfootSound somDerrota;
+    private boolean somReproduzido;
 
     public GameOverWorld()
     {
@@ -26,6 +28,8 @@ public class GameOverWorld extends World
         pensIniciais = pensDeEntrada;
         this.nivel = nivel;
         pontuacaoInicial = pontosIniciais;
+        somDerrota = new GreenfootSound("derrota_som.mp3");
+        somReproduzido = false;
         prepararEcra();
     }
 
@@ -43,8 +47,16 @@ public class GameOverWorld extends World
     @Override
     public void act()
     {
+        // Toca apenas uma vez quando o ecrã de derrota começa a atuar.
+        if (!somReproduzido)
+        {
+            somDerrota.play();
+            somReproduzido = true;
+        }
+
         if (Greenfoot.isKeyDown("r"))
         {
+            somDerrota.stop();
             // Recomeça o nível com os pontos que existiam à entrada.
             if (nivel == 1)
             {
@@ -59,5 +71,11 @@ public class GameOverWorld extends World
                 Greenfoot.setWorld(new Nivel3World(pontuacaoInicial, pensIniciais));
             }
         }
+    }
+
+    @Override
+    public void stopped()
+    {
+        somDerrota.stop(); // Para também se carregarem em Pause.
     }
 }

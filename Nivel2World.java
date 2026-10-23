@@ -1,7 +1,7 @@
 import greenfoot.*;
 
 /**
- * Define o percurso e a recolha das duas pens do segundo nível.
+ * Define o percurso, a pista obrigatória e as duas pens do segundo nível.
  * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
  */
 public class Nivel2World extends MyWorld
@@ -13,7 +13,8 @@ public class Nivel2World extends MyWorld
 
     public Nivel2World(int pontosIniciais)
     {
-        super(2, pontosIniciais, 0);
+        super(2, pontosIniciais, 0, 1);
+        setActOrder(Agente.class, Elevador.class);
         prepararMundo();
     }
 
@@ -35,9 +36,16 @@ public class Nivel2World extends MyWorld
         adicionarPlataforma(384, 1008, 455); // Piso da pen direita.
         adicionarPlataforma(1200, 600, 723); // Piso da saída.
 
-        // Permitem recuperar uma pen se o jogador descer antes de a apanhar.
-        addObject(new Escada(20, 154), 40, 532);
-        addObject(new Escada(20, 154), 1160, 532);
+        // Apoio fixo para saltar da partida para o canto superior esquerdo.
+        Plataforma apoio = new Plataforma("plataformavoadora.png", 110, 55);
+        GreenfootImage imagemApoio = new GreenfootImage(110, 35);
+        imagemApoio.drawImage(apoio.getImage(), 0, -19);
+        apoio.setImage(imagemApoio);
+        addObject(apoio, 337, 177 + imagemApoio.getHeight() / 2);
+
+        // O topo do elevador percorre Y=455 até ao chão da porta, em Y=723.
+        Elevador elevador = new Elevador(100, 455, 723);
+        addObject(elevador, 600, 455 + elevador.getImage().getHeight() / 2);
 
         colocarAgentes(560, 99, 640, 99);
 
@@ -45,8 +53,9 @@ public class Nivel2World extends MyWorld
         addObject(new Seguranca(45, 350, 200), 240, 405);
         addObject(new Seguranca(850, 1155, 1000), 960, 405);
 
-        addObject(new Pen(), 130, 438);
-        addObject(new Pen(), 1070, 438);
+        addObject(new Pen(), 280, 438);
+        addObject(new Pen(), 960, 438);
+        addObject(new Pista(), 75, 140);
     }
 
     private void adicionarPlataforma(int largura, int centroX, int topo)
@@ -60,12 +69,15 @@ public class Nivel2World extends MyWorld
     {
         super.act();
 
-        showText("Nível 2: recolham as duas pens e desçam à porta central.",
+        showText("Nível 2: recolham a pista e as duas pens; depois vão à porta central.",
                  600, 65);
+        // Contadores nos cantos inferiores, como indicado no cenário.
         showText("Pens: " + getPensRecolhidas() + "/" + getTotalPens(),
-                 600, 100);
+                 150, 775);
+        showText("Pista: " + getPistasRecolhidas() + "/" + getTotalPistas(),
+                 1050, 775);
 
-        if (temTodasAsPens() && agentesNaSaida(600, 673))
+        if (temTodasAsPistas() && temTodasAsPens() && agentesNaSaida(600, 673))
         {
             concluirNivel();
         }

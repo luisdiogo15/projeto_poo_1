@@ -1,13 +1,16 @@
 import greenfoot.*;
 
 /**
- * Coordena os lasers e a utilização dos dois computadores do terceiro nível.
+ * Coordena os lasers, os robôs e a utilização dos computadores do terceiro nível.
  * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
  */
 public class Nivel3World extends MyWorld
 {
     private Botao botaoSuperior;
     private Botao botaoComputador;
+    private Botao botaoRobo;
+    private Botao botaoRoboSala;
+    private RoboTerrestre robo;
     private Laser laserEsquerdo;
     private Laser laserDireito;
     private Computador computadorEsquerdo;
@@ -26,6 +29,9 @@ public class Nivel3World extends MyWorld
 
         botaoSuperior = new Botao();
         botaoComputador = new Botao();
+        botaoRobo = new Botao();
+        botaoRoboSala = new Botao();
+        robo = new RoboTerrestre(640, 820);
         // Comprimento e espessura: os lasers ficam na vertical entre os pisos.
         laserEsquerdo = new Laser(259, 45);
         laserDireito = new Laser(215, 45);
@@ -34,7 +40,8 @@ public class Nivel3World extends MyWorld
         inicioDesativacao = -1;
         duracaoDesativacao = 3000; // Três segundos nos dois computadores.
 
-        setActOrder(Agente.class, Botao.class, Laser.class);
+        setActOrder(Agente.class, Botao.class, Elevador.class,
+                    RoboTerrestre.class, Laser.class);
         prepararMundo();
     }
 
@@ -51,6 +58,10 @@ public class Nivel3World extends MyWorld
         adicionarPlataforma(392, 1004, 499);
         adicionarPlataforma(1200, 600, 714);
 
+        // Liga os pisos da direita: topo em Y=256 até Y=499.
+        Elevador elevador = new Elevador(110, 256, 499);
+        addObject(elevador, 745, 499 + elevador.getImage().getHeight() / 2);
+
         // Mantêm-se apenas as escadas entre os dois pisos superiores.
         addObject(new Escada(20, 124), 232, 279);
         addObject(new Escada(20, 128), 1102, 320);
@@ -59,14 +70,21 @@ public class Nivel3World extends MyWorld
 
         addObject(botaoSuperior, 240, 212);
         addObject(botaoComputador, 400, 709);
+        // Qualquer um destes botões mantém os quatro robôs desligados.
+        addObject(botaoRobo, 900, 251);     // Plataforma superior direita.
+        addObject(botaoRoboSala, 150, 709); // Sala do computador esquerdo.
+        addObject(robo, 720, 714 - robo.getImage().getHeight() / 2);
+
+        // Mais um robô em cada plataforma, mantendo livre a zona de partida.
+        adicionarRobo(45, 430, 300, 455);    // Plataforma intermédia esquerda.
+        adicionarRobo(850, 1160, 1000, 499); // Plataforma intermédia direita.
+        adicionarRobo(860, 1160, 1000, 256); // Plataforma superior direita.
         addObject(computadorEsquerdo, 340, 625);
         addObject(computadorDireito, 995, 625);
         // Barreiras junto às entradas das zonas dos computadores.
         addObject(laserEsquerdo, 575, 584);
         addObject(laserDireito, 885, 606);
 
-        showText("Laser esquerdo", 240, 250);
-        showText("Laser direito", 400, 760);
     }
 
     private void adicionarPlataforma(int largura, int centroX, int topo)
@@ -74,13 +92,20 @@ public class Nivel3World extends MyWorld
         addObject(new Plataforma(largura, 16), centroX, topo + 8);
     }
 
+    private void adicionarRobo(int limiteEsquerdo, int limiteDireito,
+                              int x, int topoPlataforma)
+    {
+        RoboTerrestre novoRobo = new RoboTerrestre(limiteEsquerdo, limiteDireito);
+        addObject(novoRobo, x, topoPlataforma - novoRobo.getImage().getHeight() / 2);
+    }
+
     @Override
     public void act()
     {
         super.act();
         atualizarLasers();
+        atualizarRobo();
         atualizarComputadores();
-        atualizarMensagens();
         verificarDesativacao();
     }
 
@@ -108,27 +133,16 @@ public class Nivel3World extends MyWorld
         );
     }
 
-    private void atualizarMensagens()
+    private void atualizarRobo()
     {
-        String estadoEsquerdo = "desligado";
-        String estadoDireito = "desligado";
+        // A distração mantém-se durante a passagem de um botão para o outro.
+        boolean desativar = botaoRobo.estaPressionado()
+                        || botaoRoboSala.estaPressionado();
 
-        if (laserEsquerdo.estaAtivo())
+        for (RoboTerrestre roboAtual : getObjects(RoboTerrestre.class))
         {
-            estadoEsquerdo = "ligado";
+            roboAtual.definirAtivo(!desativar);
         }
-
-        if (laserDireito.estaAtivo())
-        {
-            estadoDireito = "ligado";
-        }
-
-        showText("Lasers: esquerdo " + estadoEsquerdo
-                 + " | direito " + estadoDireito, 600, 65);
-        showText("Pens de acesso: " + getPensRecolhidas() + "/" + getTotalPens(),
-                 600, 100);
-        showText("Primeiro o botão superior; depois o botão junto ao PC esquerdo.",
-                 600, 135);
     }
 
     private void verificarDesativacao()
@@ -137,7 +151,7 @@ public class Nivel3World extends MyWorld
         {
             inicioDesativacao = -1;
             showText("São necessárias as duas pens recolhidas no nível 2.",
-                     600, 165);
+                     600, 65);
             return;
         }
 
@@ -154,7 +168,7 @@ public class Nivel3World extends MyWorld
             int percentagem = (int) Math.min(
                 100, tempoDecorrido * 100 / duracaoDesativacao
             );
-            showText("A desativar o ataque: " + percentagem + "%", 600, 165);
+            showText("A desativar o ataque: " + percentagem + "%", 600, 65);
 
             if (tempoDecorrido >= duracaoDesativacao)
             {
@@ -165,7 +179,7 @@ public class Nivel3World extends MyWorld
         {
             inicioDesativacao = -1;
             showText("Cada agente num PC: manter E (ZIG) e L (ZAG) durante 3 segundos.",
-                     600, 165);
+                     600, 65);
         }
     }
 
