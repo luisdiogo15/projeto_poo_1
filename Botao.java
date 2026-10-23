@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Deteta um agente em cima do botão e apresenta o seu estado.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Botao extends Entidade
 {
     private boolean pressionado;
@@ -44,11 +41,9 @@ public class Botao extends Entidade
             int pes = agente.getY() + agente.getImage().getHeight() / 2;
 
             // Verifica a posição horizontal e a altura dos pés.
-            boolean alinhado = agente.getX() >= getX() - metadeLargura
-                            && agente.getX() <= getX() + metadeLargura;
+            boolean alinhado = agente.getX() >= getX() - metadeLargura && agente.getX() <= getX() + metadeLargura;
 
-            boolean pesNoBotao = pes >= getY() - metadeAltura
-                             && pes <= getY() + metadeAltura + 2;
+            boolean pesNoBotao = pes >= getY() - metadeAltura && pes <= getY() + metadeAltura + 2;
 
             if (alinhado && pesNoBotao)
             {

@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Define a zona que os agentes podem utilizar para subir ou descer.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Escada extends Actor
 {
     public Escada(int largura, int altura)

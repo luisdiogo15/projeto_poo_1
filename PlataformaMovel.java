@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Especializa Plataforma para transportar agentes na horizontal.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class PlataformaMovel extends Plataforma
 {
     private int limiteEsquerdo;

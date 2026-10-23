@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Define a imagem, as vidas iniciais e as teclas do jogador ZIG.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class ZIG extends Agente
 {
     public ZIG()

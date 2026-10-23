@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Reúne a patrulha e a deslocação para um ponto de distração.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Inimigo extends Entidade
 {
     private int limiteEsquerdo;

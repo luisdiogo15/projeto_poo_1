@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Patrulha uma plataforma e fica parado e inofensivo quando é desativado.
- * Desenvolvido com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class RoboTerrestre extends Inimigo
 {
     private boolean ativo;

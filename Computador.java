@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Permite usar um computador quando os requisitos do nível estão cumpridos.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Computador extends Entidade
 {
     private int pisoY;
@@ -59,10 +56,7 @@ public class Computador extends Entidade
             boolean perto = Math.abs(agente.getX() - getX()) <= 45
                          && Math.abs(pes - pisoY) <= 5;
 
-            boolean teclaPremida = (agente instanceof ZIG
-                                     && Greenfoot.isKeyDown("e"))
-                                || (agente instanceof ZAG
-                                     && Greenfoot.isKeyDown("l"));
+            boolean teclaPremida = (agente instanceof ZIG && Greenfoot.isKeyDown("e")) || (agente instanceof ZAG && Greenfoot.isKeyDown("l"));
 
             if (perto && teclaPremida)
             {

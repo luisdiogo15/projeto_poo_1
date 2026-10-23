@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Controla o estado do laser e o contacto do feixe com os agentes.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Laser extends Entidade
 {
     private boolean ativo;
@@ -57,10 +54,7 @@ public class Laser extends Entidade
         int fundoFeixe = getY() + comprimento / 2 - margem;
 
         // A colisão usa o feixe central, não a margem transparente da imagem.
-        return agente.getX() + metadeCorpo >= getX() - 3
-            && agente.getX() - metadeCorpo <= getX() + 3
-            && fundoAgente >= topoFeixe
-            && topoAgente <= fundoFeixe;
+        return agente.getX() + metadeCorpo >= getX() - 3 && agente.getX() - metadeCorpo <= getX() + 3 && fundoAgente >= topoFeixe && topoAgente <= fundoFeixe;
     }
 
     private void afastarAgente(Agente agente)

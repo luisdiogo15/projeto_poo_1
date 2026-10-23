@@ -1,6 +1,5 @@
 #BlueJ class context
 comment0.target=Agente
-comment0.text=\r\n\ Re\u00FAne\ o\ movimento,\ as\ escadas,\ a\ gravidade\ e\ as\ vidas\ dos\ jogadores.\r\n\ Revis\u00E3o\ com\ apoio\ de\ Codex\ (IA);\ conversa\ a\ incluir\ no\ anexo\ do\ relat\u00F3rio.\r\n
 comment1.params=vidasIniciais
 comment1.target=Agente(int)
 comment10.params=

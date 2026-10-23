@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Especializa a patrulha de Inimigo com a velocidade do drone.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Drone extends Inimigo
 {
     public Drone(int limiteEsquerdo, int limiteDireito)

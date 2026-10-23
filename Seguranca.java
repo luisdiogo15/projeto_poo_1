@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Especializa Inimigo com um destino próprio para a distração.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Seguranca extends Inimigo
 {
     private int pontoDistracao;

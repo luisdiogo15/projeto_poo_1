@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Representa uma pista que conta para o objetivo do nível atual.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Pista extends Entidade
 {
     public Pista()

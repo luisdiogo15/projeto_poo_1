@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Transporta os agentes para cima e para baixo, sem depender de botões.
- * Desenvolvido com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Elevador extends Plataforma
 {
     private int limiteSuperior;

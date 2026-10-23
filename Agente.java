@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Reúne o movimento, as escadas, a gravidade e as vidas dos jogadores.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Agente extends Entidade
 {
     private int velocidade;
