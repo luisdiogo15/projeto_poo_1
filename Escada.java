@@ -6,11 +6,12 @@ import greenfoot.*;
  */
 public class Escada extends Actor
 {
+    // Cria a zona de subida e descida com as dimensões recebidas.
     public Escada(int largura, int altura)
     {
         GreenfootImage imagem = new GreenfootImage(largura, altura);
-        // Podes pintar a azul temporariamente para veres onde fica, depois deixas transparente
-        imagem.setColor(new Color(0, 0, 255, 100)); // Azul transparente
+        // O azul semitransparente permite ver a área em que é possível subir ou descer.
+        imagem.setColor(new Color(0, 0, 255, 100)); // Azul semitransparente.
         imagem.fillRect(0, 0, largura, altura);
         setImage(imagem);
     }

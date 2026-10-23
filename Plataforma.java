@@ -6,13 +6,12 @@ import greenfoot.*;
  */
 public class Plataforma extends Actor
 {
-    // Construtor 1: Cria uma plataforma invisível/transparente (ou com cor de teste)
+    // Cria uma superfície retangular vermelha com as dimensões recebidas.
     public Plataforma(int largura, int altura)
     {
         GreenfootImage imagem = new GreenfootImage(largura, altura);
         
-        // MODO DE TESTE: Pinta a vermelho para veres no ecrã onde fica
-        // Quando o mapa estiver ajustado, podes comentar as duas linhas abaixo
+        // A cor vermelha permite identificar a superfície de apoio no cenário.
         imagem.setColor(Color.RED);
         imagem.fillRect(0, 0, largura, altura);
 

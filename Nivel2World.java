@@ -6,11 +6,13 @@ import greenfoot.*;
  */
 public class Nivel2World extends MyWorld
 {
+    // Permite iniciar o nível 2 isoladamente, com zero pontos.
     public Nivel2World()
     {
         this(0);
     }
 
+    // Recebe os pontos anteriores e exige uma pista e duas pens neste nível.
     public Nivel2World(int pontosIniciais)
     {
         super(2, pontosIniciais, 0, 1);
@@ -18,6 +20,7 @@ public class Nivel2World extends MyWorld
         prepararMundo();
     }
 
+    // Cria os pisos, o apoio fixo, o elevador, os guardas e as recolhas do nível 2.
     private void prepararMundo()
     {
         GreenfootImage fundo = new GreenfootImage("fundo_nivel2.png");
@@ -58,12 +61,14 @@ public class Nivel2World extends MyWorld
         addObject(new Pista(), 75, 140);
     }
 
+    // Cria uma plataforma com o topo na altura indicada.
     private void adicionarPlataforma(int largura, int centroX, int topo)
     {
         // A plataforma tem 16 píxeis de altura; o seu centro fica 8 abaixo do topo.
         addObject(new Plataforma(largura, 16), centroX, topo + 8);
     }
 
+    // Mostra as recolhas e exige a pista, as duas pens e ambos os agentes na saída.
     @Override
     public void act()
     {
@@ -71,7 +76,7 @@ public class Nivel2World extends MyWorld
 
         showText("Nível 2: recolham a pista e as duas pens; depois vão à porta central.",
                  600, 65);
-        // Contadores nos cantos inferiores, como indicado no cenário.
+        // Mostra as recolhas nos cantos inferiores.
         showText("Pens: " + getPensRecolhidas() + "/" + getTotalPens(),
                  150, 775);
         showText("Pista: " + getPistasRecolhidas() + "/" + getTotalPistas(),

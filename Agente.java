@@ -15,7 +15,7 @@ public class Agente extends Entidade
     private int duracaoInvulnerabilidade;
     private long fimInvulnerabilidade;
 
-    // Todos os valores iniciais dos atributos são definidos aqui.
+    // Define o movimento, as vidas iniciais e o tempo de proteção após dano.
     public Agente(int vidasIniciais)
     {
         velocidade = 5;
@@ -59,25 +59,29 @@ public class Agente extends Entidade
         verificarDano();
     }
 
+    // Desloca o agente para a esquerda, mantendo a altura.
     private void andarEsquerda()
     {
         setLocation(getX() - velocidade, getY());
     }
 
+    // Desloca o agente para a direita, mantendo a altura.
     private void andarDireita()
     {
         setLocation(getX() + velocidade, getY());
     }
 
+    // Inicia o salto apenas quando o agente está apoiado numa plataforma.
     private void saltar()
     {
         if (estaNoChao())
         {
-            // A gravidade fará o movimento vertical neste ciclo.
+            // Uma velocidade vertical negativa faz o agente subir.
             velocidadeVertical = forcaSalto;
         }
     }
 
+    // Atualiza a queda e impede que os pés atravessem as plataformas.
     private void aplicarGravidade()
     {
         int metadeAltura = getImage().getHeight() / 2;
@@ -90,7 +94,7 @@ public class Agente extends Entidade
 
         if (velocidadeVertical > 0)
         {
-            // Verifica todas as plataformas.
+            // Compara a posição dos pés antes e depois da queda para detetar a aterragem.
             for (Plataforma plataforma : getWorld().getObjects(Plataforma.class))
             {
                 int topo = plataforma.getY()
@@ -120,6 +124,7 @@ public class Agente extends Entidade
         setLocation(getX(), novoY);
     }
 
+    // Permite subir ou descer e indica se o agente está numa escada.
     private boolean verificarEscada(String teclaCima, String teclaBaixo)
     {
         Actor escada = getOneIntersectingObject(Escada.class);
@@ -151,6 +156,7 @@ public class Agente extends Entidade
         return true;
     }
 
+    // Controla o piscar e verifica o contacto com inimigos perigosos.
     private void verificarDano()
     {
         long tempoRestante = fimInvulnerabilidade - System.currentTimeMillis();
@@ -188,6 +194,7 @@ public class Agente extends Entidade
         return vidas;
     }
 
+    // Apresenta o nome do agente e as vidas que lhe restam.
     @Override
     public String toString()
     {
@@ -221,6 +228,7 @@ public class Agente extends Entidade
         }
     }
 
+    // Procura uma plataforma imediatamente abaixo dos pés.
     private boolean estaNoChao()
     {
         int metadeAlturaAgente = getImage().getHeight() / 2;

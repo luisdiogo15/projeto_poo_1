@@ -17,6 +17,7 @@ public class MyWorld extends World
     private int totalPens;
     private int pensIniciais;
 
+    // Inicializa os dados comuns, usando duas pistas como objetivo por defeito.
     public MyWorld(int nivel, int pontosIniciais, int pensDeEntrada)
     {
         this(nivel, pontosIniciais, pensDeEntrada, 2);
@@ -41,6 +42,7 @@ public class MyWorld extends World
         setActOrder(Agente.class, Botao.class, PlataformaMovel.class);
     }
 
+    // Mantém a música de fundo e atualiza as vidas e a pontuação no ecrã.
     @Override
     public void act()
     {
@@ -48,6 +50,7 @@ public class MyWorld extends World
         atualizarHUD();
     }
 
+    // Mostra as vidas de cada agente e a pontuação partilhada.
     private void atualizarHUD()
     {
         showText("Vidas ZIG: " + zig.getVidas(), 150, 30);
@@ -68,6 +71,7 @@ public class MyWorld extends World
         return estaNaSaida(zig, x, y) && estaNaSaida(zag, x, y);
     }
 
+    // Verifica se um agente está suficientemente perto do ponto de saída.
     private boolean estaNaSaida(Agente agente, int x, int y)
     {
         return Math.abs(agente.getX() - x) <= 60
@@ -91,11 +95,13 @@ public class MyWorld extends World
         }
     }
 
+    // Confirma se foi atingido o número de pistas exigido pelo nível.
     public boolean temTodasAsPistas()
     {
         return pistasRecolhidas >= totalPistas;
     }
 
+    // Conta uma pen e atribui pontos, sem ultrapassar o total exigido.
     public void recolherPen()
     {
         if (pensRecolhidas < totalPens)
@@ -105,6 +111,7 @@ public class MyWorld extends World
         }
     }
 
+    // Confirma se as duas pens necessárias já foram recolhidas.
     public boolean temTodasAsPens()
     {
         return pensRecolhidas >= totalPens;
@@ -122,27 +129,31 @@ public class MyWorld extends World
         pontuacao += pontos;
     }
 
-    // Os níveis podem reescrever estes métodos para ativar os seus mecanismos.
+    // Por defeito, não há distração; o nível 1 redefine este método.
     public boolean existeDistracao()
     {
         return false;
     }
 
+    // Por defeito, o drone mantém a velocidade; cada nível pode alterar esta resposta.
     public boolean deveAbrandarDrone()
     {
         return false;
     }
 
+    // Por defeito, a plataforma não é chamada; cada nível pode alterar esta resposta.
     public boolean chamarPlataforma()
     {
         return false;
     }
 
+    // Permite aos níveis com som de distração definir como o interromper.
     public void pararSomPorta()
     {
         // Os níveis sem som de distração não precisam de executar uma ação.
     }
 
+    // Pausa a música e interrompe o som de distração.
     @Override
     public void stopped()
     {
@@ -190,6 +201,7 @@ public class MyWorld extends World
         return pensIniciais;
     }
 
+    // Apresenta o número do nível e a sua pontuação atual.
     @Override
     public String toString()
     {

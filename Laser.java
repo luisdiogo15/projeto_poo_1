@@ -8,6 +8,7 @@ public class Laser extends Entidade
 {
     private boolean ativo;
 
+    // Prepara um laser vertical ligado, com o comprimento e a espessura recebidos.
     public Laser(int comprimento, int espessura)
     {
         ativo = true;
@@ -22,6 +23,7 @@ public class Laser extends Entidade
         setRotation(90); // Roda o ator para o feixe ficar na vertical.
     }
 
+    // Enquanto está ligado, afasta e causa dano aos agentes que tocam no feixe.
     @Override
     public void act()
     {
@@ -45,6 +47,7 @@ public class Laser extends Entidade
         }
     }
 
+    // Verifica se o corpo do agente cruza a parte central do laser.
     private boolean tocouNoFeixe(Agente agente)
     {
         int metadeCorpo = agente.getImage().getWidth() / 4;
@@ -63,6 +66,7 @@ public class Laser extends Entidade
             && topoAgente <= fundoFeixe;
     }
 
+    // Coloca o agente do lado de fora do feixe para bloquear a passagem.
     private void afastarAgente(Agente agente)
     {
         int metadeCorpo = agente.getImage().getWidth() / 4;
@@ -77,6 +81,7 @@ public class Laser extends Entidade
         }
     }
 
+    // Desliga o laser e torna a sua imagem invisível.
     public void desativar()
     {
         ativo = false;

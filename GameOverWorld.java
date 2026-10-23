@@ -12,16 +12,19 @@ public class GameOverWorld extends World
     private GreenfootSound somDerrota;
     private boolean somReproduzido;
 
+    // Prepara o ecrã de derrota do primeiro nível, sem pontos nem pens.
     public GameOverWorld()
     {
         this(1, 0, 0);
     }
 
+    // Prepara a derrota com o nível e a pontuação, sem pens de entrada.
     public GameOverWorld(int nivel, int pontosIniciais)
     {
         this(nivel, pontosIniciais, 0);
     }
 
+    // Guarda os dados necessários para reiniciar o nível e prepara o som.
     public GameOverWorld(int nivel, int pontosIniciais, int pensDeEntrada)
     {
         super(1200, 800, 1);
@@ -34,6 +37,7 @@ public class GameOverWorld extends World
         prepararEcra();
     }
 
+    // Apresenta o fundo de derrota e a tecla para tentar novamente.
     private void prepararEcra()
     {
         GreenfootImage fundo = new GreenfootImage("fundoperder.png");
@@ -45,6 +49,7 @@ public class GameOverWorld extends World
         showText("Pressiona [R] para reiniciar o Nível " + nivel, 600, 520);
     }
 
+    // Toca a derrota uma vez e reinicia o nível quando se carrega em R.
     @Override
     public void act()
     {
@@ -74,6 +79,7 @@ public class GameOverWorld extends World
         }
     }
 
+    // Interrompe o som de derrota quando o jogo é pausado.
     @Override
     public void stopped()
     {

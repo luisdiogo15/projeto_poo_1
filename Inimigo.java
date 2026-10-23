@@ -11,6 +11,7 @@ public class Inimigo extends Entidade
     private int velocidade;
     private int direcao;
 
+    // Define os limites, a velocidade e o sentido inicial da patrulha.
     public Inimigo(int limiteEsquerdo, int limiteDireito, int velocidade)
     {
         this.limiteEsquerdo = limiteEsquerdo;
@@ -19,6 +20,7 @@ public class Inimigo extends Entidade
         direcao = 1;
     }
 
+    // Executa a patrulha comum aos inimigos.
     @Override
     public void act()
     {
@@ -48,11 +50,13 @@ public class Inimigo extends Entidade
         }
     }
 
+    // Atualiza a velocidade usada nos movimentos seguintes.
     private void definirVelocidade(int novaVelocidade)
     {
         velocidade = novaVelocidade;
     }
 
+    // Desloca o inimigo até ao destino horizontal indicado.
     private void irPara(int destinoX)
     {
         int proximoX = getX();
@@ -70,6 +74,7 @@ public class Inimigo extends Entidade
         deslocarPara(proximoX);
     }
 
+    // Volta à zona de patrulha se estiver fora dela; caso contrário, patrulha.
     private void regressarAPatrulha()
     {
         // Regressa à sua zona antes de retomar a patrulha.
@@ -88,6 +93,7 @@ public class Inimigo extends Entidade
     }
     
     
+    // Percorre a zona definida, mudando de sentido ao chegar aos extremos.
     private void patrulhar()
     {
         int proximoX = getX() + velocidade * direcao;
@@ -107,6 +113,7 @@ public class Inimigo extends Entidade
         deslocarPara(proximoX);
     }
 
+    // Altera a posição horizontal e ajusta a imagem ao movimento.
     private void deslocarPara(int novoX)
     {
         int deslocamento = novoX - getX();

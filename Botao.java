@@ -10,6 +10,7 @@ public class Botao extends Entidade
     private GreenfootImage imagemAtiva;
     private GreenfootImage imagemInativa;
 
+    // Prepara as imagens do botão e começa no estado não pressionado.
     public Botao()
     {
         pressionado = false;
@@ -21,6 +22,7 @@ public class Botao extends Entidade
         atualizarImagem();
     }
 
+    // Verifica se há um agente em cima e atualiza o estado do botão.
     @Override
     public void act()
     {
@@ -34,6 +36,7 @@ public class Botao extends Entidade
         }
     }
 
+    // Confirma se os pés de algum agente estão sobre o botão.
     private boolean temAgenteEmCima()
     {
         int metadeLargura = getImage().getWidth() / 2;
@@ -59,6 +62,7 @@ public class Botao extends Entidade
         return false;
     }
 
+    // Mostra a imagem verde ou vermelha conforme o estado do botão.
     private void atualizarImagem()
     {
         if (pressionado)

@@ -9,6 +9,7 @@ public class Computador extends Entidade
     private int pisoY;
     private boolean disponivel;
 
+    // Guarda a altura do chão e começa com o computador indisponível.
     public Computador(int alturaPiso)
     {
         pisoY = alturaPiso;
@@ -16,6 +17,7 @@ public class Computador extends Entidade
         atualizarImagem();
     }
 
+    // Desenha um contorno verde se estiver disponível, ou vermelho se não estiver.
     private void atualizarImagem()
     {
         // Assinala a zona do computador que já está desenhado no fundo.

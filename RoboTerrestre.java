@@ -13,6 +13,7 @@ public class RoboTerrestre extends Inimigo
     private GreenfootImage imagemInativaEsquerda;
     private boolean aOlharParaDireita;
 
+    // Prepara a patrulha e as imagens dos dois estados, nas duas direções.
     public RoboTerrestre(int limiteEsquerdo, int limiteDireito)
     {
         super(limiteEsquerdo, limiteDireito, 3);
@@ -29,6 +30,7 @@ public class RoboTerrestre extends Inimigo
         setImage(imagemAtiva);
     }
 
+    // Recorta as margens da imagem e ajusta o robô ao tamanho usado no jogo.
     private GreenfootImage prepararImagem(String nome, int x, int y,
                                          int largura, int altura)
     {
@@ -39,6 +41,7 @@ public class RoboTerrestre extends Inimigo
         return imagem;
     }
 
+    // Patrulha apenas se estiver ativo e vira a imagem conforme o movimento.
     @Override
     public void act()
     {
@@ -60,6 +63,7 @@ public class RoboTerrestre extends Inimigo
         }
     }
 
+    // Altera o estado do robô e mostra a imagem correspondente.
     public void definirAtivo(boolean novoEstado)
     {
         if (ativo != novoEstado)
@@ -69,6 +73,7 @@ public class RoboTerrestre extends Inimigo
         }
     }
 
+    // Escolhe a imagem pela direção e pelo estado ativo ou desativado.
     private void atualizarImagem()
     {
         if (ativo && aOlharParaDireita)
@@ -94,6 +99,7 @@ public class RoboTerrestre extends Inimigo
         return ativo;
     }
 
+    // Substitui a regra de Inimigo: um robô desligado não causa dano.
     @Override
     public boolean podeCausarDano()
     {

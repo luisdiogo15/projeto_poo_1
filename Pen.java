@@ -6,6 +6,7 @@ import greenfoot.*;
  */
 public class Pen extends Entidade
 {
+    // Carrega a imagem da pen e ajusta-a sem alterar as proporções.
     public Pen()
     {
         GreenfootImage imagem = new GreenfootImage("pen.png");
@@ -17,6 +18,7 @@ public class Pen extends Entidade
         setImage(imagem);
     }
     
+    // Conta a pen, atribui pontos e remove-a quando um agente lhe toca.
     @Override
     public void act()
     {

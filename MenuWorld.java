@@ -6,31 +6,34 @@ import greenfoot.*;
  */
 public class MenuWorld extends World
 {
+    // Cria o mundo do menu e prepara as instruções.
     public MenuWorld()
     {    
         super(1200, 800, 1);
         prepararMenu();
     }
 
+    // Coloca o fundo, o título e as instruções no ecrã inicial.
     private void prepararMenu()
     {
-        // Fundo do Menu
+        // Imagem de fundo do menu.
         GreenfootImage fundo = new GreenfootImage("menuimage.png");
         fundo.scale(1200, 800);
         setBackground(fundo);
 
-        // Título mais para cima e deslocado para a direita
+        // Título do jogo.
         showText("ZIG & ZAG: OPERAÇÃO ESPIÃO", 680, 120);
 
-        // Instruções alinhadas na zona central/direita
+        // Teclas e objetivo inicial.
         showText("INSTRUÇÕES DE CONTROLO:", 680, 170);
         showText("ZIG: [A] Esquerda | [D] Direita | [W] Saltar", 680, 205);
         showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 680, 235);
-        // Pressiona ENTER bem posicionado no céu/centro para ficar limpo e visível
+        // Mensagens de orientação para começar a jogar.
         showText("DICA: Coleta as pistas e foge pela porta sem seres apanhado pelos guardas!", 680, 280);
         showText("Pressiona [ENTER] para Iniciar o Nível 1", 680, 340);
     }
 
+    // Mantém a música e inicia o nível 1 quando se carrega em ENTER.
     @Override
     public void act()
     {
@@ -41,6 +44,7 @@ public class MenuWorld extends World
         }
     }
 
+    // Pausa a música quando o jogo é pausado.
     @Override
     public void stopped()
     {

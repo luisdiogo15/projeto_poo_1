@@ -6,6 +6,7 @@ import greenfoot.*;
  */
 public class Pista extends Entidade
 {
+    // Carrega a imagem da pista e define a altura de apresentação.
     public Pista()
     {
         GreenfootImage imagem = new GreenfootImage("pista.png");
@@ -16,6 +17,7 @@ public class Pista extends Entidade
         setImage(imagem);
     }
 
+    // Conta a pista, atribui pontos e remove-a quando um agente lhe toca.
     @Override
     public void act()
     {

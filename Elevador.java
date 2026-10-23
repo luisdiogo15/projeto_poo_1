@@ -27,6 +27,7 @@ public class Elevador extends Plataforma
         setImage(imagem);
     }
 
+    // Move o elevador e os passageiros, invertendo o sentido nos limites.
     @Override
     public void act()
     {

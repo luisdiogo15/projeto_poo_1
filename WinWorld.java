@@ -12,11 +12,13 @@ public class WinWorld extends World
     private GreenfootSound somVitoria;
     private boolean somReproduzido;
 
+    // Prepara a conclusão do nível 1, com zero pontos e zero pens.
     public WinWorld()
     {
         this(1, 0, 0);
     }
 
+    // Guarda o resultado e prepara o ecrã de conclusão do nível indicado.
     public WinWorld(int nivel, int pontos, int pens)
     {
         super(1200, 800, 1);
@@ -32,6 +34,7 @@ public class WinWorld extends World
         prepararEcra();
     }
 
+    // Escolhe o fundo e apresenta o resultado e a próxima ação.
     private void prepararEcra()
     {
         GreenfootImage fundo;
@@ -84,6 +87,7 @@ public class WinWorld extends World
         }
     }
 
+    // Controla os sons e permite avançar de nível ou voltar ao menu com ENTER.
     @Override
     public void act()
     {
@@ -117,6 +121,7 @@ public class WinWorld extends World
         }
     }
 
+    // Pausa a música de fundo e interrompe o som de vitória.
     @Override
     public void stopped()
     {

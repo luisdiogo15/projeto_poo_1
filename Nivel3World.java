@@ -18,11 +18,13 @@ public class Nivel3World extends MyWorld
     private long inicioDesativacao;
     private int duracaoDesativacao;
 
+    // Permite criar o nível 3 isoladamente, sem pontos nem pens de entrada.
     public Nivel3World()
     {
         this(0, 0);
     }
 
+    // Recebe os dados anteriores e prepara os mecanismos da missão final.
     public Nivel3World(int pontosIniciais, int pensDeEntrada)
     {
         super(3, pontosIniciais, pensDeEntrada);
@@ -45,6 +47,7 @@ public class Nivel3World extends MyWorld
         prepararMundo();
     }
 
+    // Distribui os pisos, o elevador, os botões, os robôs, os lasers e os computadores.
     private void prepararMundo()
     {
         GreenfootImage fundo = new GreenfootImage("background_nivel3.png");
@@ -88,11 +91,13 @@ public class Nivel3World extends MyWorld
 
     }
 
+    // Cria uma plataforma com o topo na altura indicada.
     private void adicionarPlataforma(int largura, int centroX, int topo)
     {
         addObject(new Plataforma(largura, 16), centroX, topo + 8);
     }
 
+    // Coloca um robô sobre a plataforma e define os seus limites de patrulha.
     private void adicionarRobo(int limiteEsquerdo, int limiteDireito,
                               int x, int topoPlataforma)
     {
@@ -100,6 +105,7 @@ public class Nivel3World extends MyWorld
         addObject(novoRobo, x, topoPlataforma - novoRobo.getImage().getHeight() / 2);
     }
 
+    // Atualiza os mecanismos e verifica se os agentes já desativaram o ataque.
     @Override
     public void act()
     {
@@ -110,6 +116,7 @@ public class Nivel3World extends MyWorld
         verificarDesativacao();
     }
 
+    // Desliga primeiro o laser esquerdo e só depois permite desligar o direito.
     private void atualizarLasers()
     {
         // Os lasers ficam desligados mesmo depois de largar os botões.
@@ -124,6 +131,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
+    // Liberta cada computador quando o seu laser está desligado e existem duas pens.
     private void atualizarComputadores()
     {
         computadorEsquerdo.definirDisponivel(
@@ -134,9 +142,10 @@ public class Nivel3World extends MyWorld
         );
     }
 
+    // Liga ou desliga os quatro robôs conforme os dois botões de pressão.
     private void atualizarRobo()
     {
-        // A distração mantém-se durante a passagem de um botão para o outro.
+        // Basta um dos botões estar pressionado para manter todos os robôs desligados.
         boolean desativar = botaoRobo.estaPressionado()
                         || botaoRoboSala.estaPressionado();
 
@@ -146,6 +155,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
+    // Exige os dois computadores em uso durante três segundos contínuos.
     private void verificarDesativacao()
     {
         if (!temTodasAsPens())
@@ -184,6 +194,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
+    // Pausa os sons e reinicia a contagem dos computadores.
     @Override
     public void stopped()
     {
