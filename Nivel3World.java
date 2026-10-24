@@ -172,8 +172,7 @@ public class Nivel3World extends MyWorld
         else
         {
             inicioDesativacao = -1;
-            showText("Cada agente num PC: manter E (ZIG) e L (ZAG) durante 3 segundos.",
-                     600, 65);
+            showText("Cada agente num PC: manter E (ZIG) e L (ZAG) durante 3 segundos.",600, 65);
         }
     }
 

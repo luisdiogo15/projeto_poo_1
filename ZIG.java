@@ -5,7 +5,7 @@ public class ZIG extends Agente
 {
     public ZIG()
     {
-        super(3); // Envia as vidas iniciais ao construtor de Agente.
+        super(3); // enviar as vidas iniciais ao construtor de Agente
 
         GreenfootImage imagem = getImage();
         imagem.scale(70, 100);

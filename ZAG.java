@@ -5,7 +5,7 @@ public class ZAG extends Agente
 {
     public ZAG()
     {
-        super(3); // Envia as vidas iniciais ao construtor de Agente.
+        super(3); // envia as vidas iniciais ao construtor de Agente
 
         GreenfootImage imagem = getImage();
         imagem.scale(70, 100);

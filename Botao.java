@@ -10,7 +10,7 @@ public class Botao extends Entidade
     public Botao()
     {
         pressionado = false;
-        // Carrega as duas imagens apenas uma vez por botão.
+        // carrega as duas imagens apenas uma vez por botão
         imagemAtiva = new GreenfootImage("botaoverde.png");
         imagemInativa = new GreenfootImage("botaovermelho.png");
         imagemAtiva.scale(60, 20);
@@ -23,7 +23,7 @@ public class Botao extends Entidade
     {
         boolean novoEstado = temAgenteEmCima();
 
-        // Só altera a imagem quando o botão muda de estado.
+        // só altera a imagem quando o botão muda de estado
         if (novoEstado != pressionado)
         {
             pressionado = novoEstado;
