@@ -178,11 +178,19 @@ dependency8.type=UsesDependency
 dependency9.from=MyWorld
 dependency9.to=Botao
 dependency9.type=UsesDependency
+<<<<<<< HEAD
+editor.fx.0.height=0
+editor.fx.0.width=0
+editor.fx.0.x=0
+editor.fx.0.y=0
+height=1048
+=======
 editor.fx.0.height=728
 editor.fx.0.width=800
 editor.fx.0.x=335
 editor.fx.0.y=98
 height=923
+>>>>>>> e5d609494bd293de229fb8c08d39873255e4fa50
 package.numDependencies=57
 package.numTargets=25
 project.charset=UTF-8
