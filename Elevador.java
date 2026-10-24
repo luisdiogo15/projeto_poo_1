@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Elevador extends Plataforma
 {
     private int limiteSuperior; // guarda a coordenada Y do topo máximo que o elevador pode alcançar
@@ -24,6 +23,7 @@ public class Elevador extends Plataforma
         setImage(imagem);
     }
 
+    // Move o elevador e os passageiros, invertendo o sentido nos limites.
     @Override
     public void act()
     {

@@ -1,8 +1,8 @@
 import greenfoot.*;
 
-
 public class Drone extends Inimigo
 {
+    // Define a zona de patrulha, a velocidade e a imagem do drone.
     public Drone(int limiteEsquerdo, int limiteDireito)
     {
         super(limiteEsquerdo, limiteDireito, 6); // envia os limites de patrulha e a velocidade inicial (6) para o construtor da classe mãe Inimigo
@@ -12,6 +12,7 @@ public class Drone extends Inimigo
         setImage(imagem);
     }
 
+    // Patrulha e reduz a velocidade enquanto o botão próprio está pressionado.
     @Override
     public void act()
     {

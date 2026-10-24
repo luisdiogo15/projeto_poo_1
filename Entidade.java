@@ -1,12 +1,12 @@
 import greenfoot.*;
 
-
 public class Entidade extends Actor
 {
     private GreenfootImage imagemParada;
     private GreenfootImage imagemDireita;
     private GreenfootImage imagemEsquerda;
 
+    // Começa sem imagens de movimento; cada personagem prepara as suas.
     public Entidade()
     {
         imagemParada = null;
@@ -14,7 +14,7 @@ public class Entidade extends Actor
         imagemEsquerda = null;
     }
 
-    // Chamado no construtor de quem tem uma imagem própria para andar.
+    // Recorta a pose de marcha e prepara as imagens para a direita e para a esquerda.
     public void prepararMovimento(String nomeImagem, int x, int y,
                                  int largura, int altura)
     {
@@ -32,6 +32,7 @@ public class Entidade extends Actor
         imagemEsquerda.mirrorHorizontally();
     }
 
+    // Escolhe a pose parada ou lateral conforme o deslocamento horizontal.
     public void atualizarImagemMovimento(int deslocamentoX)
     {
         if (imagemDireita == null)
@@ -72,6 +73,7 @@ public class Entidade extends Actor
         return super.hashCode();
     }
 
+    // Devolve o nome da classe para identificar o objeto.
     @Override
     public String toString()
     {

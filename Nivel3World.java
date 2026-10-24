@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Nivel3World extends MyWorld
 {
     private Botao botaoSuperior; // Botão superior para controlar lasers/mecanismos
@@ -34,19 +33,19 @@ public class Nivel3World extends MyWorld
         computadorEsquerdo = new Computador(714); // cria o computador esquerdo
         computadorDireito = new Computador(714); // cria o computador direito
         inicioDesativacao = -1; // inicializa a contagem de desativação como inativa (-1)
-        duracaoDesativacao = 3000; // três segundos nos dois computadores 
+        duracaoDesativacao = 3000; // três segundos nos dois computadores
 
         setActOrder(Agente.class, Botao.class, Elevador.class, RoboTerrestre.class, Laser.class); // define a ordem de desenho visual dos objetos no ecrã
         prepararMundo(); // chama o método para construir e posicionar os elementos do mapa
     }
 
+    // Distribui os pisos, o elevador, os botões, os robôs, os lasers e os computadores.
     private void prepararMundo()
     {
         GreenfootImage fundo = new GreenfootImage("background_nivel3.png");
         fundo.scale(getWidth(), getHeight());
         setBackground(fundo);
 
-        
         adicionarPlataforma(288, 144, 217);
         adicionarPlataforma(594, 297, 455);
         adicionarPlataforma(378, 1011, 256);
@@ -66,7 +65,7 @@ public class Nivel3World extends MyWorld
         // desativa o laser esquerdo a partir da plataforma intermédia direita.
         addObject(botaoSuperior, 900, 494);
         addObject(botaoComputador, 400, 709);
-        
+
         // qualquer um destes botões mantém os quatro robôs desligados.
         addObject(botaoRobo, 900, 251);     // Plataforma superior direita.
         addObject(botaoRoboSala, 150, 709); // Sala do computador esquerdo.
@@ -78,13 +77,14 @@ public class Nivel3World extends MyWorld
         adicionarRobo(860, 1160, 1000, 256); // Plataforma superior direita.
         addObject(computadorEsquerdo, 340, 625);
         addObject(computadorDireito, 995, 625);
-        
+
         // barreiras junto às entradas das zonas dos computadores.
         addObject(laserEsquerdo, 575, 584);
         addObject(laserDireito, 885, 606);
 
     }
 
+    // Cria uma plataforma com o topo na altura indicada.
     private void adicionarPlataforma(int largura, int centroX, int topo)
     {
         addObject(new Plataforma(largura, 16), centroX, topo + 8); // adicionar a plataforma nas respetivas coordenadas
@@ -96,6 +96,7 @@ public class Nivel3World extends MyWorld
         addObject(novoRobo, x, topoPlataforma - novoRobo.getImage().getHeight() / 2); // adiciona o robo posicionado em cima da plataforma
     }
 
+    // Atualiza os mecanismos e verifica se os agentes já desativaram o ataque.
     @Override
     public void act()
     {
@@ -106,6 +107,7 @@ public class Nivel3World extends MyWorld
         verificarDesativacao(); // monitoriza o progresso da desativação do ataque nos computadores
     }
 
+    // Desliga primeiro o laser esquerdo e só depois permite desligar o direito.
     private void atualizarLasers()
     {
         // Os lasers ficam desligados mesmo depois de largar os botões.
@@ -120,6 +122,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
+    // Liberta cada computador quando o seu laser está desligado e existem duas pens.
     private void atualizarComputadores()
     {
         computadorEsquerdo.definirDisponivel(
@@ -130,9 +133,10 @@ public class Nivel3World extends MyWorld
         );
     }
 
+    // Liga ou desliga os quatro robôs conforme os dois botões de pressão.
     private void atualizarRobo()
     {
-        // A distração mantém-se durante a passagem de um botão para o outro.
+        // Os robôs ficam desligados enquanto pelo menos um botão estiver pressionado.
         boolean desativar = botaoRobo.estaPressionado()|| botaoRoboSala.estaPressionado(); // verifica se algum dos botões de distração de robôs está ativo
 
         for (RoboTerrestre roboAtual : getObjects(RoboTerrestre.class))
@@ -141,6 +145,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
+    // Exige os dois computadores em uso durante três segundos contínuos.
     private void verificarDesativacao()
     {
         if (!temTodasAsPens())
@@ -161,7 +166,7 @@ public class Nivel3World extends MyWorld
 
             long tempoDecorrido = agora - inicioDesativacao; // calcula o tempo que já passou desde o início
             int percentagem = (int) Math.min(100, tempoDecorrido * 100 / duracaoDesativacao); // // Calcula a percentagem de conclusão da tarefa
-            
+
             showText("A desativar o ataque: " + percentagem + "%", 600, 65);
 
             if (tempoDecorrido >= duracaoDesativacao)
@@ -176,6 +181,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
+    // Pausa os sons e reinicia a contagem dos computadores.
     @Override
     public void stopped()
     {

@@ -1,12 +1,12 @@
 import greenfoot.*;
 
-
 public class PlataformaMovel extends Plataforma
 {
     private int limiteEsquerdo; // limite esquerdo do movimento da plataforma
     private int limiteDireito; // limite direito do movimento da plataforma
     private int velocidade; // velocidade de deslocamento da plataforma
 
+    // Define a imagem, os limites horizontais e a velocidade da plataforma.
     public PlataformaMovel()
     {
         super("plataformavoadora.png", 140, 70);
@@ -20,6 +20,7 @@ public class PlataformaMovel extends Plataforma
         setImage(imagem);
     }
 
+    // Vai para a esquerda quando chamada; caso contrário, regressa à direita.
     @Override
     public void act()
     {
@@ -37,7 +38,7 @@ public class PlataformaMovel extends Plataforma
 
         int deslocamento = novoX - getX(); // calcula o deslocamento exato efetuado neste ciclo
 
-        if (deslocamento == 0) 
+        if (deslocamento == 0)
         {
             return; // sai do método se a plataforma não se moveu (atingiu os limites)
         }

@@ -1,11 +1,11 @@
 import greenfoot.*;
 
-
 public class Computador extends Entidade
 {
     private int pisoY; // guarda a altura vertical (coordenada Y do piso) onde o computador está localizado
     private boolean disponivel; // indica se o computador está atualmente disponível para interagir
 
+    // Guarda a altura do chão e começa com o computador indisponível.
     public Computador(int alturaPiso)
     {
         pisoY = alturaPiso; // define a altura do piso recebida por parâmetro
@@ -13,6 +13,7 @@ public class Computador extends Entidade
         atualizarImagem(); // gera e define o visual inicial do computador com base no estado
     }
 
+    // Desenha um contorno verde se estiver disponível, ou vermelho se não estiver.
     private void atualizarImagem()
     {
         // assinala a zona do computador que já está desenhado no fundo.
@@ -47,7 +48,7 @@ public class Computador extends Entidade
     {
         if (!disponivel)
         {
-            return false; // se não estiver disponível retorna logo falso 
+            return false; // se não estiver disponível retorna logo falso
         }
 
         for (Agente agente : getWorld().getObjects(Agente.class))

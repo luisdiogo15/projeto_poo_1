@@ -8,6 +8,7 @@ public class Nivel1World extends MyWorld
     private Botao botaoDrone; // Botão que abranda o movimento do drone
     private GreenfootSound somPorta; // Som associado à porta/distração no nível
 
+    // Inicia o primeiro nível com zero pontos.
     public Nivel1World()
     {
         this(0); // encaminha ao contrutor com parâmetros assumindo 0 pontos iniciais
@@ -25,9 +26,10 @@ public class Nivel1World extends MyWorld
         prepararMundo(); // Chama o método para configurar o mapa do nível
     }
 
+    // Coloca as plataformas, escadas, pistas, agentes e inimigos do nível 1.
     private void prepararMundo()
     {
-        // Fundo do Mundo
+        // Imagem de fundo do primeiro nível.
         GreenfootImage fundo = new GreenfootImage("fundo.png");
         fundo.scale(1200, 800);
         setBackground(fundo);
@@ -46,7 +48,7 @@ public class Nivel1World extends MyWorld
 
         // Telhado superior da direita
         addObject(new Plataforma(200, 20), 1000, 170);
-        
+
         // Primeira pista: no telhado, perto do drone.
         addObject(new Pista(), 980, 140);
 
@@ -55,7 +57,7 @@ public class Nivel1World extends MyWorld
 
         // Muro pequeno do meio
         addObject(new Plataforma(120, 20), 770, 490);
-        
+
         // Começa junto à varanda direita.
         addObject(new PlataformaMovel(), 720, 292);
 
@@ -70,11 +72,11 @@ public class Nivel1World extends MyWorld
 
         // Botão da plataforma esquerda: chama a mesma plataforma móvel.
         addObject(botaoEsquerdo, 230, 265);
-        
-        // Muro pequeno da direita.
+
+        // Botão da distração dos seguranças, sobre o muro.
         addObject(botaoGuardas, 750, 475);
-        
-        // Plataforma central esquerda.
+
+        // Botão que abranda o drone, na plataforma central esquerda.
         addObject(botaoDrone, 460, 350);
 
         colocarAgentes(100, 220, 180, 220);
@@ -87,6 +89,7 @@ public class Nivel1World extends MyWorld
 
     }
 
+    // Atualiza os objetivos e conclui o nível quando ambos chegam à saída com as pistas.
     @Override
     public void act()
     {
@@ -115,24 +118,28 @@ public class Nivel1World extends MyWorld
         }
     }
 
+    // Ativa a distração enquanto o botão dos seguranças está pressionado.
     @Override
     public boolean existeDistracao()
     {
         return botaoGuardas.estaPressionado(); // retorna verdadeiro se o botao dos guardas tiver a ser pressionado
     }
 
+    // Indica se o botão que reduz a velocidade do drone está pressionado.
     @Override
     public boolean deveAbrandarDrone()
     {
         return botaoDrone.estaPressionado(); // retorna verdadeiro se o botao do drone estiver a ser pressionado
     }
 
+    // Chama a plataforma se qualquer um dos dois botões estiver pressionado.
     @Override
     public boolean chamarPlataforma()
     {
         return botaoEsquerdo.estaPressionado()|| botaoDireito.estaPressionado(); // Retorna verdadeiro se algum dos botões da plataforma móvel for ativado
     }
 
+    // Repete o som de bater à porta apenas enquanto a distração está ativa.
     private void atualizarSomPorta()
     {
         // Confirma que existe um objeto de som antes de o utilizar.
@@ -154,6 +161,7 @@ public class Nivel1World extends MyWorld
         }
     }
 
+    // Interrompe o som de bater à porta.
     @Override
     public void pararSomPorta()
     {

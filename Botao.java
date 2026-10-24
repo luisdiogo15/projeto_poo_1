@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Botao extends Entidade
 {
     private boolean pressionado; // guarda o estado atual do botão (true se estiver premido, false caso contrário)
@@ -11,13 +10,14 @@ public class Botao extends Entidade
     {
         pressionado = false; // inicializa o botão como não pressionado
         // carrega as duas imagens apenas uma vez por botão
-        imagemAtiva = new GreenfootImage("botaoverde.png"); 
-        imagemInativa = new GreenfootImage("botaovermelho.png"); 
-        imagemAtiva.scale(60, 20); 
-        imagemInativa.scale(60, 20); 
+        imagemAtiva = new GreenfootImage("botaoverde.png");
+        imagemInativa = new GreenfootImage("botaovermelho.png");
+        imagemAtiva.scale(60, 20);
+        imagemInativa.scale(60, 20);
         atualizarImagem(); // define a imagem inicial com base no estado
     }
 
+    // Verifica se há um agente em cima e atualiza o estado do botão.
     @Override
     public void act()
     {
@@ -31,6 +31,7 @@ public class Botao extends Entidade
         }
     }
 
+    // Confirma se os pés de algum agente estão sobre o botão.
     private boolean temAgenteEmCima()
     {
         int metadeLargura = getImage().getWidth() / 2; // calcula a metade da largura do botão
@@ -54,6 +55,7 @@ public class Botao extends Entidade
         return false; // retorna falso se nenhum agente estiver no botão
     }
 
+    // Mostra a imagem verde ou vermelha conforme o estado do botão.
     private void atualizarImagem()
     {
         if (pressionado)

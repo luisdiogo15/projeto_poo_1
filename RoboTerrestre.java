@@ -1,21 +1,21 @@
 import greenfoot.*;
 
-
 public class RoboTerrestre extends Inimigo
 {
     private boolean ativo; // indica se o robô terrestre está ligado e ativo
     private GreenfootImage imagemAtiva; // imagem do robô ativo virado para a direita
     private GreenfootImage imagemInativa; // imagem do robô inativo virado para a direita
-    private GreenfootImage imagemAtivaEsquerda; // imagem do robô ativo virado para a esquerda 
-    private GreenfootImage imagemInativaEsquerda; // imagem do robô inativo virado para a esquerda 
+    private GreenfootImage imagemAtivaEsquerda; // imagem do robô ativo virado para a esquerda
+    private GreenfootImage imagemInativaEsquerda; // imagem do robô inativo virado para a esquerda
     private boolean aOlharParaDireita; // guarda a direção atual para onde o robô está a andar
 
+    // Prepara a patrulha e as imagens dos dois estados, nas duas direções.
     public RoboTerrestre(int limiteEsquerdo, int limiteDireito)
     {
         super(limiteEsquerdo, limiteDireito, 3); // envia os limites de patrulha e a velocidade para o construtor da classe mãe Inimigo
         ativo = true; // o robô começa sempre ligado por defeito
         aOlharParaDireita = true; // começa por predefinição a andar para a direita
-        
+
         imagemAtiva = prepararImagem("robo_terrestre.png", 308, 106, 957, 830);
         imagemInativa = prepararImagem("drone_desativado.png", 289, 112, 972, 835);
         imagemAtivaEsquerda = new GreenfootImage(imagemAtiva);
@@ -34,6 +34,7 @@ public class RoboTerrestre extends Inimigo
         return imagem;
     }
 
+    // Patrulha apenas se estiver ativo e vira a imagem conforme o movimento.
     @Override
     public void act()
     {
@@ -55,6 +56,7 @@ public class RoboTerrestre extends Inimigo
         }
     }
 
+    // Altera o estado do robô e mostra a imagem correspondente.
     public void definirAtivo(boolean novoEstado)
     {
         if (ativo != novoEstado)
@@ -64,6 +66,7 @@ public class RoboTerrestre extends Inimigo
         }
     }
 
+    // Escolhe a imagem pela direção e pelo estado ativo ou desativado.
     private void atualizarImagem()
     {
         if (ativo && aOlharParaDireita)
@@ -89,6 +92,7 @@ public class RoboTerrestre extends Inimigo
         return ativo; // método público para verificar se o robô está ativo
     }
 
+    // Substitui a regra de Inimigo: um robô desligado não causa dano.
     @Override
     public boolean podeCausarDano()
     {

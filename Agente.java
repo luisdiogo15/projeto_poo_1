@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Agente extends Entidade
 {
     private int velocidade; // velocidade de movimento horizontal do agente
@@ -11,7 +10,6 @@ public class Agente extends Entidade
     private int duracaoInvulnerabilidade; // duração do período de proteção após sofrer dano (em milissegundos)
     private long fimInvulnerabilidade; // registar o momento exato em que a invulnerabilidade termina
 
-   
     public Agente(int vidasIniciais) // valores iniciais dos agentes
     {
         velocidade = 5;
@@ -48,23 +46,26 @@ public class Agente extends Entidade
                 saltar(); // Executa o salto se a tecla de cima for premida e não estiver na escada
             }
 
-            aplicarGravidade(); // aplica as leis da física e colisão com plataformas se estiver a voar ou a cair 
+            aplicarGravidade(); // aplica as leis da física e colisão com plataformas se estiver a voar ou a cair
         }
 
         atualizarImagemMovimento(getX() - xAntes); // atualiza a imagem de acordo com o sentido do movimento
         verificarDano(); // verifica se o agente colidiu com algum inimigo e gerencia a invulnerabilidade
     }
 
+    // Desloca o agente para a esquerda, mantendo a altura.
     private void andarEsquerda()
     {
         setLocation(getX() - velocidade, getY()); // atualiza a posição subtraindo a velocidade no eixo X
     }
 
+    // Desloca o agente para a direita, mantendo a altura.
     private void andarDireita()
     {
         setLocation(getX() + velocidade, getY()); // atualiza a posição somando a velocidade no eixo X
     }
 
+    // Inicia o salto apenas quando o agente está apoiado numa plataforma.
     private void saltar()
     {
         if (estaNoChao())
@@ -142,6 +143,7 @@ public class Agente extends Entidade
         return true; // retorna verdadeiro se estiver no "modo" de escada
     }
 
+    // Controla o piscar e verifica o contacto com inimigos perigosos.
     private void verificarDano()
     {
         long tempoRestante = fimInvulnerabilidade - System.currentTimeMillis(); // calcula o tempo de proteção restante
@@ -179,6 +181,7 @@ public class Agente extends Entidade
         return vidas; // retorna numero atual de vidas
     }
 
+    // Apresenta o nome do agente e as vidas que lhe restam.
     @Override
     public String toString()
     {
@@ -212,6 +215,7 @@ public class Agente extends Entidade
         }
     }
 
+    // Procura uma plataforma imediatamente abaixo dos pés.
     private boolean estaNoChao()
     {
         int metadeAlturaAgente = getImage().getHeight() / 2;

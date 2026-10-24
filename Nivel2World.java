@@ -1,21 +1,21 @@
 import greenfoot.*;
 
-
 public class Nivel2World extends MyWorld
 {
     public Nivel2World() // construtor padrao do nivel 2
     {
-        this(0); // encaminha para o construtor com parametros assumindo 0 pontos iniciais 
+        this(0); // encaminha para o construtor com parametros assumindo 0 pontos iniciais
     }
 
     public Nivel2World(int pontosIniciais) // construtor principal do nível 2 que recebe os pontos (200 do nivel anterior no caso)
-    
+
     {
         super(2, pontosIniciais, 0, 1); // Chama a classe mãe: Nível 2, pontos iniciais, 0 pens iniciais, e exige apenas 1 pista
         setActOrder(Agente.class, Elevador.class); // Define a ordem de desenho visual (agentes e elevador à frente)
         prepararMundo(); // Chama o método para construir o mapa do nível
     }
 
+    // Cria os pisos, o apoio fixo, o elevador, os guardas e as recolhas do nível 2.
     private void prepararMundo()
     {
         GreenfootImage fundo = new GreenfootImage("fundo_nivel2.png");
@@ -55,12 +55,14 @@ public class Nivel2World extends MyWorld
         addObject(new Pista(), 75, 140);
     }
 
+    // Cria uma plataforma com o topo na altura indicada.
     private void adicionarPlataforma(int largura, int centroX, int topo)
     {
         // A plataforma tem 16 píxeis de altura; o seu centro fica 8 abaixo do topo.
         addObject(new Plataforma(largura, 16), centroX, topo + 8);
     }
 
+    // Mostra as recolhas e exige a pista, as duas pens e ambos os agentes na saída.
     @Override
     public void act()
     {
@@ -69,7 +71,7 @@ public class Nivel2World extends MyWorld
         showText("Nível 2: recolham a pista e as duas pens; depois vão à porta central.",600, 65);
         // Contadores nos cantos inferiores, como indicado no cenário.
         showText("Pens: " + getPensRecolhidas() + "/" + getTotalPens(),150, 775); // Mostra o contador de pens no canto inferior esquerdo
-        
+
         showText("Pista: " + getPistasRecolhidas() + "/" + getTotalPistas(),1050, 775); // Mostra o contador de pistas no canto inferior direito
 
         if (temTodasAsPistas() && temTodasAsPens() && agentesNaSaida(600, 673))

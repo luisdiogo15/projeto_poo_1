@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Inimigo extends Entidade
 {
     private int limiteEsquerdo; // limite mínimo da área de patrulha horizontal do inimigo
@@ -8,6 +7,7 @@ public class Inimigo extends Entidade
     private int velocidade; // velocidade de deslocamento do inimigo
     private int direcao; // sentido atual do movimento sendo que o 1 é para a direita e -1 para a esquerda
 
+    // Define os limites, a velocidade e o sentido inicial da patrulha.
     public Inimigo(int limiteEsquerdo, int limiteDireito, int velocidade)
     {
         this.limiteEsquerdo = limiteEsquerdo; // define o limite esquerdo recebido por parâmetro
@@ -16,19 +16,18 @@ public class Inimigo extends Entidade
         direcao = 1; // começa por predefinição a mover-se para a direita
     }
 
+    // Executa a patrulha comum aos inimigos.
     @Override
     public void act()
     {
-        patrulhar(); // executa o comportamento padrão de patrulha 
+        patrulhar(); // executa o comportamento padrão de patrulha
     }
 
-   
     public boolean podeCausarDano() //(o caso do robo que so causa dano quando esta ativo)
     {
-        return true; // por defeito os inimigos causam dano 
+        return true; // por defeito os inimigos causam dano
     }
-    
-    
+
     // Escolhe entre seguir a distração e regressar à patrulha.
     public void atualizarComportamento(int novaVelocidade, boolean distraido, int destinoX)
     {
@@ -44,11 +43,13 @@ public class Inimigo extends Entidade
         }
     }
 
+    // Atualiza a velocidade usada nos movimentos seguintes.
     private void definirVelocidade(int novaVelocidade)
     {
         velocidade = novaVelocidade; // atribui o novo valor de velocidade
     }
 
+    // Desloca o inimigo até ao destino horizontal indicado.
     private void irPara(int destinoX)
     {
         int proximoX = getX(); // obtém a posição horizontal atual do inimigo
@@ -66,6 +67,7 @@ public class Inimigo extends Entidade
         deslocarPara(proximoX); // move efetivamente o inimigo para a nova coordenada calculada
     }
 
+    // Volta à zona de patrulha se estiver fora dela; caso contrário, patrulha.
     private void regressarAPatrulha()
     {
         // regressa à sua zona antes de retomar a patrulha
@@ -82,8 +84,8 @@ public class Inimigo extends Entidade
             patrulhar(); // se já estiver dentro dos limites continua a patrulha normal (acontece com o da direita pois a porta esta dentro do local de patrulha dele e o do esquerdo nao)
         }
     }
-    
-    
+
+    // Percorre a zona definida, mudando de sentido ao chegar aos extremos.
     private void patrulhar()
     {
         int proximoX = getX() + velocidade * direcao; // calcula a próxima posição com base na velocidade e direção
@@ -103,6 +105,7 @@ public class Inimigo extends Entidade
         deslocarPara(proximoX); // atualiza a posição horizontal do inimigo no mundo
     }
 
+    // Altera a posição horizontal e ajusta a imagem ao movimento.
     private void deslocarPara(int novoX)
     {
         int deslocamento = novoX - getX(); // calcula o deslocamento exato efetuado neste ciclo
