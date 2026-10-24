@@ -6,8 +6,10 @@ public class Escada extends Actor
     {
         GreenfootImage imagem = new GreenfootImage(largura, altura);
 
-        imagem.setColor(new Color(0, 0, 255, 100)); // escada a azul transparente para "saber" que se pode usar e não é apenas background
-        imagem.fillRect(0, 0, largura, altura); // preencher todo o retangulo com a cor
+        imagem.setColor(new Color(0, 0, 255));
+        imagem.fillRect(0, 0, largura, altura);
+        // A zona da escada fica invisível e continua a permitir subir e descer.
+        imagem.setTransparency(0);
         setImage(imagem);
     }
 }
