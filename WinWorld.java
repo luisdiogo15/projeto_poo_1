@@ -80,7 +80,7 @@ public class WinWorld extends World
         }
     }
 
-    // Controla os sons e permite avançar de nível ou voltar ao menu com ENTER.
+
     public void act()
     {
         if (nivelConcluido < 3)

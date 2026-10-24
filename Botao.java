@@ -17,7 +17,7 @@ public class Botao extends Entidade
         atualizarImagem(); // define a imagem inicial com base no estado
     }
 
-    // Verifica se há um agente em cima e atualiza o estado do botão.
+
     public void act()
     {
         boolean novoEstado = temAgenteEmCima(); // verifica se algum agente está em cima do botão
@@ -54,7 +54,7 @@ public class Botao extends Entidade
         return false; // retorna falso se nenhum agente estiver no botão
     }
 
-    // Mostra a imagem verde ou vermelha conforme o estado do botão.
+    
     private void atualizarImagem()
     {
         if (pressionado)

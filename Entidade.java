@@ -6,7 +6,7 @@ public class Entidade extends Actor
     private GreenfootImage imagemDireita;
     private GreenfootImage imagemEsquerda;
 
-    // Começa sem imagens de movimento; cada personagem prepara as suas.
+    // começa sem imagens de movimento
     public Entidade()
     {
         imagemParada = null;
@@ -14,16 +14,15 @@ public class Entidade extends Actor
         imagemEsquerda = null;
     }
 
-    // Recorta a pose de marcha e prepara as imagens para a direita e para a esquerda.
-    public void prepararMovimento(String nomeImagem, int x, int y,
-                                 int largura, int altura)
+
+    public void prepararMovimento(String nomeImagem, int x, int y,int largura, int altura)
     {
         imagemParada = getImage();
         GreenfootImage original = new GreenfootImage(nomeImagem);
         GreenfootImage corpo = new GreenfootImage(largura, altura);
         corpo.drawImage(original, -x, -y);
 
-        // Mantém a área de colisão de 70x100 e os pés à mesma altura.
+      
         int larguraCorpo = Math.min(70, largura * 94 / altura);
         corpo.scale(larguraCorpo, 94);
         imagemDireita = new GreenfootImage(70, 100);
@@ -32,12 +31,12 @@ public class Entidade extends Actor
         imagemEsquerda.mirrorHorizontally();
     }
 
-    // Escolhe a pose parada ou lateral conforme o deslocamento horizontal.
+    // escolhe a pose parada ou lateral conforme o deslocamento horizontal
     public void atualizarImagemMovimento(int deslocamentoX)
     {
         if (imagemDireita == null)
         {
-            return; // Objetos sem imagem de movimento conservam a sua imagem.
+            return; // os objetos que nao tem imagem de movimento conservam a sua imagem
         }
 
         int transparencia = getImage().getTransparency();
@@ -55,11 +54,11 @@ public class Entidade extends Actor
             setImage(imagemParada);
         }
 
-        // Trocar de imagem não cancela o piscar depois de perder uma vida.
+        // Trocar de imagem não cancela o piscar depois de perder uma vida
         getImage().setTransparency(transparencia);
     }
 
-    // Dois atores só são iguais se forem o mesmo objeto, mesmo que estejam juntos.
+    // Dois atores só são iguais se forem o mesmo objeto, mesmo que estejam juntos
     public boolean equals(Object objeto)
     {
         return this == objeto;
@@ -71,13 +70,13 @@ public class Entidade extends Actor
         return super.hashCode();
     }
 
-    // Devolve o nome da classe para identificar o objeto.
+    // Devolve o nome da classe para identificar o objeto
     public String toString()
     {
         return getClass().getSimpleName();
     }
 
-    // Verifica se o ponto do mundo coincide com uma parte visível da imagem.
+    // Verifica se o ponto do mundo coincide com uma parte visível da imagem
     public boolean tocaNoPonto(int x, int y)
     {
         int pontoX = x - getX() + getImage().getWidth() / 2;
@@ -89,7 +88,7 @@ public class Entidade extends Actor
             return false;
         }
 
-        // Ignora margens transparentes e mantém a recolha durante o piscar.
+        // Ignora margens transparentes e mantém a recolha durante o piscar
         GreenfootImage contacto = new GreenfootImage(getImage());
         contacto.setTransparency(255);
         return contacto.getColorAt(pontoX, pontoY).getAlpha() >= 80;

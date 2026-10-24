@@ -8,7 +8,7 @@ public class Nivel1World extends MyWorld
     private Botao botaoDrone; // Botão que abranda o movimento do drone
     private GreenfootSound somPorta; // Som associado à porta/distração no nível
 
-    // Inicia o primeiro nível com zero pontos.
+  
     public Nivel1World()
     {
         this(0); // encaminha ao contrutor com parâmetros assumindo 0 pontos iniciais
@@ -89,7 +89,7 @@ public class Nivel1World extends MyWorld
 
     }
 
-    // Atualiza os objetivos e conclui o nível quando ambos chegam à saída com as pistas.
+ 
     public void act()
     {
         super.act(); // Atualiza as vidas e a pontuação , hud no geral
@@ -117,28 +117,28 @@ public class Nivel1World extends MyWorld
         }
     }
 
-    // Ativa a distração enquanto o botão dos seguranças está pressionado.
+    
     public boolean existeDistracao()
     {
         return botaoGuardas.estaPressionado(); // retorna verdadeiro se o botao dos guardas tiver a ser pressionado
     }
 
-    // Indica se o botão que reduz a velocidade do drone está pressionado.
+   
     public boolean deveAbrandarDrone()
     {
         return botaoDrone.estaPressionado(); // retorna verdadeiro se o botao do drone estiver a ser pressionado
     }
 
-    // Chama a plataforma se qualquer um dos dois botões estiver pressionado.
+    
     public boolean chamarPlataforma()
     {
         return botaoEsquerdo.estaPressionado()|| botaoDireito.estaPressionado(); // Retorna verdadeiro se algum dos botões da plataforma móvel for ativado
     }
 
-    // Repete o som de bater à porta apenas enquanto a distração está ativa.
+    
     private void atualizarSomPorta()
     {
-        // Confirma que existe um objeto de som antes de o utilizar.
+        
         if (somPorta == null)
         {
             return; // sai do metodo se o som for nulo
@@ -157,7 +157,7 @@ public class Nivel1World extends MyWorld
         }
     }
 
-    // Interrompe o som de bater à porta.
+    
     public void pararSomPorta()
     {
         if (somPorta != null)

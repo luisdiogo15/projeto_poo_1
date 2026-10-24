@@ -37,7 +37,7 @@ public class MyWorld extends World
         setActOrder(Agente.class, Botao.class, PlataformaMovel.class);
     }
 
-    // Mantém a música de fundo e atualiza as vidas e a pontuação no ecrã.
+   
     public void act()
     {
         MusicaFundo.getInstancia().tocar(); // garantir que a musica de fundo toca durante o jogo
@@ -110,10 +110,10 @@ public class MyWorld extends World
         return pensRecolhidas >= totalPens;
     }
 
-    // Overloading: a versão sem parâmetros acrescenta os 100 pontos habituais.
+    
     public void aumentarPontuacao()
     {
-        aumentarPontuacao(100); // chama a versao e aumenta 100 pontos por defeito
+        aumentarPontuacao(100); // overloading: chama a versao e aumenta 100 pontos por defeito
     }
 
     // a versão com parâmetros permite indicar a quantidade de pontos
@@ -122,28 +122,28 @@ public class MyWorld extends World
         pontuacao += pontos; // soma a quantidade de pontos especificada à pontuação total
     }
 
-    // Por defeito, não há distração; o nível 1 redefine este método.
+    // inicialmente não há distração no nível 1 redefine este método.
     public boolean existeDistracao()
     {
         return false;
     }
 
-    // Por defeito, o drone mantém a velocidade; cada nível pode alterar esta resposta.
+    // por defeito o drone mantém a velocidade; cada nível pode alterar esta resposta.
     public boolean deveAbrandarDrone()
     {
         return false;
     }
 
-    // Por defeito, a plataforma não é chamada; cada nível pode alterar esta resposta.
+    
     public boolean chamarPlataforma()
     {
         return false;
     }
 
-    // Permite aos níveis com som de distração definir como o interromper.
+    
     public void pararSomPorta()
     {
-        // Os níveis sem som de distração não precisam de executar uma ação.
+        
     }
 
     // Pausa a música e interrompe o som de distração.

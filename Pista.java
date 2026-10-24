@@ -12,8 +12,7 @@ public class Pista extends Entidade
         setImage(imagem);
     }
 
-    // Conta a pista, atribui pontos e remove-a quando um agente lhe toca.
-    @Override
+    
     public void act()
     {
         for (Agente agente : getWorld().getObjects(Agente.class))

@@ -9,7 +9,7 @@ public class Plataforma extends Actor
 
         imagem.setColor(Color.RED);
         imagem.fillRect(0, 0, largura, altura);
-        // Esconde a área de apoio, mantendo as dimensões usadas nas colisões.
+        
         imagem.setTransparency(0);
 
         setImage(imagem); // define a imagem gerada no ator Plataforma

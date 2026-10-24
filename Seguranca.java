@@ -4,7 +4,7 @@ public class Seguranca extends Inimigo
 {
     private int pontoDistracao; // guarda a posição ou ponto específico associado à mecânica de distração do segurança
 
-    // Prepara a patrulha, o destino da distração e as imagens do segurança.
+    
     public Seguranca(int limiteEsquerdo, int limiteDireito, int pontoDistracao)
     {
         super(limiteEsquerdo, limiteDireito, 2); // envia os limites de patrulha e a velocidade inicial para o construtor da classe mãe Inimigo
@@ -16,7 +16,7 @@ public class Seguranca extends Inimigo
         prepararMovimento("seguranca_lado.png", 333, 29, 755, 1075);
     }
 
-    // Segue a distração quando está ativa; depois regressa à patrulha.
+
     public void act()
     {
         MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo

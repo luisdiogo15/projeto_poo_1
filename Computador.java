@@ -5,7 +5,7 @@ public class Computador extends Entidade
     private int pisoY; // guarda a altura vertical (coordenada Y do piso) onde o computador está localizado
     private boolean disponivel; // indica se o computador está atualmente disponível para interagir
 
-    // Guarda a altura do chão e começa com o computador indisponível.
+    
     public Computador(int alturaPiso)
     {
         pisoY = alturaPiso; // define a altura do piso recebida por parâmetro

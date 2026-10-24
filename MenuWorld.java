@@ -33,7 +33,7 @@ public class MenuWorld extends World
         showText("Pressiona [ENTER] para Iniciar o Nível 1", 680, 340);
     }
 
-    // Mantém a música e inicia o nível 1 quando se carrega em ENTER.
+   
     public void act()
     {
         MusicaFundo.getInstancia().tocar(); // garante que a música de fundo está a tocar no menu

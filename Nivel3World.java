@@ -52,11 +52,11 @@ public class Nivel3World extends MyWorld
         adicionarPlataforma(392, 1004, 499);
         adicionarPlataforma(1200, 600, 714);
 
-        // Liga os pisos da direita: topo em Y=256 até Y=499.
+        
         Elevador elevador = new Elevador(110, 256, 499);
         addObject(elevador, 745, 499 + elevador.getImage().getHeight() / 2);
 
-        // Mantêm-se apenas as escadas entre os dois pisos superiores.
+        
         addObject(new Escada(20, 124), 232, 279);
         addObject(new Escada(20, 128), 1102, 320);
 
@@ -67,14 +67,14 @@ public class Nivel3World extends MyWorld
         addObject(botaoComputador, 400, 709);
 
         // qualquer um destes botões mantém os quatro robôs desligados.
-        addObject(botaoRobo, 900, 251);     // Plataforma superior direita.
-        addObject(botaoRoboSala, 150, 709); // Sala do computador esquerdo.
+        addObject(botaoRobo, 900, 251);     
+        addObject(botaoRoboSala, 150, 709); 
         addObject(robo, 720, 714 - robo.getImage().getHeight() / 2);
 
         // um robô em cada plataforma
-        adicionarRobo(45, 430, 300, 455);    // Plataforma intermédia esquerda.
-        adicionarRobo(850, 1160, 1000, 499); // Plataforma intermédia direita.
-        adicionarRobo(860, 1160, 1000, 256); // Plataforma superior direita.
+        adicionarRobo(45, 430, 300, 455);    
+        adicionarRobo(850, 1160, 1000, 499); 
+        adicionarRobo(860, 1160, 1000, 256); 
         addObject(computadorEsquerdo, 340, 625);
         addObject(computadorDireito, 995, 625);
 
@@ -84,7 +84,7 @@ public class Nivel3World extends MyWorld
 
     }
 
-    // Cria uma plataforma com o topo na altura indicada.
+    
     private void adicionarPlataforma(int largura, int centroX, int topo)
     {
         addObject(new Plataforma(largura, 16), centroX, topo + 8); // adicionar a plataforma nas respetivas coordenadas
@@ -96,7 +96,7 @@ public class Nivel3World extends MyWorld
         addObject(novoRobo, x, topoPlataforma - novoRobo.getImage().getHeight() / 2); // adiciona o robo posicionado em cima da plataforma
     }
 
-    // Atualiza os mecanismos e verifica se os agentes já desativaram o ataque.
+    
     public void act()
     {
         super.act(); // executa a lógica hud, pontuacao etc
@@ -106,7 +106,7 @@ public class Nivel3World extends MyWorld
         verificarDesativacao(); // monitoriza o progresso da desativação do ataque nos computadores
     }
 
-    // Desliga primeiro o laser esquerdo e só depois permite desligar o direito.
+    
     private void atualizarLasers()
     {
         // Os lasers ficam desligados mesmo depois de largar os botões.
@@ -121,7 +121,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
-    // Liberta cada computador quando o seu laser está desligado e existem duas pens.
+   
     private void atualizarComputadores()
     {
         computadorEsquerdo.definirDisponivel(
@@ -132,10 +132,10 @@ public class Nivel3World extends MyWorld
         );
     }
 
-    // Liga ou desliga os quatro robôs conforme os dois botões de pressão.
+   
     private void atualizarRobo()
     {
-        // Os robôs ficam desligados enquanto pelo menos um botão estiver pressionado.
+        
         boolean desativar = botaoRobo.estaPressionado()|| botaoRoboSala.estaPressionado(); // verifica se algum dos botões de distração de robôs está ativo
 
         for (RoboTerrestre roboAtual : getObjects(RoboTerrestre.class))
@@ -144,7 +144,7 @@ public class Nivel3World extends MyWorld
         }
     }
 
-    // Exige os dois computadores em uso durante três segundos contínuos.
+    
     private void verificarDesativacao()
     {
         if (!temTodasAsPens())
@@ -184,7 +184,7 @@ public class Nivel3World extends MyWorld
     public void stopped()
     {
         super.stopped();
-        inicioDesativacao = -1; // A pausa não conta como tempo de utilização.
+        inicioDesativacao = -1; 
     }
 }
 

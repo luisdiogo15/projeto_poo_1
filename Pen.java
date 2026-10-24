@@ -6,14 +6,12 @@ public class Pen extends Entidade
     {
         GreenfootImage imagem = new GreenfootImage("pen.png");
 
-        // Mantém as proporções e define a altura como 34 píxeis.
         int largura = imagem.getWidth() * 34 / imagem.getHeight();
         imagem.scale(largura, 34);
 
         setImage(imagem);
     }
 
-    // Conta a pen, atribui pontos e remove-a quando um agente lhe toca.
     public void act()
     {
         for (Agente agente : getWorld().getObjects(Agente.class))

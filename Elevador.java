@@ -23,7 +23,7 @@ public class Elevador extends Plataforma
         setImage(imagem);
     }
 
-    // Move o elevador e os passageiros, invertendo o sentido nos limites.
+    // move o elevador e os agentes e inverte o sentido nos limites
     public void act()
     {
         int metadeAltura = getImage().getHeight() / 2; // calcula a metade da altura da imagem atual do elevador

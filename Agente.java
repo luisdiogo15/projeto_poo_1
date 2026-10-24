@@ -21,12 +21,12 @@ public class Agente extends Entidade
         fimInvulnerabilidade = 0;
     }
 
-    // Recebe as quatro teclas do jogador e coordena o seu movimento.
+
     public void controlar(String esquerda, String direita,String cima, String baixo) // recebe as quatro teclas do jogador e coordena o movimento
 
     {
         int xAntes = getX(); // guardar a posição horizontal anterior antes de processar o movimento
-        // O movimento horizontal permite sair da escada.
+
         if (Greenfoot.isKeyDown(esquerda))
         {
             andarEsquerda();
@@ -43,7 +43,7 @@ public class Agente extends Entidade
         {
             if (Greenfoot.isKeyDown(cima))
             {
-                saltar(); // Executa o salto se a tecla de cima for premida e não estiver na escada
+                saltar(); // salta se a tecla de cima for premida e não estiver na escada
             }
 
             aplicarGravidade(); // aplica as leis da física e colisão com plataformas se estiver a voar ou a cair
@@ -53,19 +53,19 @@ public class Agente extends Entidade
         verificarDano(); // verifica se o agente colidiu com algum inimigo e gerencia a invulnerabilidade
     }
 
-    // Desloca o agente para a esquerda, mantendo a altura.
+    // desloca o agente para a esquerda mantendo a altura
     private void andarEsquerda()
     {
         setLocation(getX() - velocidade, getY()); // atualiza a posição subtraindo a velocidade no eixo X
     }
 
-    // Desloca o agente para a direita, mantendo a altura.
+    // desloca o agente para a direita mantendo a altura
     private void andarDireita()
     {
         setLocation(getX() + velocidade, getY()); // atualiza a posição somando a velocidade no eixo X
     }
 
-    // Inicia o salto apenas quando o agente está apoiado numa plataforma.
+    // inicia o salto apenas quando o agente está apoiado numa plataforma
     private void saltar()
     {
         if (estaNoChao())
@@ -143,7 +143,7 @@ public class Agente extends Entidade
         return true; // retorna verdadeiro se estiver no "modo" de escada
     }
 
-    // Controla o piscar e verifica o contacto com inimigos perigosos.
+    // controla o piscar e verifica o contacto com inimigos 
     private void verificarDano()
     {
         long tempoRestante = fimInvulnerabilidade - System.currentTimeMillis(); // calcula o tempo de proteção restante
@@ -181,11 +181,11 @@ public class Agente extends Entidade
         return vidas; // retorna numero atual de vidas
     }
 
-    // Apresenta o nome do agente e as vidas que lhe restam.
-    @Override
+    // Apresenta o nome do agente e as vidas que lhe restam
+    
     public String toString()
     {
-        return super.toString() + " com " + vidas + " vidas"; // descrição em texto do agente e das suas vidas
+        return super.toString() + " com " + vidas + " vidas"; 
     }
 
     // retira uma vida se a proteção já terminou e trata a derrota
@@ -215,7 +215,7 @@ public class Agente extends Entidade
         }
     }
 
-    // Procura uma plataforma imediatamente abaixo dos pés.
+ 
     private boolean estaNoChao()
     {
         int metadeAlturaAgente = getImage().getHeight() / 2;

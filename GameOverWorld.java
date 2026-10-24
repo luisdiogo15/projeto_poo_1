@@ -45,11 +45,10 @@ public class GameOverWorld extends World
         showText("Pressiona [R] para reiniciar o Nível " + nivel, 600, 520);
     }
 
-    // Toca a derrota uma vez e reinicia o nível quando se carrega em R.
-    @Override
+ 
     public void act()
     {
-        // Toca o som da derrota quando o ecrã de derrota aparece
+        
         if (!somReproduzido)
         {
             somDerrota.play(); // reproduz o som
@@ -75,7 +74,7 @@ public class GameOverWorld extends World
         }
     }
 
-    // Interrompe o som de derrota quando o jogo é pausado.
+  
     public void stopped()
     {
         somDerrota.stop(); // Para parar o som da derrota se meter o jogo em pausa

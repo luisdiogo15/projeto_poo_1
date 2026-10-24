@@ -4,7 +4,7 @@ public class Laser extends Entidade
 {
     private boolean ativo; // indica se o laser está ligado
 
-    // Prepara um laser vertical ligado, com o comprimento e a espessura recebidos.
+    // prepara um laser vertical ligado, com o comprimento e a espessura 
     public Laser(int comprimento, int espessura)
     {
         ativo = true; // o laser começa sempre ativo por defeito
@@ -15,10 +15,10 @@ public class Laser extends Entidade
         GreenfootImage imagem = new GreenfootImage(comprimento, espessura);
         imagem.drawImage(original, 0, -espessura / 2);
         setImage(imagem);
-        setRotation(90); // faz o feixe ficar na horizontal
+        setRotation(90); 
     }
 
-    // Enquanto está ligado, afasta e causa dano aos agentes que tocam no feixe.
+    
     public void act()
     {
         if (!ativo)
@@ -30,8 +30,8 @@ public class Laser extends Entidade
         {
             if (tocouNoFeixe(agente))
             {
-                afastarAgente(agente); // empurra o agente para trás para evitar múltiplas colisões seguidas
-                agente.perderVida(); // tirar uma vida ao agente que tocou no laser
+                afastarAgente(agente); // coloca o agente fora do feixe para bloquear a passagem
+                agente.perderVida(); // tirar uma vida ao agente que tocou no laser se não estiver no tempo de proteção
 
                 if (agente.getVidas() <= 0)
                 {
@@ -46,18 +46,16 @@ public class Laser extends Entidade
         int metadeCorpo = agente.getImage().getWidth() / 4;
         int topoAgente = agente.getY() - agente.getImage().getHeight() / 2 + 5;
         int fundoAgente = agente.getY() + agente.getImage().getHeight() / 2 - 5;
-        // A rotação muda o desenho, mas getWidth() continua a ser o comprimento.
         int comprimento = getImage().getWidth();
         int margem = comprimento / 7;
         int topoFeixe = getY() - comprimento / 2 + margem;
         int fundoFeixe = getY() + comprimento / 2 - margem;
 
-        // A colisão usa o feixe central, não a margem transparente da imagem.
         return agente.getX() + metadeCorpo >= getX() - 3 && agente.getX() - metadeCorpo <= getX() + 3 && fundoAgente >= topoFeixe && topoAgente <= fundoFeixe;
     }
 
-    // Coloca o agente do lado de fora do feixe para bloquear a passagem.
-    private void afastarAgente(Agente agente)
+     
+    private void afastarAgente(Agente agente) // ajuad de IA para esta parte
     {
         int metadeCorpo = agente.getImage().getWidth() / 4;
 

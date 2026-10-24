@@ -11,7 +11,7 @@ public class PlataformaMovel extends Plataforma
     {
         super("plataformavoadora.png", 140, 70);
 
-        limiteEsquerdo = 565; // coordenadas ate podem ir e velocidade
+        limiteEsquerdo = 565; 
         limiteDireito = 720;
         velocidade = 3;
 
@@ -20,7 +20,7 @@ public class PlataformaMovel extends Plataforma
         setImage(imagem);
     }
 
-    // Vai para a esquerda quando chamada; caso contrário, regressa à direita.
+    // vai para a esquerda quando chamada senao volta para a direita
     public void act()
     {
         MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual

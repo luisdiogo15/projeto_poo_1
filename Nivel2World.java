@@ -22,18 +22,18 @@ public class Nivel2World extends MyWorld
         fundo.scale(getWidth(), getHeight());
         setBackground(fundo);
 
-        adicionarPlataforma(310, 600, 149); // Adiciona a plataforma de partida central
-        adicionarPlataforma(222, 111, 177); // Adiciona plataforma lateral superior esquerda
-        adicionarPlataforma(222, 1089, 177); // Adiciona plataforma lateral superior direita
-        adicionarPlataforma(198, 337, 281); // Adiciona plataforma intermédia esquerda
-        adicionarPlataforma(198, 863, 281); // Adiciona plataforma intermédia direita
-        adicionarPlataforma(384, 192, 455); // Adiciona o piso da pen esquerda
-        adicionarPlataforma(137, 479, 455); // Adiciona plataforma de apoio central esquerda
-        adicionarPlataforma(137, 722, 455); // Adiciona plataforma de apoio central direita
-        adicionarPlataforma(384, 1008, 455); // Adiciona o piso da pen direita
-        adicionarPlataforma(1200, 600, 723); // Adiciona o piso inferior principal (chão da saída)
+        adicionarPlataforma(310, 600, 149); 
+        adicionarPlataforma(222, 111, 177); 
+        adicionarPlataforma(222, 1089, 177); 
+        adicionarPlataforma(198, 337, 281); 
+        adicionarPlataforma(198, 863, 281); 
+        adicionarPlataforma(384, 192, 455); 
+        adicionarPlataforma(137, 479, 455); 
+        adicionarPlataforma(137, 722, 455); 
+        adicionarPlataforma(384, 1008, 455); 
+        adicionarPlataforma(1200, 600, 723); 
 
-        // Apoio fixo para saltar da partida para o canto superior esquerdo.
+        
         Plataforma apoio = new Plataforma("plataformavoadora.png", 110, 55); // Cria uma plataforma voadora de apoio
         GreenfootImage imagemApoio = new GreenfootImage(110, 35); // Cria uma imagem redimensionada para o apoio
         imagemApoio.drawImage(apoio.getImage(), 0, -19); // Desenha a imagem original deslocada
@@ -58,11 +58,11 @@ public class Nivel2World extends MyWorld
     // Cria uma plataforma com o topo na altura indicada.
     private void adicionarPlataforma(int largura, int centroX, int topo)
     {
-        // A plataforma tem 16 píxeis de altura; o seu centro fica 8 abaixo do topo.
+        
         addObject(new Plataforma(largura, 16), centroX, topo + 8);
     }
 
-    // Mostra as recolhas e exige a pista, as duas pens e ambos os agentes na saída.
+    
     public void act()
     {
         super.act();

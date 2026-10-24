@@ -9,7 +9,7 @@ public class RoboTerrestre extends Inimigo
     private GreenfootImage imagemInativaEsquerda; // imagem do robô inativo virado para a esquerda
     private boolean aOlharParaDireita; // guarda a direção atual para onde o robô está a andar
 
-    // Prepara a patrulha e as imagens dos dois estados, nas duas direções.
+    
     public RoboTerrestre(int limiteEsquerdo, int limiteDireito)
     {
         super(limiteEsquerdo, limiteDireito, 3); // envia os limites de patrulha e a velocidade para o construtor da classe mãe Inimigo
@@ -30,11 +30,11 @@ public class RoboTerrestre extends Inimigo
         GreenfootImage original = new GreenfootImage(nome);
         GreenfootImage imagem = new GreenfootImage(largura, altura);
         imagem.drawImage(original, -x, -y);
-        imagem.scale(70, 61); // Dimensões finais dos dois estados do robô.
+        imagem.scale(70, 61); 
         return imagem;
     }
 
-    // Patrulha apenas se estiver ativo e vira a imagem conforme o movimento.
+    
     public void act()
     {
         if (ativo)
@@ -55,7 +55,7 @@ public class RoboTerrestre extends Inimigo
         }
     }
 
-    // Altera o estado do robô e mostra a imagem correspondente.
+    
     public void definirAtivo(boolean novoEstado)
     {
         if (ativo != novoEstado)
@@ -65,7 +65,7 @@ public class RoboTerrestre extends Inimigo
         }
     }
 
-    // Escolhe a imagem pela direção e pelo estado ativo ou desativado.
+
     private void atualizarImagem()
     {
         if (ativo && aOlharParaDireita)
