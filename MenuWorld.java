@@ -34,7 +34,6 @@ public class MenuWorld extends World
     }
 
     // Mantém a música e inicia o nível 1 quando se carrega em ENTER.
-    @Override
     public void act()
     {
         MusicaFundo.getInstancia().tocar(); // garante que a música de fundo está a tocar no menu
@@ -45,7 +44,6 @@ public class MenuWorld extends World
     }
 
     // Pausa a música quando o jogo é pausado.
-    @Override
     public void stopped()
     {
         MusicaFundo.getInstancia().pausar();  // pausar musica se carregar no pause

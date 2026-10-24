@@ -13,7 +13,6 @@ public class Drone extends Inimigo
     }
 
     // Patrulha e reduz a velocidade enquanto o botão próprio está pressionado.
-    @Override
     public void act()
     {
         MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo

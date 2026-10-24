@@ -14,7 +14,6 @@ public class ZIG extends Agente
     }
 
     // Usa A, D, W e S para controlar o movimento, os saltos e as escadas de ZIG.
-    @Override
     public void act()
     {
         controlar("a", "d", "w", "s");

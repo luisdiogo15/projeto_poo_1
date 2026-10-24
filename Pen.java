@@ -14,7 +14,6 @@ public class Pen extends Entidade
     }
 
     // Conta a pen, atribui pontos e remove-a quando um agente lhe toca.
-    @Override
     public void act()
     {
         for (Agente agente : getWorld().getObjects(Agente.class))

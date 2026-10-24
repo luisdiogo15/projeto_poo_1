@@ -81,7 +81,6 @@ public class WinWorld extends World
     }
 
     // Controla os sons e permite avançar de nível ou voltar ao menu com ENTER.
-    @Override
     public void act()
     {
         if (nivelConcluido < 3)
@@ -114,7 +113,6 @@ public class WinWorld extends World
     }
 
     // Pausa a música de fundo e interrompe o som de vitória.
-    @Override
     public void stopped()
     {
         if (nivelConcluido < 3)

@@ -24,7 +24,6 @@ public class Elevador extends Plataforma
     }
 
     // Move o elevador e os passageiros, invertendo o sentido nos limites.
-    @Override
     public void act()
     {
         int metadeAltura = getImage().getHeight() / 2; // calcula a metade da altura da imagem atual do elevador

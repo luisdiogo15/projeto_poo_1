@@ -97,7 +97,6 @@ public class Nivel3World extends MyWorld
     }
 
     // Atualiza os mecanismos e verifica se os agentes já desativaram o ataque.
-    @Override
     public void act()
     {
         super.act(); // executa a lógica hud, pontuacao etc
@@ -182,7 +181,6 @@ public class Nivel3World extends MyWorld
     }
 
     // Pausa os sons e reinicia a contagem dos computadores.
-    @Override
     public void stopped()
     {
         super.stopped();

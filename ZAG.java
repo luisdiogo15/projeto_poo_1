@@ -14,7 +14,6 @@ public class ZAG extends Agente
     }
 
     // Usa as setas para controlar o movimento, os saltos e as escadas de ZAG.
-    @Override
     public void act()
     {
         controlar("left", "right", "up", "down");

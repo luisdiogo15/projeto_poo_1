@@ -19,7 +19,6 @@ public class Laser extends Entidade
     }
 
     // Enquanto está ligado, afasta e causa dano aos agentes que tocam no feixe.
-    @Override
     public void act()
     {
         if (!ativo)

@@ -60,21 +60,18 @@ public class Entidade extends Actor
     }
 
     // Dois atores só são iguais se forem o mesmo objeto, mesmo que estejam juntos.
-    @Override
     public boolean equals(Object objeto)
     {
         return this == objeto;
     }
 
-    // Mantém o código de identificação coerente com a igualdade por identidade.
-    @Override
+    // Mantém o código de identificação coerente com a igualdade por identidade
     public int hashCode()
     {
         return super.hashCode();
     }
 
     // Devolve o nome da classe para identificar o objeto.
-    @Override
     public String toString()
     {
         return getClass().getSimpleName();

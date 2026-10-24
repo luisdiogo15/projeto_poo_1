@@ -38,7 +38,6 @@ public class MyWorld extends World
     }
 
     // Mantém a música de fundo e atualiza as vidas e a pontuação no ecrã.
-    @Override
     public void act()
     {
         MusicaFundo.getInstancia().tocar(); // garantir que a musica de fundo toca durante o jogo
@@ -148,7 +147,6 @@ public class MyWorld extends World
     }
 
     // Pausa a música e interrompe o som de distração.
-    @Override
     public void stopped()
     {
         MusicaFundo.getInstancia().pausar();
@@ -196,7 +194,6 @@ public class MyWorld extends World
     }
 
     // Apresenta o número do nível e a sua pontuação atual.
-    @Override
     public String toString()
     {
         return "Nível " + nivelAtual + ": " + pontuacao + " pontos";

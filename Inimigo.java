@@ -17,7 +17,6 @@ public class Inimigo extends Entidade
     }
 
     // Executa a patrulha comum aos inimigos.
-    @Override
     public void act()
     {
         patrulhar(); // executa o comportamento padrão de patrulha

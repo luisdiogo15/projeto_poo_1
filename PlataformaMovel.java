@@ -21,7 +21,6 @@ public class PlataformaMovel extends Plataforma
     }
 
     // Vai para a esquerda quando chamada; caso contrário, regressa à direita.
-    @Override
     public void act()
     {
         MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual

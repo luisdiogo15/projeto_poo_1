@@ -90,7 +90,6 @@ public class Nivel1World extends MyWorld
     }
 
     // Atualiza os objetivos e conclui o nível quando ambos chegam à saída com as pistas.
-    @Override
     public void act()
     {
         super.act(); // Atualiza as vidas e a pontuação , hud no geral
@@ -119,21 +118,18 @@ public class Nivel1World extends MyWorld
     }
 
     // Ativa a distração enquanto o botão dos seguranças está pressionado.
-    @Override
     public boolean existeDistracao()
     {
         return botaoGuardas.estaPressionado(); // retorna verdadeiro se o botao dos guardas tiver a ser pressionado
     }
 
     // Indica se o botão que reduz a velocidade do drone está pressionado.
-    @Override
     public boolean deveAbrandarDrone()
     {
         return botaoDrone.estaPressionado(); // retorna verdadeiro se o botao do drone estiver a ser pressionado
     }
 
     // Chama a plataforma se qualquer um dos dois botões estiver pressionado.
-    @Override
     public boolean chamarPlataforma()
     {
         return botaoEsquerdo.estaPressionado()|| botaoDireito.estaPressionado(); // Retorna verdadeiro se algum dos botões da plataforma móvel for ativado
@@ -162,7 +158,6 @@ public class Nivel1World extends MyWorld
     }
 
     // Interrompe o som de bater à porta.
-    @Override
     public void pararSomPorta()
     {
         if (somPorta != null)

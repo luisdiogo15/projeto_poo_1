@@ -35,7 +35,6 @@ public class RoboTerrestre extends Inimigo
     }
 
     // Patrulha apenas se estiver ativo e vira a imagem conforme o movimento.
-    @Override
     public void act()
     {
         if (ativo)
@@ -93,7 +92,6 @@ public class RoboTerrestre extends Inimigo
     }
 
     // Substitui a regra de Inimigo: um robô desligado não causa dano.
-    @Override
     public boolean podeCausarDano()
     {
         return ativo; // o robô só causa dano ao agente se estiver ativo

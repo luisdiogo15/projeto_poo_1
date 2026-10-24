@@ -180,19 +180,9 @@ dependency9.to=Botao
 dependency9.type=UsesDependency
 editor.fx.0.height=1048
 editor.fx.0.width=1936
-editor.fx.0.x=-8
+editor.fx.0.x=1912
 editor.fx.0.y=-8
 height=1048
-<<<<<<< HEAD
-=======
-=======
-editor.fx.0.height=728
-editor.fx.0.width=800
-editor.fx.0.x=335
-editor.fx.0.y=98
-height=923
->>>>>>> e5d609494bd293de229fb8c08d39873255e4fa50
->>>>>>> b8369d0f2cfd8092ecbdfa13b9f1f0a9e8218d0c
 package.numDependencies=57
 package.numTargets=25
 project.charset=UTF-8

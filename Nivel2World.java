@@ -63,7 +63,6 @@ public class Nivel2World extends MyWorld
     }
 
     // Mostra as recolhas e exige a pista, as duas pens e ambos os agentes na saída.
-    @Override
     public void act()
     {
         super.act();

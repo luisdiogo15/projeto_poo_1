@@ -18,7 +18,6 @@ public class Botao extends Entidade
     }
 
     // Verifica se há um agente em cima e atualiza o estado do botão.
-    @Override
     public void act()
     {
         boolean novoEstado = temAgenteEmCima(); // verifica se algum agente está em cima do botão

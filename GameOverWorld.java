@@ -76,7 +76,6 @@ public class GameOverWorld extends World
     }
 
     // Interrompe o som de derrota quando o jogo é pausado.
-    @Override
     public void stopped()
     {
         somDerrota.stop(); // Para parar o som da derrota se meter o jogo em pausa

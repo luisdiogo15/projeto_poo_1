@@ -17,7 +17,6 @@ public class Seguranca extends Inimigo
     }
 
     // Segue a distração quando está ativa; depois regressa à patrulha.
-    @Override
     public void act()
     {
         MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo
