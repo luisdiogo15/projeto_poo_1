@@ -3,20 +3,20 @@ import greenfoot.*;
 
 public class Laser extends Entidade
 {
-    private boolean ativo;
+    private boolean ativo; // indica se o laser está ligado
 
     public Laser(int comprimento, int espessura)
     {
-        ativo = true;
+        ativo = true; // o laser começa sempre ativo por defeito
 
         GreenfootImage original = new GreenfootImage("laser.png");
         original.scale(comprimento, espessura * 2);
 
-        // Retira as margens vazias acima e abaixo do laser.
+        
         GreenfootImage imagem = new GreenfootImage(comprimento, espessura);
         imagem.drawImage(original, 0, -espessura / 2);
         setImage(imagem);
-        setRotation(90); // Roda o ator para o feixe ficar na vertical.
+        setRotation(90); // faz o feixe ficar na horizontal
     }
 
     @Override
@@ -24,25 +24,25 @@ public class Laser extends Entidade
     {
         if (!ativo)
         {
-            return;
+            return; // se o laser estiver desativado interrompe a execução do ciclo atual
         }
 
         for (Agente agente : getWorld().getObjects(Agente.class))
         {
             if (tocouNoFeixe(agente))
             {
-                afastarAgente(agente);
-                agente.perderVida();
+                afastarAgente(agente); // empurra o agente para trás para evitar múltiplas colisões seguidas
+                agente.perderVida(); // tirar uma vida ao agente que tocou no laser
 
                 if (agente.getVidas() <= 0)
                 {
-                    return;
+                    return; // sai do método caso o agente fique sem vidas
                 }
             }
         }
     }
 
-    private boolean tocouNoFeixe(Agente agente)
+    private boolean tocouNoFeixe(Agente agente) // Ajuda de IA para implementar esta parte 
     {
         int metadeCorpo = agente.getImage().getWidth() / 4;
         int topoAgente = agente.getY() - agente.getImage().getHeight() / 2 + 5;
@@ -73,12 +73,12 @@ public class Laser extends Entidade
 
     public void desativar()
     {
-        ativo = false;
-        getImage().setTransparency(0);
+        ativo = false; // altera o estado do laser para inativo
+        getImage().setTransparency(0); // torna a imagem do laser totalmente transparente 
     }
 
     public boolean estaAtivo()
     {
-        return ativo;
+        return ativo; // método para verificar se o laser está ativo 
     }
 }

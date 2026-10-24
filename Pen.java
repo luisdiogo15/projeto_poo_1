@@ -3,7 +3,7 @@ import greenfoot.*;
 
 public class Pen extends Entidade
 {
-    public Pen()
+    public Pen() // construtor da classe Pen 
     {
         GreenfootImage imagem = new GreenfootImage("pen.png");
 
@@ -21,10 +21,10 @@ public class Pen extends Entidade
         {
             if (agente.tocaNoPonto(getX(), getY()))
             {
-                MyWorld mundo = (MyWorld) getWorld();
-                mundo.recolherPen();
-                mundo.removeObject(this);
-                return;
+                MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo
+                mundo.recolherPen(); // incrementa a contagem de pens recolhidas no mundo
+                mundo.removeObject(this); // remove o objeto pen do cenário depois de ser apanhado
+                return; 
             }
         }
     }

@@ -3,7 +3,7 @@ import greenfoot.*;
 
 public class Pista extends Entidade
 {
-    public Pista()
+    public Pista() // Construtor da classe Pista 
     {
         GreenfootImage imagem = new GreenfootImage("pista.png");
 
@@ -20,12 +20,12 @@ public class Pista extends Entidade
         {
             if (agente.tocaNoPonto(getX(), getY()))
             {
-                MyWorld mundo = (MyWorld) getWorld();
+                MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo
 
-                mundo.recolherPista();
-                mundo.removeObject(this);
+                mundo.recolherPista(); // incrementa a contagem de pistas recolhidas no mundo
+                mundo.removeObject(this); // remove o objeto pista do cenário após ser apanhado
 
-                return; // Impede que a mesma pista conte duas vezes.
+                return; // impede que a mesma pista conte duas vezes
             }
         }
     }

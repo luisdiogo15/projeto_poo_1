@@ -3,20 +3,19 @@ import greenfoot.*;
 
 public class RoboTerrestre extends Inimigo
 {
-    private boolean ativo;
-    private GreenfootImage imagemAtiva;
-    private GreenfootImage imagemInativa;
-    private GreenfootImage imagemAtivaEsquerda;
-    private GreenfootImage imagemInativaEsquerda;
-    private boolean aOlharParaDireita;
+    private boolean ativo; // indica se o robô terrestre está ligado e ativo
+    private GreenfootImage imagemAtiva; // imagem do robô ativo virado para a direita
+    private GreenfootImage imagemInativa; // imagem do robô inativo virado para a direita
+    private GreenfootImage imagemAtivaEsquerda; // imagem do robô ativo virado para a esquerda 
+    private GreenfootImage imagemInativaEsquerda; // imagem do robô inativo virado para a esquerda 
+    private boolean aOlharParaDireita; // guarda a direção atual para onde o robô está a andar
 
     public RoboTerrestre(int limiteEsquerdo, int limiteDireito)
     {
-        super(limiteEsquerdo, limiteDireito, 3);
-        ativo = true;
-        aOlharParaDireita = true;
-
-        // Cada imagem tem margens diferentes, mas ambas ficam com o mesmo tamanho.
+        super(limiteEsquerdo, limiteDireito, 3); // envia os limites de patrulha e a velocidade para o construtor da classe mãe Inimigo
+        ativo = true; // o robô começa sempre ligado por defeito
+        aOlharParaDireita = true; // começa por predefinição a andar para a direita
+        
         imagemAtiva = prepararImagem("robo_terrestre.png", 308, 106, 957, 830);
         imagemInativa = prepararImagem("drone_desativado.png", 289, 112, 972, 835);
         imagemAtivaEsquerda = new GreenfootImage(imagemAtiva);
@@ -26,8 +25,7 @@ public class RoboTerrestre extends Inimigo
         setImage(imagemAtiva);
     }
 
-    private GreenfootImage prepararImagem(String nome, int x, int y,
-                                         int largura, int altura)
+    private GreenfootImage prepararImagem(String nome, int x, int y, int largura, int altura)
     {
         GreenfootImage original = new GreenfootImage(nome);
         GreenfootImage imagem = new GreenfootImage(largura, altura);
@@ -41,19 +39,19 @@ public class RoboTerrestre extends Inimigo
     {
         if (ativo)
         {
-            int xAntes = getX();
-            atualizarComportamento(3, false, 0);
+            int xAntes = getX(); // guarda a posição horizontal antes de atualizar o movimento
+            atualizarComportamento(3, false, 0); // atualiza a patrulha normal do robô com velocidade 3 (sem distrações)
 
             if (getX() > xAntes)
             {
-                aOlharParaDireita = true;
+                aOlharParaDireita = true; // se a coordenada X aumentou o robô moveu-se para a direita
             }
             else if (getX() < xAntes)
             {
-                aOlharParaDireita = false;
+                aOlharParaDireita = false; // Se a coordenada X diminuiu o robô moveu-se para a esquerda
             }
 
-            atualizarImagem();
+            atualizarImagem(); // atualiza o aspeto visual e direção do robô
         }
     }
 
@@ -61,8 +59,8 @@ public class RoboTerrestre extends Inimigo
     {
         if (ativo != novoEstado)
         {
-            ativo = novoEstado;
-            atualizarImagem();
+            ativo = novoEstado; // atualiza o estado de funcionamento ligao ou desligado do robô
+            atualizarImagem(); // atualiza imediatamente a imagem correspondente ao novo estado
         }
     }
 
@@ -70,30 +68,30 @@ public class RoboTerrestre extends Inimigo
     {
         if (ativo && aOlharParaDireita)
         {
-            setImage(imagemAtiva);
+            setImage(imagemAtiva); // mostra o robô ativo virado para a direita
         }
         else if (ativo)
         {
-            setImage(imagemAtivaEsquerda);
+            setImage(imagemAtivaEsquerda); // mostra o robô ativo virado para a esquerda
         }
         else if (aOlharParaDireita)
         {
-            setImage(imagemInativa);
+            setImage(imagemInativa); // mostra o robô inativo virado para a direita
         }
         else
         {
-            setImage(imagemInativaEsquerda);
+            setImage(imagemInativaEsquerda); // mostra o robô inativo virado para a esquerda
         }
     }
 
     public boolean estaAtivo()
     {
-        return ativo;
+        return ativo; // método público para verificar se o robô está ativo
     }
 
     @Override
     public boolean podeCausarDano()
     {
-        return ativo;
+        return ativo; // o robô só causa dano ao agente se estiver ativo
     }
 }
