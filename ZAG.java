@@ -1,15 +1,12 @@
 import greenfoot.*;
 
-/**
- * Define a imagem, as vidas iniciais e as teclas do jogador ZAG.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class ZAG extends Agente
 {
     // Define três vidas e prepara as imagens do agente ZAG.
     public ZAG()
     {
-        super(3); // Envia as vidas iniciais ao construtor de Agente.
+        super(3); // envia as vidas iniciais ao construtor de Agente
 
         GreenfootImage imagem = getImage();
         imagem.scale(70, 100);

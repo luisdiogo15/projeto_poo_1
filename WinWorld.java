@@ -1,41 +1,50 @@
 import greenfoot.*;
 
-/**
- * Mostra o resultado do nível e permite avançar ou regressar ao menu.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class WinWorld extends World
 {
-    private int nivelConcluido;
-    private int pontuacao;
-    private int pensRecolhidas;
-    private GreenfootSound somVitoria;
-    private boolean somReproduzido;
+    private int nivelConcluido; // Guarda o número do nível que acabou de ser concluído
+    private int pontuacao; // Guarda a pontuação acumulada do jogador
+    private int pensRecolhidas; // Guarda o número de pens recolhidas
+    private GreenfootSound somVitoria; // Armazena o som de vitória final
+    private boolean somReproduzido; // Controla se o som de vitória já foi reproduzido
 
+<<<<<<< HEAD
     // Prepara a conclusão do nível 1, com zero pontos e zero pens.
     public WinWorld()
+=======
+    public WinWorld() // construtor padrão da classe WinWorld
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
-        this(1, 0, 0);
+        this(1, 0, 0); // encaminha para o construtor principal com valores predefinidos ,nível 1, 0 pontos, 0 pens
     }
 
+<<<<<<< HEAD
     // Guarda o resultado e prepara o ecrã de conclusão do nível indicado.
     public WinWorld(int nivel, int pontos, int pens)
+=======
+    public WinWorld(int nivel, int pontos, int pens) // construtor principal com parâmetros do ecrã de vitória
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         super(1200, 800, 1);
-        nivelConcluido = nivel;
-        pontuacao = pontos;
-        pensRecolhidas = pens;
-        somVitoria = new GreenfootSound("vitoria_final.mp3");
-        somReproduzido = false;
+        nivelConcluido = nivel; // atribui o nível concluído recebido
+        pontuacao = pontos; // atribui a pontuação recebida
+        pensRecolhidas = pens; // atribui as pens recolhidas recebidas
+        somVitoria = new GreenfootSound("vitoria_final.mp3"); 
+        somReproduzido = false; // define que o som ainda nao tocou
         if (nivelConcluido == 3)
         {
-            MusicaFundo.getInstancia().parar(); // Dá lugar à vitória final.
+            MusicaFundo.getInstancia().parar(); // parar musica de fundo para acionar a musica de vitoria
         }
-        prepararEcra();
+        prepararEcra(); // chamar o método para configurar e desenhar o ecrã de vitória
     }
 
+<<<<<<< HEAD
     // Escolhe o fundo e apresenta o resultado e a próxima ação.
     private void prepararEcra()
+=======
+    private void prepararEcra() // declarar a variavvel para a imagem de fundo 
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         GreenfootImage fundo;
 
@@ -52,11 +61,11 @@ public class WinWorld extends World
             fundo = new GreenfootImage("background_nivel3_final.png");
         }
 
-        fundo.scale(getWidth(), getHeight());
-        fundo.setColor(new Color(0, 0, 0, 200));
-        fundo.fillRect(140, 25, 920, 245);
-        fundo.fillRect(140, 695, 920, 80);
-        setBackground(fundo);
+        fundo.scale(getWidth(), getHeight()); // ajustar a escala da imagem ao tamanho total do mundo
+        fundo.setColor(new Color(0, 0, 0, 200)); // usamos para definir a cor preta com transparência 200 para ficar mais legivel as caixas de texto
+        fundo.fillRect(140, 25, 920, 245); // retângulo de fundo para o cabeçalho/estatísticas superiores
+        fundo.fillRect(140, 695, 920, 80); // um retângulo de fundo para as instruções inferiores
+        setBackground(fundo); // define a imagem processada como fundo do mundo
 
         if (nivelConcluido < 3)
         {
@@ -93,11 +102,11 @@ public class WinWorld extends World
     {
         if (nivelConcluido < 3)
         {
-            MusicaFundo.getInstancia().tocar();
+            MusicaFundo.getInstancia().tocar(); // mantém a música de fundo a tocar mesmo estando nos ecrãs "intermédios" de vitória
         }
 
-        // Só a conclusão do nível 3 toca o som de vitória final.
-        if (nivelConcluido == 3 && !somReproduzido)
+        
+        if (nivelConcluido == 3 && !somReproduzido) // apenas só na conclusão do nível 3 toca o som de vitória final.
         {
             somVitoria.play();
             somReproduzido = true;
@@ -105,18 +114,18 @@ public class WinWorld extends World
 
         if (Greenfoot.isKeyDown("enter"))
         {
-            somVitoria.stop();
+            somVitoria.stop(); // para o som de vitória ao pressionar ENTER
             if (nivelConcluido == 1)
             {
-                Greenfoot.setWorld(new Nivel2World(pontuacao));
+                Greenfoot.setWorld(new Nivel2World(pontuacao)); // avança para o nível 2 passando a pontuação
             }
             else if (nivelConcluido == 2)
             {
-                Greenfoot.setWorld(new Nivel3World(pontuacao, pensRecolhidas));
+                Greenfoot.setWorld(new Nivel3World(pontuacao, pensRecolhidas)); // avança para o nível 3 passando pontos e pens
             }
             else
             {
-                Greenfoot.setWorld(new MenuWorld());
+                Greenfoot.setWorld(new MenuWorld()); // retornamos ao MenuWorld se terminou o jogo todo
             }
         }
     }
@@ -129,6 +138,6 @@ public class WinWorld extends World
         {
             MusicaFundo.getInstancia().pausar();
         }
-        somVitoria.stop(); // Para também se carregarem em Pause.
+        somVitoria.stop(); // Para também se carrega em pause
     }
 }

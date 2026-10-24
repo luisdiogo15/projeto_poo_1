@@ -1,16 +1,12 @@
 import greenfoot.*;
 
-/**
- * Apresenta as instruções e permite iniciar o primeiro nível.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
 public class MenuWorld extends World
 {
     // Cria o mundo do menu e prepara as instruções.
     public MenuWorld()
     {    
         super(1200, 800, 1);
-        prepararMenu();
+        prepararMenu(); // chamar o método para configurar
     }
 
     // Coloca o fundo, o título e as instruções no ecrã inicial.
@@ -21,10 +17,17 @@ public class MenuWorld extends World
         fundo.scale(1200, 800);
         setBackground(fundo);
 
+<<<<<<< HEAD
         // Título do jogo.
         showText("ZIG & ZAG: OPERAÇÃO ESPIÃO", 680, 120);
 
         // Teclas e objetivo inicial.
+=======
+        // Título 
+        showText("ZIG & ZAG: OPERAÇÃO ESPIÃO", 680, 120);
+
+        // Instruções 
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
         showText("INSTRUÇÕES DE CONTROLO:", 680, 170);
         showText("ZIG: [A] Esquerda | [D] Direita | [W] Saltar", 680, 205);
         showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 680, 235);
@@ -37,10 +40,10 @@ public class MenuWorld extends World
     @Override
     public void act()
     {
-        MusicaFundo.getInstancia().tocar();
-        if (Greenfoot.isKeyDown("enter"))
+        MusicaFundo.getInstancia().tocar(); // garante que a música de fundo está a tocar no menu 
+        if (Greenfoot.isKeyDown("enter"))  // verificar se o jogador carregou no enter
         {
-            Greenfoot.setWorld(new Nivel1World());
+            Greenfoot.setWorld(new Nivel1World());  // se sim mudamos o mundo para o iniciar o nivel 1
         }
     }
 
@@ -48,6 +51,6 @@ public class MenuWorld extends World
     @Override
     public void stopped()
     {
-        MusicaFundo.getInstancia().pausar();
+        MusicaFundo.getInstancia().pausar();  // pausar musica se carregar no pause
     }
 }

@@ -1,13 +1,14 @@
 import greenfoot.*;
 
-/**
- * Representa uma pen que pode ser recolhida pelos agentes.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Pen extends Entidade
 {
+<<<<<<< HEAD
     // Carrega a imagem da pen e ajusta-a sem alterar as proporções.
     public Pen()
+=======
+    public Pen() // construtor da classe Pen 
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         GreenfootImage imagem = new GreenfootImage("pen.png");
 
@@ -26,10 +27,10 @@ public class Pen extends Entidade
         {
             if (agente.tocaNoPonto(getX(), getY()))
             {
-                MyWorld mundo = (MyWorld) getWorld();
-                mundo.recolherPen();
-                mundo.removeObject(this);
-                return;
+                MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo
+                mundo.recolherPen(); // incrementa a contagem de pens recolhidas no mundo
+                mundo.removeObject(this); // remove o objeto pen do cenário depois de ser apanhado
+                return; 
             }
         }
     }

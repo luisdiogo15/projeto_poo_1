@@ -1,6 +1,9 @@
 #BlueJ class context
 comment0.target=MyWorld
+<<<<<<< HEAD
 comment0.text=\n\ Guarda\ os\ agentes,\ a\ pontua\u00E7\u00E3o\ e\ as\ opera\u00E7\u00F5es\ comuns\ aos\ tr\u00EAs\ n\u00EDveis.\n\ Revis\u00E3o\ com\ apoio\ de\ Codex\ (IA);\ conversa\ a\ incluir\ no\ anexo\ do\ relat\u00F3rio.\n
+=======
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
 comment1.params=nivel\ pontosIniciais\ pensDeEntrada
 comment1.target=MyWorld(int,\ int,\ int)
 comment10.params=

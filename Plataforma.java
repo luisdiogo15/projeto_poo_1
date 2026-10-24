@@ -1,11 +1,9 @@
 import greenfoot.*;
 
-/**
- * Cria uma superfície de apoio com cor ou com uma imagem.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Plataforma extends Actor
 {
+<<<<<<< HEAD
     // Cria uma superfície retangular vermelha com as dimensões recebidas.
     public Plataforma(int largura, int altura)
     {
@@ -14,12 +12,22 @@ public class Plataforma extends Actor
         // A cor vermelha permite identificar a superfície de apoio no cenário.
         imagem.setColor(Color.RED);
         imagem.fillRect(0, 0, largura, altura);
+=======
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
 
-        setImage(imagem);
+    public Plataforma(int largura, int altura) // construtor para criar plataformas 
+    {
+        GreenfootImage imagem = new GreenfootImage(largura, altura); // cria uma nova imagem com a largura e altura especificadas
+        
+    
+        imagem.setColor(Color.RED); // define a cor vermelha para desenhar a plataforma base
+        imagem.fillRect(0, 0, largura, altura); // so para preencher todo o retângulo da imagem com a cor vermelha
+
+        setImage(imagem); // define a imagem gerada no ator Plataforma
     }
 
-    // Sobrecarga de construtores: esta versão recebe também o nome da imagem.
-    public Plataforma(String nomeImagem, int largura, int altura)
+
+    public Plataforma(String nomeImagem, int largura, int altura) // overloading para plataforma com imagem personalizada
     {
         GreenfootImage imagem = new GreenfootImage(nomeImagem);
         imagem.scale(largura, altura);

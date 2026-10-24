@@ -1,9 +1,6 @@
 import greenfoot.*;
 
-/**
- * Mantém uma única música de fundo partilhada pelos ecrãs do jogo.
- * Desenvolvido com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class MusicaFundo
 {
     private static MusicaFundo instancia;

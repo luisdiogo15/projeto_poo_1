@@ -1,13 +1,14 @@
 import greenfoot.*;
 
-/**
- * Representa uma pista que conta para o objetivo do nível atual.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
+
 public class Pista extends Entidade
 {
+<<<<<<< HEAD
     // Carrega a imagem da pista e define a altura de apresentação.
     public Pista()
+=======
+    public Pista() // Construtor da classe Pista 
+>>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         GreenfootImage imagem = new GreenfootImage("pista.png");
 
@@ -25,12 +26,12 @@ public class Pista extends Entidade
         {
             if (agente.tocaNoPonto(getX(), getY()))
             {
-                MyWorld mundo = (MyWorld) getWorld();
+                MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo
 
-                mundo.recolherPista();
-                mundo.removeObject(this);
+                mundo.recolherPista(); // incrementa a contagem de pistas recolhidas no mundo
+                mundo.removeObject(this); // remove o objeto pista do cenário após ser apanhado
 
-                return; // Impede que a mesma pista conte duas vezes.
+                return; // impede que a mesma pista conte duas vezes
             }
         }
     }
