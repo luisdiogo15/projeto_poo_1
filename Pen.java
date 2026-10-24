@@ -1,14 +1,8 @@
 import greenfoot.*;
 
-
 public class Pen extends Entidade
 {
-<<<<<<< HEAD
-    // Carrega a imagem da pen e ajusta-a sem alterar as proporções.
-    public Pen()
-=======
-    public Pen() // construtor da classe Pen 
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
+    public Pen() // construtor da classe Pen
     {
         GreenfootImage imagem = new GreenfootImage("pen.png");
 
@@ -18,7 +12,7 @@ public class Pen extends Entidade
 
         setImage(imagem);
     }
-    
+
     // Conta a pen, atribui pontos e remove-a quando um agente lhe toca.
     @Override
     public void act()
@@ -30,7 +24,7 @@ public class Pen extends Entidade
                 MyWorld mundo = (MyWorld) getWorld(); // obtém a referência ao mundo atual do jogo
                 mundo.recolherPen(); // incrementa a contagem de pens recolhidas no mundo
                 mundo.removeObject(this); // remove o objeto pen do cenário depois de ser apanhado
-                return; 
+                return;
             }
         }
     }

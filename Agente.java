@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Agente extends Entidade
 {
     private int velocidade; // velocidade de movimento horizontal do agente
@@ -11,17 +10,7 @@ public class Agente extends Entidade
     private int duracaoInvulnerabilidade; // duração do período de proteção após sofrer dano (em milissegundos)
     private long fimInvulnerabilidade; // registar o momento exato em que a invulnerabilidade termina
 
-<<<<<<< HEAD
-    private int vidas;
-    private int duracaoInvulnerabilidade;
-    private long fimInvulnerabilidade;
-
-    // Define o movimento, as vidas iniciais e o tempo de proteção após dano.
-    public Agente(int vidasIniciais)
-=======
-   
     public Agente(int vidasIniciais) // valores iniciais dos agentes
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         velocidade = 5;
         velocidadeVertical = 0;
@@ -57,7 +46,7 @@ public class Agente extends Entidade
                 saltar(); // Executa o salto se a tecla de cima for premida e não estiver na escada
             }
 
-            aplicarGravidade(); // aplica as leis da física e colisão com plataformas se estiver a voar ou a cair 
+            aplicarGravidade(); // aplica as leis da física e colisão com plataformas se estiver a voar ou a cair
         }
 
         atualizarImagemMovimento(getX() - xAntes); // atualiza a imagem de acordo com o sentido do movimento
@@ -81,22 +70,12 @@ public class Agente extends Entidade
     {
         if (estaNoChao())
         {
-<<<<<<< HEAD
-            // Uma velocidade vertical negativa faz o agente subir.
-            velocidadeVertical = forcaSalto;
-        }
-    }
-
-    // Atualiza a queda e impede que os pés atravessem as plataformas.
-    private void aplicarGravidade()
-=======
             // aqui a gravidade vai fazer o movimento vertical neste ciclo
             velocidadeVertical = forcaSalto; // define a velocidade vertical com a força de salto negativa
         }
     }
 
     private void aplicarGravidade() // houve uso de IA para implementar esta parte pois o boneco estava a cair das plataformas que definimos, assumimos que era por estar umas ao pé das outras e não estavamos a conseguir resolver
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         int metadeAltura = getImage().getHeight() / 2; // calcula a metade da altura da imagem do agente
         int pesAntes = getY() + metadeAltura; // calcula a coordenada vertical dos pés antes do movimento
@@ -108,11 +87,7 @@ public class Agente extends Entidade
 
         if (velocidadeVertical > 0)
         {
-<<<<<<< HEAD
-            // Compara a posição dos pés antes e depois da queda para detetar a aterragem.
-=======
             // faz a verificação de todas as plataformas
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
             for (Plataforma plataforma : getWorld().getObjects(Plataforma.class))
             {
                 int topo = plataforma.getY() - plataforma.getImage().getHeight() / 2; // obtém o limite superior da plataforma
@@ -137,12 +112,7 @@ public class Agente extends Entidade
         setLocation(getX(), novoY); // atualiza a localização final do agente no mundo
     }
 
-<<<<<<< HEAD
-    // Permite subir ou descer e indica se o agente está numa escada.
-    private boolean verificarEscada(String teclaCima, String teclaBaixo)
-=======
     private boolean verificarEscada(String teclaCima, String teclaBaixo) // Aqui também houve apoio de IA para a implementação da escada pois estavam a ocorrer bugs
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         Actor escada = getOneIntersectingObject(Escada.class); // verifica se o agente está a tocar numa escada
 

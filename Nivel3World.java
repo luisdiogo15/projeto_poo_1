@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Nivel3World extends MyWorld
 {
     private Botao botaoSuperior; // Botão superior para controlar lasers/mecanismos
@@ -15,22 +14,12 @@ public class Nivel3World extends MyWorld
     private long inicioDesativacao; // Regista o momento em que começou a desativação do ataque
     private int duracaoDesativacao; // Duração necessária para concluir a desativação (em milissegundos)
 
-<<<<<<< HEAD
-    // Permite criar o nível 3 isoladamente, sem pontos nem pens de entrada.
-    public Nivel3World()
-=======
     public Nivel3World() // construtor padrão do Nível 3
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         this(0, 0); // encaminha para o construtor com parâmetros, assumindo 0 pontos e 0 pens iniciais
     }
 
-<<<<<<< HEAD
-    // Recebe os dados anteriores e prepara os mecanismos da missão final.
-    public Nivel3World(int pontosIniciais, int pensDeEntrada)
-=======
     public Nivel3World(int pontosIniciais, int pensDeEntrada) // // Construtor principal do Nível 3
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         super(3, pontosIniciais, pensDeEntrada); // chama o construtor da classe mae , nivel 3, pontos e pens recebidos
 
@@ -44,7 +33,7 @@ public class Nivel3World extends MyWorld
         computadorEsquerdo = new Computador(714); // cria o computador esquerdo
         computadorDireito = new Computador(714); // cria o computador direito
         inicioDesativacao = -1; // inicializa a contagem de desativação como inativa (-1)
-        duracaoDesativacao = 3000; // três segundos nos dois computadores 
+        duracaoDesativacao = 3000; // três segundos nos dois computadores
 
         setActOrder(Agente.class, Botao.class, Elevador.class, RoboTerrestre.class, Laser.class); // define a ordem de desenho visual dos objetos no ecrã
         prepararMundo(); // chama o método para construir e posicionar os elementos do mapa
@@ -57,7 +46,6 @@ public class Nivel3World extends MyWorld
         fundo.scale(getWidth(), getHeight());
         setBackground(fundo);
 
-        
         adicionarPlataforma(288, 144, 217);
         adicionarPlataforma(594, 297, 455);
         adicionarPlataforma(378, 1011, 256);
@@ -77,7 +65,7 @@ public class Nivel3World extends MyWorld
         // desativa o laser esquerdo a partir da plataforma intermédia direita.
         addObject(botaoSuperior, 900, 494);
         addObject(botaoComputador, 400, 709);
-        
+
         // qualquer um destes botões mantém os quatro robôs desligados.
         addObject(botaoRobo, 900, 251);     // Plataforma superior direita.
         addObject(botaoRoboSala, 150, 709); // Sala do computador esquerdo.
@@ -89,7 +77,7 @@ public class Nivel3World extends MyWorld
         adicionarRobo(860, 1160, 1000, 256); // Plataforma superior direita.
         addObject(computadorEsquerdo, 340, 625);
         addObject(computadorDireito, 995, 625);
-        
+
         // barreiras junto às entradas das zonas dos computadores.
         addObject(laserEsquerdo, 575, 584);
         addObject(laserDireito, 885, 606);
@@ -102,13 +90,7 @@ public class Nivel3World extends MyWorld
         addObject(new Plataforma(largura, 16), centroX, topo + 8); // adicionar a plataforma nas respetivas coordenadas
     }
 
-<<<<<<< HEAD
-    // Coloca um robô sobre a plataforma e define os seus limites de patrulha.
-    private void adicionarRobo(int limiteEsquerdo, int limiteDireito,
-                              int x, int topoPlataforma)
-=======
     private void adicionarRobo(int limiteEsquerdo, int limiteDireito,int x, int topoPlataforma)
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         RoboTerrestre novoRobo = new RoboTerrestre(limiteEsquerdo, limiteDireito); // cria o novo robô com patrulha definida
         addObject(novoRobo, x, topoPlataforma - novoRobo.getImage().getHeight() / 2); // adiciona o robo posicionado em cima da plataforma
@@ -154,14 +136,8 @@ public class Nivel3World extends MyWorld
     // Liga ou desliga os quatro robôs conforme os dois botões de pressão.
     private void atualizarRobo()
     {
-<<<<<<< HEAD
-        // Basta um dos botões estar pressionado para manter todos os robôs desligados.
-        boolean desativar = botaoRobo.estaPressionado()
-                        || botaoRoboSala.estaPressionado();
-=======
-        // A distração mantém-se durante a passagem de um botão para o outro.
+        // Os robôs ficam desligados enquanto pelo menos um botão estiver pressionado.
         boolean desativar = botaoRobo.estaPressionado()|| botaoRoboSala.estaPressionado(); // verifica se algum dos botões de distração de robôs está ativo
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
 
         for (RoboTerrestre roboAtual : getObjects(RoboTerrestre.class))
         {
@@ -190,7 +166,7 @@ public class Nivel3World extends MyWorld
 
             long tempoDecorrido = agora - inicioDesativacao; // calcula o tempo que já passou desde o início
             int percentagem = (int) Math.min(100, tempoDecorrido * 100 / duracaoDesativacao); // // Calcula a percentagem de conclusão da tarefa
-            
+
             showText("A desativar o ataque: " + percentagem + "%", 600, 65);
 
             if (tempoDecorrido >= duracaoDesativacao)

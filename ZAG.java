@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class ZAG extends Agente
 {
     // Define três vidas e prepara as imagens do agente ZAG.

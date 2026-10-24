@@ -1,9 +1,5 @@
 #BlueJ class context
 comment0.target=Entidade
-<<<<<<< HEAD
-comment0.text=\n\ Disponibiliza\ opera\u00E7\u00F5es\ comuns\ aos\ agentes,\ inimigos\ e\ objetos\ interativos.\n\ Revis\u00E3o\ com\ apoio\ de\ Codex\ (IA);\ conversa\ a\ incluir\ no\ anexo\ do\ relat\u00F3rio.\n
-=======
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
 comment1.params=
 comment1.target=Entidade()
 comment2.params=nomeImagem\ x\ y\ largura\ altura

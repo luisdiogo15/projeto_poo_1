@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class PlataformaMovel extends Plataforma
 {
     private int limiteEsquerdo; // limite esquerdo do movimento da plataforma
@@ -39,7 +38,7 @@ public class PlataformaMovel extends Plataforma
 
         int deslocamento = novoX - getX(); // calcula o deslocamento exato efetuado neste ciclo
 
-        if (deslocamento == 0) 
+        if (deslocamento == 0)
         {
             return; // sai do método se a plataforma não se moveu (atingiu os limites)
         }

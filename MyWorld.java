@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class MyWorld extends World
 {
     private ZIG zig; // Variável para o jogador ZIG
@@ -14,12 +13,7 @@ public class MyWorld extends World
     private int totalPens; // Número total de pens existentes
     private int pensIniciais; // Guarda as pens iniciais à entrada do nível
 
-<<<<<<< HEAD
-    // Inicializa os dados comuns, usando duas pistas como objetivo por defeito.
-    public MyWorld(int nivel, int pontosIniciais, int pensDeEntrada)
-=======
     public MyWorld(int nivel, int pontosIniciais, int pensDeEntrada) // Construtor secundário que define 2 pistas por defeito
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         this(nivel, pontosIniciais, pensDeEntrada, 2); // Encaminha para o construtor principal com 2 pistas
     }
@@ -48,17 +42,12 @@ public class MyWorld extends World
     public void act()
     {
         MusicaFundo.getInstancia().tocar(); // garantir que a musica de fundo toca durante o jogo
-        atualizarHUD(); // atualizando a hud 
+        atualizarHUD(); // atualizando a hud
     }
 
-<<<<<<< HEAD
-    // Mostra as vidas de cada agente e a pontuação partilhada.
-    private void atualizarHUD()
-=======
     private void atualizarHUD() // mostrar vidas e pontuacao
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
-        showText("Vidas ZIG: " + zig.getVidas(), 150, 30); 
+        showText("Vidas ZIG: " + zig.getVidas(), 150, 30);
         showText("Vidas ZAG: " + zag.getVidas(), 1050, 30);
         showText("Pontuação: " + pontuacao, 600, 30);
     }

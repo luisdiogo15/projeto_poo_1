@@ -1,9 +1,5 @@
 import greenfoot.*;
 
-/**
- * Define as pistas, os inimigos e os botões do primeiro nível.
- * Revisão com apoio de Codex (IA); conversa a incluir no anexo do relatório.
- */
 public class Nivel1World extends MyWorld
 {
     private Botao botaoDireito; // Botão para chamar a plataforma móvel pelo lado direito
@@ -18,12 +14,7 @@ public class Nivel1World extends MyWorld
         this(0); // encaminha ao contrutor com parâmetros assumindo 0 pontos iniciais
     }
 
-<<<<<<< HEAD
-    // Prepara os botões, o som da porta e os objetos do nível 1.
-    public Nivel1World(int pontosIniciais)
-=======
     public Nivel1World(int pontosIniciais) // construtor principal do nivel 1 que recebe os pontos
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         super(1, pontosIniciais, 0); // chama o construtor da classe mãe , no caso, nivel 1 , pontos iniciais e 0 pens
 
@@ -57,7 +48,7 @@ public class Nivel1World extends MyWorld
 
         // Telhado superior da direita
         addObject(new Plataforma(200, 20), 1000, 170);
-        
+
         // Primeira pista: no telhado, perto do drone.
         addObject(new Pista(), 980, 140);
 
@@ -66,7 +57,7 @@ public class Nivel1World extends MyWorld
 
         // Muro pequeno do meio
         addObject(new Plataforma(120, 20), 770, 490);
-        
+
         // Começa junto à varanda direita.
         addObject(new PlataformaMovel(), 720, 292);
 
@@ -81,10 +72,10 @@ public class Nivel1World extends MyWorld
 
         // Botão da plataforma esquerda: chama a mesma plataforma móvel.
         addObject(botaoEsquerdo, 230, 265);
-        
+
         // Botão da distração dos seguranças, sobre o muro.
         addObject(botaoGuardas, 750, 475);
-        
+
         // Botão que abranda o drone, na plataforma central esquerda.
         addObject(botaoDrone, 460, 350);
 
@@ -102,13 +93,8 @@ public class Nivel1World extends MyWorld
     @Override
     public void act()
     {
-<<<<<<< HEAD
-        super.act(); // Atualiza a música, as vidas e a pontuação.
-        atualizarSomPorta();
-=======
         super.act(); // Atualiza as vidas e a pontuação , hud no geral
         atualizarSomPorta(); // atualisa o estado do som da porta/distração
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
 
         if (temTodasAsPistas())
         {

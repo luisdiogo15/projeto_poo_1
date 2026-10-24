@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Computador extends Entidade
 {
     private int pisoY; // guarda a altura vertical (coordenada Y do piso) onde o computador está localizado
@@ -49,7 +48,7 @@ public class Computador extends Entidade
     {
         if (!disponivel)
         {
-            return false; // se não estiver disponível retorna logo falso 
+            return false; // se não estiver disponível retorna logo falso
         }
 
         for (Agente agente : getWorld().getObjects(Agente.class))

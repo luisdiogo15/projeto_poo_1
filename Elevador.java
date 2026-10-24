@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Elevador extends Plataforma
 {
     private int limiteSuperior; // guarda a coordenada Y do topo máximo que o elevador pode alcançar

@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Seguranca extends Inimigo
 {
     private int pontoDistracao; // guarda a posição ou ponto específico associado à mecânica de distração do segurança

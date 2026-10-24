@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Laser extends Entidade
 {
     private boolean ativo; // indica se o laser está ligado
@@ -13,7 +12,6 @@ public class Laser extends Entidade
         GreenfootImage original = new GreenfootImage("laser.png");
         original.scale(comprimento, espessura * 2);
 
-        
         GreenfootImage imagem = new GreenfootImage(comprimento, espessura);
         imagem.drawImage(original, 0, -espessura / 2);
         setImage(imagem);
@@ -44,12 +42,7 @@ public class Laser extends Entidade
         }
     }
 
-<<<<<<< HEAD
-    // Verifica se o corpo do agente cruza a parte central do laser.
-    private boolean tocouNoFeixe(Agente agente)
-=======
-    private boolean tocouNoFeixe(Agente agente) // Ajuda de IA para implementar esta parte 
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
+    private boolean tocouNoFeixe(Agente agente) // Ajuda de IA para implementar esta parte
     {
         int metadeCorpo = agente.getImage().getWidth() / 4;
         int topoAgente = agente.getY() - agente.getImage().getHeight() / 2 + 5;
@@ -83,11 +76,11 @@ public class Laser extends Entidade
     public void desativar()
     {
         ativo = false; // altera o estado do laser para inativo
-        getImage().setTransparency(0); // torna a imagem do laser totalmente transparente 
+        getImage().setTransparency(0); // torna a imagem do laser totalmente transparente
     }
 
     public boolean estaAtivo()
     {
-        return ativo; // método para verificar se o laser está ativo 
+        return ativo; // método para verificar se o laser está ativo
     }
 }

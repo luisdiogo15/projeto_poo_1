@@ -4,7 +4,7 @@ public class MenuWorld extends World
 {
     // Cria o mundo do menu e prepara as instruções.
     public MenuWorld()
-    {    
+    {
         super(1200, 800, 1);
         prepararMenu(); // chamar o método para configurar
     }
@@ -17,17 +17,10 @@ public class MenuWorld extends World
         fundo.scale(1200, 800);
         setBackground(fundo);
 
-<<<<<<< HEAD
-        // Título do jogo.
+        // Título
         showText("ZIG & ZAG: OPERAÇÃO ESPIÃO", 680, 120);
 
-        // Teclas e objetivo inicial.
-=======
-        // Título 
-        showText("ZIG & ZAG: OPERAÇÃO ESPIÃO", 680, 120);
-
-        // Instruções 
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
+        // Instruções
         showText("INSTRUÇÕES DE CONTROLO:", 680, 170);
         showText("ZIG: [A] Esquerda | [D] Direita | [W] Saltar", 680, 205);
         showText("ZAG: [Seta Esq] Esquerda | [Seta Dir] Direita | [Seta Cima] Saltar", 680, 235);
@@ -40,7 +33,7 @@ public class MenuWorld extends World
     @Override
     public void act()
     {
-        MusicaFundo.getInstancia().tocar(); // garante que a música de fundo está a tocar no menu 
+        MusicaFundo.getInstancia().tocar(); // garante que a música de fundo está a tocar no menu
         if (Greenfoot.isKeyDown("enter"))  // verificar se o jogador carregou no enter
         {
             Greenfoot.setWorld(new Nivel1World());  // se sim mudamos o mundo para o iniciar o nivel 1

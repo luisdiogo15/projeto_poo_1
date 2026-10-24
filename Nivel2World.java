@@ -1,25 +1,14 @@
 import greenfoot.*;
 
-
 public class Nivel2World extends MyWorld
 {
-<<<<<<< HEAD
-    // Permite iniciar o nível 2 isoladamente, com zero pontos.
-    public Nivel2World()
-=======
     public Nivel2World() // construtor padrao do nivel 2
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
-        this(0); // encaminha para o construtor com parametros assumindo 0 pontos iniciais 
+        this(0); // encaminha para o construtor com parametros assumindo 0 pontos iniciais
     }
 
-<<<<<<< HEAD
-    // Recebe os pontos anteriores e exige uma pista e duas pens neste nível.
-    public Nivel2World(int pontosIniciais)
-=======
     public Nivel2World(int pontosIniciais) // construtor principal do nível 2 que recebe os pontos (200 do nivel anterior no caso)
-    
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
+
     {
         super(2, pontosIniciais, 0, 1); // Chama a classe mãe: Nível 2, pontos iniciais, 0 pens iniciais, e exige apenas 1 pista
         setActOrder(Agente.class, Elevador.class); // Define a ordem de desenho visual (agentes e elevador à frente)
@@ -79,21 +68,11 @@ public class Nivel2World extends MyWorld
     {
         super.act();
 
-<<<<<<< HEAD
-        showText("Nível 2: recolham a pista e as duas pens; depois vão à porta central.",
-                 600, 65);
-        // Mostra as recolhas nos cantos inferiores.
-        showText("Pens: " + getPensRecolhidas() + "/" + getTotalPens(),
-                 150, 775);
-        showText("Pista: " + getPistasRecolhidas() + "/" + getTotalPistas(),
-                 1050, 775);
-=======
         showText("Nível 2: recolham a pista e as duas pens; depois vão à porta central.",600, 65);
         // Contadores nos cantos inferiores, como indicado no cenário.
         showText("Pens: " + getPensRecolhidas() + "/" + getTotalPens(),150, 775); // Mostra o contador de pens no canto inferior esquerdo
-        
+
         showText("Pista: " + getPistasRecolhidas() + "/" + getTotalPistas(),1050, 775); // Mostra o contador de pistas no canto inferior direito
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
 
         if (temTodasAsPistas() && temTodasAsPens() && agentesNaSaida(600, 673))
         {

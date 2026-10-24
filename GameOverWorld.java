@@ -1,9 +1,8 @@
 import greenfoot.*;
 
-
 public class GameOverWorld extends World
 {
-    private int nivel; 
+    private int nivel;
     private int pontuacaoInicial;
     private int pensIniciais;
     private GreenfootSound somDerrota;
@@ -30,7 +29,7 @@ public class GameOverWorld extends World
         pontuacaoInicial = pontosIniciais;
         somDerrota = new GreenfootSound("derrota_som.mp3");
         somReproduzido = false;
-        MusicaFundo.getInstancia().parar(); 
+        MusicaFundo.getInstancia().parar();
         prepararEcra();
     }
 

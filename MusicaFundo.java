@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class MusicaFundo
 {
     private static MusicaFundo instancia;

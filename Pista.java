@@ -1,14 +1,8 @@
 import greenfoot.*;
 
-
 public class Pista extends Entidade
 {
-<<<<<<< HEAD
-    // Carrega a imagem da pista e define a altura de apresentação.
-    public Pista()
-=======
-    public Pista() // Construtor da classe Pista 
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
+    public Pista() // Construtor da classe Pista
     {
         GreenfootImage imagem = new GreenfootImage("pista.png");
 

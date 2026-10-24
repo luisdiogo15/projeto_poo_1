@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Inimigo extends Entidade
 {
     private int limiteEsquerdo; // limite mínimo da área de patrulha horizontal do inimigo
@@ -21,16 +20,14 @@ public class Inimigo extends Entidade
     @Override
     public void act()
     {
-        patrulhar(); // executa o comportamento padrão de patrulha 
+        patrulhar(); // executa o comportamento padrão de patrulha
     }
 
-   
     public boolean podeCausarDano() //(o caso do robo que so causa dano quando esta ativo)
     {
-        return true; // por defeito os inimigos causam dano 
+        return true; // por defeito os inimigos causam dano
     }
-    
-    
+
     // Escolhe entre seguir a distração e regressar à patrulha.
     public void atualizarComportamento(int novaVelocidade, boolean distraido, int destinoX)
     {
@@ -87,8 +84,7 @@ public class Inimigo extends Entidade
             patrulhar(); // se já estiver dentro dos limites continua a patrulha normal (acontece com o da direita pois a porta esta dentro do local de patrulha dele e o do esquerdo nao)
         }
     }
-    
-    
+
     // Percorre a zona definida, mudando de sentido ao chegar aos extremos.
     private void patrulhar()
     {

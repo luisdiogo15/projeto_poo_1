@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Drone extends Inimigo
 {
     // Define a zona de patrulha, a velocidade e a imagem do drone.

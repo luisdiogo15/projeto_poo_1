@@ -1,25 +1,19 @@
 import greenfoot.*;
 
-
 public class Botao extends Entidade
 {
     private boolean pressionado; // guarda o estado atual do botão (true se estiver premido, false caso contrário)
     private GreenfootImage imagemAtiva; // guarda a imagem do botão quando está ativo/verde
     private GreenfootImage imagemInativa; // guarda a imagem do botão quando está inativo/vermelho
 
-<<<<<<< HEAD
-    // Prepara as imagens do botão e começa no estado não pressionado.
-    public Botao()
-=======
     public Botao() // construtor padrão da classe Botao
->>>>>>> 91e474279f3a60ed9d0e41a78e24ae72f5b4ebc4
     {
         pressionado = false; // inicializa o botão como não pressionado
         // carrega as duas imagens apenas uma vez por botão
-        imagemAtiva = new GreenfootImage("botaoverde.png"); 
-        imagemInativa = new GreenfootImage("botaovermelho.png"); 
-        imagemAtiva.scale(60, 20); 
-        imagemInativa.scale(60, 20); 
+        imagemAtiva = new GreenfootImage("botaoverde.png");
+        imagemInativa = new GreenfootImage("botaovermelho.png");
+        imagemAtiva.scale(60, 20);
+        imagemInativa.scale(60, 20);
         atualizarImagem(); // define a imagem inicial com base no estado
     }
 

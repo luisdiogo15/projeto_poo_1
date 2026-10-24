@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-
 public class Entidade extends Actor
 {
     private GreenfootImage imagemParada;
