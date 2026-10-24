@@ -15,6 +15,10 @@ public class MenuWorld extends World
         // Imagem de fundo do menu.
         GreenfootImage fundo = new GreenfootImage("menuimage.png");
         fundo.scale(1200, 800);
+        // Fundo escuro atrás do texto, como nos ecrãs de conclusão.
+        fundo.setColor(new Color(0, 0, 0, 200));
+        fundo.fillRect(180, 85, 1000, 225);
+        fundo.fillRect(400, 315, 560, 50);
         setBackground(fundo);
 
         // Título
