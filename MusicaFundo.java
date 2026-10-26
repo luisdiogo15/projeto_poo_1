@@ -9,7 +9,7 @@ public class MusicaFundo
     // O construtor privado prepara o som usado pela única instância desta classe.
     private MusicaFundo()
     {
-        volume = 10; // Ajusta aqui: 0 = silêncio; 100 = volume máximo.
+        volume = 10; 
         som = new GreenfootSound("background_sound.mp3");
         som.setVolume(volume);
     }
